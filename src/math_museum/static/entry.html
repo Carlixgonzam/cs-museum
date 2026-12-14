@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tarea · Museo de matemáticas</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="wordmark" href="/">Museo de matemáticas</a>
+      <nav>
+        <a href="/">Archivo</a>
+        <a href="/upload">Subir tarea</a>
+      </nav>
+    </header>
+    <main>
+      <div class="label-card">
+        <span class="number" id="number"></span>
+        <input class="title-input" id="title" type="text" aria-label="Título" placeholder="Sin título">
+        <p class="facts" id="facts"></p>
+      </div>
+      <div class="desk">
+        <section class="photos" id="photos" aria-label="Páginas originales"></section>
+        <section>
+          <div id="notice"></div>
+          <div id="unclear"></div>
+          <div class="preview" id="preview"></div>
+          <details class="source" open>
+            <summary class="section-label">LaTeX</summary>
+            <textarea id="latex" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+          </details>
+          <div class="topics">
+            <p class="section-label">Temas del curso</p>
+            <ul class="topic-list" id="topic-list"></ul>
+            <details class="topic-picker">
+              <summary>Cambiar temas</summary>
+              <div id="topic-picker"></div>
+            </details>
+          </div>
+          <div class="actions">
+            <button class="button" id="save" type="button">Guardar</button>
+            <button class="button secondary" id="download" type="button">Descargar .tex</button>
+            <button class="button secondary" id="pdf" type="button">Compilar PDF</button>
+            <button class="button quiet" id="retranscribe" type="button">Volver a transcribir</button>
+            <span class="message" id="message" role="status"></span>
+          </div>
+          <pre class="log" id="log" hidden></pre>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/static/entry.js"></script>
+  </body>
+</html>

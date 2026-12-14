@@ -1,0 +1,25 @@
+[project]
+name = "math-museum"
+version = "0.1.0"
+description = "Handwritten math homework to LaTeX"
+authors = [
+    { name = "Carla González Mina", email = "158210542+Carlixgonzam@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=2.21.0",
+    "fastapi>=0.168.1",
+    "pillow>=13.0.0",
+    "pillow-heif>=1.9.0",
+    "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
+    "qrcode>=8.2",
+    "uvicorn[standard]>=0.57.0",
+]
+
+[project.scripts]
+math-museum = "math_museum:main"
+
+[build-system]
+requires = ["uv_build>=0.12.18,<0.13.0"]
+build-backend = "uv_build"

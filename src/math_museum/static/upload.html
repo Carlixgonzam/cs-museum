@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Subir tarea · Museo de matemáticas</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <header class="top">
+      <a class="wordmark" href="/">Museo de matemáticas</a>
+      <nav>
+        <a href="/">Archivo</a>
+        <a href="/upload" aria-current="page">Subir tarea</a>
+      </nav>
+    </header>
+    <main class="narrow">
+      <h1>Subir tarea</h1>
+      <p class="lede">Fotos de las páginas en orden. La transcripción tarda uno o dos minutos.</p>
+      <form id="upload-form">
+        <div class="field">
+          <span class="field-label">Curso</span>
+          <fieldset class="course-options" id="course-options"></fieldset>
+        </div>
+        <label class="field">
+          <span class="field-label">Título <small>opcional, si no lo toma de la hoja</small></span>
+          <input type="text" name="title" autocomplete="off" placeholder="Taller 5">
+        </label>
+        <div class="field">
+          <span class="field-label">Páginas</span>
+          <ol class="page-list" id="page-list"></ol>
+          <label class="add-pages">
+            Agregar páginas
+            <small>Cámara o fotos</small>
+            <input type="file" id="picker" accept="image/*" multiple hidden>
+          </label>
+        </div>
+        <button class="button" type="submit" disabled>Transcribir</button>
+        <p class="message" id="message" role="status"></p>
+      </form>
+    </main>
+    <script type="module" src="/static/upload.js"></script>
+  </body>
+</html>

@@ -1,0 +1,618 @@
+{
+  "1102": {
+    "code": "MATE-1102",
+    "name": "Matemática Estructural",
+    "source": "Programa y cronograma MATE-1102, 2026",
+    "books": {
+      "Rosen": "K. Rosen, Discrete Mathematics and its Applications, 7.ª ed., McGraw-Hill, 2012",
+      "Forero": "A. Forero, Matemática Estructural, Ediciones Uniandes, 2009"
+    },
+    "topics": [
+      {
+        "id": "propositional-logic",
+        "title": "Lógica proposicional, tablas de verdad y equivalencias",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "1.1–1.3"
+          },
+          {
+            "book": "Forero",
+            "sections": "A1"
+          }
+        ]
+      },
+      {
+        "id": "quantifiers",
+        "title": "Predicados y cuantificadores anidados",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "1.4–1.5"
+          },
+          {
+            "book": "Forero",
+            "sections": "A4"
+          }
+        ]
+      },
+      {
+        "id": "direct-proof",
+        "title": "Reglas de inferencia, demostración directa y por contraposición",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "1.6–1.7"
+          },
+          {
+            "book": "Forero",
+            "sections": "A2"
+          }
+        ]
+      },
+      {
+        "id": "contradiction-existence",
+        "title": "Demostración por contradicción, existencia y unicidad",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "1.7–1.8"
+          },
+          {
+            "book": "Forero",
+            "sections": "A3"
+          }
+        ]
+      },
+      {
+        "id": "sets",
+        "title": "Conjuntos",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "2.1"
+          },
+          {
+            "book": "Forero",
+            "sections": "1.2, 1.6"
+          }
+        ]
+      },
+      {
+        "id": "set-operations",
+        "title": "Operaciones de conjuntos",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "2.2"
+          },
+          {
+            "book": "Forero",
+            "sections": "1.3, 1.4"
+          }
+        ]
+      },
+      {
+        "id": "functions",
+        "title": "Funciones",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "2.3"
+          },
+          {
+            "book": "Forero",
+            "sections": "4.3"
+          }
+        ]
+      },
+      {
+        "id": "cardinality",
+        "title": "Conjuntos equipotentes, numerables y la diagonal de Cantor",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "2.5"
+          },
+          {
+            "book": "Forero",
+            "sections": "5.1, 5.4, 5.5"
+          }
+        ]
+      },
+      {
+        "id": "schroder-bernstein",
+        "title": "Teorema de Schröder-Bernstein",
+        "week": 5,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "2.5"
+          },
+          {
+            "book": "Forero",
+            "sections": "5.2"
+          }
+        ]
+      },
+      {
+        "id": "divisibility-modular",
+        "title": "Divisibilidad y aritmética modular",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "4.1"
+          },
+          {
+            "book": "Forero",
+            "sections": "3.1, 3.5"
+          }
+        ]
+      },
+      {
+        "id": "fta-gcd-euclid",
+        "title": "Teorema fundamental de la aritmética, MCD y algoritmo de Euclides",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "4.3"
+          },
+          {
+            "book": "Forero",
+            "sections": "3.2–3.4"
+          }
+        ]
+      },
+      {
+        "id": "bezout",
+        "title": "Identidad de Bézout",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "4.3"
+          },
+          {
+            "book": "Forero",
+            "sections": "3.2"
+          }
+        ]
+      },
+      {
+        "id": "modular-inverses",
+        "title": "Inversos modulares",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "4.4"
+          },
+          {
+            "book": "Forero",
+            "sections": "3.5"
+          }
+        ]
+      },
+      {
+        "id": "chinese-remainder",
+        "title": "Teorema chino del residuo",
+        "week": 8,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "4.4"
+          },
+          {
+            "book": "Forero",
+            "sections": "3.6"
+          }
+        ]
+      },
+      {
+        "id": "fermat-wilson",
+        "title": "Pequeño teorema de Fermat y teorema de Wilson",
+        "week": 8,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "4.4"
+          }
+        ]
+      },
+      {
+        "id": "euler-phi",
+        "title": "Función φ de Euler",
+        "week": 9,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "4.5, 4.6"
+          }
+        ]
+      },
+      {
+        "id": "induction",
+        "title": "Principio de inducción",
+        "week": 10,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "5.1"
+          },
+          {
+            "book": "Forero",
+            "sections": "2.2"
+          }
+        ]
+      },
+      {
+        "id": "strong-induction",
+        "title": "Inducción fuerte y principio del buen orden",
+        "week": 10,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "5.2"
+          },
+          {
+            "book": "Forero",
+            "sections": "2.1"
+          }
+        ]
+      },
+      {
+        "id": "counting-pigeonhole",
+        "title": "Reglas de la suma y el producto, principio del palomar",
+        "week": 11,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "6.1–6.2"
+          }
+        ]
+      },
+      {
+        "id": "permutations-combinations",
+        "title": "Permutaciones y combinaciones",
+        "week": 11,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "6.3"
+          }
+        ]
+      },
+      {
+        "id": "binomial",
+        "title": "Teorema del binomio e identidad de Pascal",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "6.4"
+          }
+        ]
+      },
+      {
+        "id": "counting-with-repetition",
+        "title": "Permutaciones y combinaciones con repetición",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "6.5"
+          }
+        ]
+      },
+      {
+        "id": "relations",
+        "title": "Propiedades de relaciones",
+        "week": 14,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "9.1"
+          },
+          {
+            "book": "Forero",
+            "sections": "4.1, 4.4"
+          }
+        ]
+      },
+      {
+        "id": "equivalence-relations",
+        "title": "Relaciones de equivalencia",
+        "week": 14,
+        "refs": []
+      },
+      {
+        "id": "closures",
+        "title": "Clausura de relaciones",
+        "week": 14,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "9.2"
+          },
+          {
+            "book": "Forero",
+            "sections": "4.2"
+          }
+        ]
+      },
+      {
+        "id": "partial-orders",
+        "title": "Órdenes parciales",
+        "week": 15,
+        "refs": [
+          {
+            "book": "Rosen",
+            "sections": "9.6"
+          }
+        ]
+      },
+      {
+        "id": "isomorphisms",
+        "title": "Isomorfismos de estructuras",
+        "week": 15,
+        "refs": []
+      }
+    ]
+  },
+  "1103": {
+    "code": "MATE-1103",
+    "name": "Teoría de Números",
+    "source": "Programa MATE-1103, segundo semestre de 2023",
+    "books": {
+      "Andrews": "G. Andrews, Number Theory, W. B. Saunders, 1971",
+      "Notas": "Notas del profesor"
+    },
+    "topics": [
+      {
+        "id": "induction-bases",
+        "title": "Inducción y representación en bases",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "1.1, 1.2"
+          }
+        ]
+      },
+      {
+        "id": "division-euclid",
+        "title": "Lema de la división y algoritmo de Euclides",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "2.1, 2.2"
+          }
+        ]
+      },
+      {
+        "id": "diophantine-fta",
+        "title": "Ecuaciones diofánticas lineales y teorema fundamental de la aritmética",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "2.3, 2.4"
+          }
+        ]
+      },
+      {
+        "id": "diophantine-systems",
+        "title": "Sistemas de ecuaciones diofánticas lineales y forma normal de Hermite",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Notas",
+            "sections": ""
+          }
+        ]
+      },
+      {
+        "id": "congruences-residues",
+        "title": "Congruencias y sistemas de residuos",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "4.1, 4.2"
+          }
+        ]
+      },
+      {
+        "id": "euler-fermat-wilson",
+        "title": "Resolución de congruencias; teoremas de Euler, Fermat y Wilson",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "5.1, 5.2"
+          }
+        ]
+      },
+      {
+        "id": "chinese-remainder",
+        "title": "Sistemas de congruencias y teorema chino del residuo",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "5.3"
+          }
+        ]
+      },
+      {
+        "id": "rsa",
+        "title": "Criptosistema RSA",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Notas",
+            "sections": ""
+          }
+        ]
+      },
+      {
+        "id": "arithmetic-functions",
+        "title": "Funciones aritméticas y función de Möbius",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "6.1, 6.4"
+          }
+        ]
+      },
+      {
+        "id": "mobius-inversion",
+        "title": "Funciones multiplicativas e inversión de Möbius",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "6.2, 6.3, 6.4"
+          }
+        ]
+      },
+      {
+        "id": "primitive-roots",
+        "title": "Raíces primitivas y su existencia",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "7.1, 7.2"
+          }
+        ]
+      },
+      {
+        "id": "combinatorics",
+        "title": "Permutaciones, combinaciones y coeficientes binomiales",
+        "week": 8,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "3.1"
+          }
+        ]
+      },
+      {
+        "id": "prime-counting",
+        "title": "Función de conteo de primos",
+        "week": 8,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "8.1"
+          }
+        ]
+      },
+      {
+        "id": "chebyshev",
+        "title": "Teorema de Chebyshev y distribución de los primos",
+        "week": 9,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "8.2, 8.3"
+          }
+        ]
+      },
+      {
+        "id": "quadratic-residues",
+        "title": "Residuos cuadráticos y símbolo de Legendre",
+        "week": 11,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "9.1, 9.2"
+          }
+        ]
+      },
+      {
+        "id": "quadratic-reciprocity",
+        "title": "Lema de Gauss y ley de reciprocidad cuadrática",
+        "week": 11,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "9.3"
+          }
+        ]
+      },
+      {
+        "id": "reciprocity-applications",
+        "title": "Aplicaciones de la reciprocidad cuadrática",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "9.4, 10.1"
+          }
+        ]
+      },
+      {
+        "id": "two-squares",
+        "title": "Primos como suma de dos cuadrados",
+        "week": 13,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "11.1"
+          },
+          {
+            "book": "Notas",
+            "sections": ""
+          }
+        ]
+      },
+      {
+        "id": "four-squares",
+        "title": "Suma de cuatro cuadrados y teorema de Lagrange",
+        "week": 14,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "11.2"
+          }
+        ]
+      },
+      {
+        "id": "partitions",
+        "title": "Particiones de un entero",
+        "week": 14,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "12.1, 12.2"
+          }
+        ]
+      },
+      {
+        "id": "euler-partition-theorem",
+        "title": "Teorema de Euler sobre particiones y otras identidades",
+        "week": 15,
+        "refs": [
+          {
+            "book": "Andrews",
+            "sections": "12.3, 12.4"
+          }
+        ]
+      }
+    ]
+  }
+}
