@@ -18,39 +18,39 @@
       </nav>
       <a class="ticket" href="/upload">Subir tarea</a>
     </header>
-    <main class="page">
-      <div class="entry-head">
-        <span class="number" id="number"></span>
-        <input class="title-input" id="title" type="text" aria-label="Título" placeholder="Sin título">
-        <p class="facts" id="facts"></p>
+    <main class="wall hanging" id="wall" data-wing="1102">
+      <textarea class="work-title" id="title" rows="1" aria-label="Título" placeholder="Sin título" spellcheck="false"></textarea>
+      <div class="work-line">
+        <p id="facts"></p>
+        <div class="tools" id="tools">
+          <button type="button" id="correct" disabled aria-expanded="false" aria-controls="source">Corregir el LaTeX</button>
+          <button type="button" id="pdf" disabled>Compilar PDF</button>
+          <button type="button" id="download" disabled>Descargar .tex</button>
+          <button type="button" id="retranscribe" disabled>Volver a transcribir</button>
+        </div>
       </div>
-      <div class="desk">
-        <section class="photos" id="photos" aria-label="Páginas originales"></section>
-        <section>
-          <div id="notice"></div>
-          <div id="unclear"></div>
-          <div class="preview" id="preview"></div>
-          <details class="source" open>
-            <summary class="section-label">LaTeX</summary>
-            <textarea id="latex" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
-          </details>
-          <div class="topics">
-            <p class="section-label">Salas donde está colgada</p>
-            <ul class="topic-list" id="topic-list"></ul>
-            <details class="topic-picker">
-              <summary>Cambiar temas</summary>
-              <div id="topic-picker"></div>
-            </details>
-          </div>
-          <div class="actions">
-            <button class="button primary-action" id="save" type="button">Guardar</button>
-            <button class="button" id="download" type="button">Descargar .tex</button>
-            <button class="button" id="pdf" type="button">Compilar PDF</button>
-            <button class="button quiet" id="retranscribe" type="button">Volver a transcribir</button>
-            <span class="message" id="message" role="status"></span>
-          </div>
-          <pre class="log" id="log" hidden></pre>
+      <pre class="cartel log" id="log" tabindex="-1" hidden></pre>
+      <div class="panels" id="panels">
+        <section class="original" id="photos" aria-label="Hojas originales"></section>
+        <section class="source" id="source" aria-label="LaTeX" hidden>
+          <div class="frame"><textarea id="latex" aria-label="LaTeX" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
         </section>
+        <section class="typeset" aria-label="Transcripción">
+          <div id="unclear"></div>
+          <div class="frame" id="sheet"></div>
+        </section>
+      </div>
+      <section class="hung-in">
+        <h2>Cuelga en estas salas</h2>
+        <div class="hung-rooms" id="topic-list"></div>
+        <details>
+          <summary>Cambiar salas</summary>
+          <div class="cartel room-picker" id="topic-picker"></div>
+        </details>
+      </section>
+      <div class="note" id="note" hidden>
+        <span id="message" role="status"></span>
+        <button type="button" id="save" hidden>Guardar</button>
       </div>
     </main>
     <footer class="colophon">

@@ -10,7 +10,9 @@ export const STATUS_LABELS = {
 };
 
 export async function fetchJson(url, options) {
-  const response = await fetch(url, options);
+  const response = await fetch(url, options).catch(() => {
+    throw new Error("El museo no responde. Revisa que esté encendido en la terminal y recarga la página.");
+  });
   if (!response.ok) {
     let detail = `Error ${response.status}`;
     try {

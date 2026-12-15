@@ -1,16 +1,18 @@
-import { STATUS_LABELS, escapeHtml, fetchJson, formatDate, refsText } from "./common.js";
+import { escapeHtml, fetchJson, formatDate, museumRooms, refsText, roomLink } from "./common.js";
 import { renderLatex } from "./render.js";
 
 const entryId = location.pathname.split("/").pop();
 const api = `/api/entries/${entryId}`;
 
 const el = Object.fromEntries(
-  ["number", "title", "facts", "photos", "notice", "unclear", "preview", "latex", "topic-list", "topic-picker",
-    "save", "download", "pdf", "retranscribe", "message", "log"].map((id) => [id, document.getElementById(id)]),
+  ["wall", "title", "facts", "correct", "download", "pdf", "retranscribe", "log", "panels", "photos", "source", "latex",
+    "unclear", "sheet", "topic-list", "topic-picker", "note", "message", "save"].map((id) => [id, document.getElementById(id)]),
 );
 
 let entry;
 let course;
+let rooms;
+let current = 1;
 let unsaved = false;
 let previewTimer;
 
@@ -18,7 +20,9 @@ const busy = () => entry.status === "pending" || entry.status === "transcribing"
 
 function showMessage(text, isError = false) {
   el.message.textContent = text;
-  el.message.classList.toggle("error", isError);
+  el.note.classList.toggle("error", isError);
+  el.save.hidden = !unsaved;
+  el.note.hidden = !text && !unsaved;
 }
 
 function markUnsaved() {
@@ -26,87 +30,106 @@ function markUnsaved() {
   showMessage("Cambios sin guardar");
 }
 
+function fitTitle() {
+  el.title.style.height = "auto";
+  el.title.style.height = `${el.title.scrollHeight}px`;
+}
+
 function selectedTopics() {
   return [...el["topic-picker"].querySelectorAll("input:checked")].map((input) => input.value);
 }
 
 function drawFacts() {
-  el.number.textContent = `Nº ${entry.id}`;
-  el.facts.innerHTML = `${escapeHtml(course.name)}, ${formatDate(entry.created)}.
-    <span class="status status-${entry.status}">${STATUS_LABELS[entry.status]}</span>`;
+  el.facts.textContent = `${course.name}, ${formatDate(entry.created)}. Nº\u00a0${entry.id}`;
   document.title = `${entry.title || entry.id} · Museo de matemáticas`;
 }
 
-function drawPhotos() {
-  el.photos.innerHTML = Array.from({ length: entry.pages }, (_, i) => {
-    const src = `${api}/pages/${String(i + 1).padStart(2, "0")}.jpg`;
-    return `<figure>
-      <a href="${src}" target="_blank"><img src="${src}" alt="Página ${i + 1}" loading="lazy"></a>
-      <figcaption>p. ${i + 1}</figcaption>
-    </figure>`;
-  }).join("");
+function drawPhoto() {
+  const src = `${api}/pages/${String(current).padStart(2, "0")}.jpg`;
+  const turns = entry.pages > 1
+    ? `<button type="button" data-page="${current - 1}" ${current === 1 ? "disabled" : ""}>Anterior</button>
+      <button type="button" data-page="${current + 1}" ${current === entry.pages ? "disabled" : ""}>Siguiente</button>`
+    : "";
+  el.photos.innerHTML = `<div class="frame"><img src="${src}" alt="Hoja ${current} de la tarea"></div>
+    <div class="sheet-foot">
+      <span aria-live="polite">${entry.pages > 1 ? `Hoja ${current} de ${entry.pages}` : "1 hoja"}</span>
+      ${turns}
+      <a href="${src}" target="_blank">Ampliar</a>
+    </div>`;
 }
 
-function drawNotice() {
-  if (busy()) {
-    el.notice.innerHTML = `<p class="notice">Transcribiendo. Suele tardar uno o dos minutos; esta página se actualiza sola.</p>`;
-  } else if (entry.status === "error") {
-    el.notice.innerHTML = `<div class="notice error">${escapeHtml(entry.error ?? "Algo falló.")}
-      <br><button class="button" type="button" data-retry>Reintentar</button></div>`;
-  } else {
-    el.notice.innerHTML = "";
-  }
+function turnTo(page) {
+  current = Math.min(Math.max(page, 1), entry.pages);
+  drawPhoto();
 }
 
 function drawUnclear() {
-  if (!entry.unclear?.length) {
-    el.unclear.innerHTML = "";
-    return;
-  }
-  const items = entry.unclear
-    .map((item) => `<li><span class="number">p. ${item.page}</span>${escapeHtml(item.note)}</li>`)
+  const items = (entry.unclear ?? [])
+    .map((item) => `<li><button type="button" data-page="${item.page}">Hoja ${item.page}</button> ${escapeHtml(item.note)}</li>`)
     .join("");
-  el.unclear.innerHTML = `<p class="section-label">Para revisar</p><ul class="unclear">${items}</ul>`;
+  el.unclear.innerHTML = items ? `<div class="cartel to-check"><p class="maker">Para revisar</p><ul>${items}</ul></div>` : "";
 }
 
 function drawTopics(ids) {
-  const chosen = course.topics.filter((topic) => ids.includes(topic.id));
+  const chosen = rooms.filter((room) => ids.includes(room.topic.id));
   el["topic-list"].innerHTML = chosen.length
     ? chosen
-        .map((topic) => `<li><a href="/room/${entry.course}/${topic.id}">${escapeHtml(topic.title)}</a><span class="refs">${escapeHtml(refsText(topic, course))}</span></li>`)
+        .map((room) => `<a class="doorway" href="${roomLink(room)}">
+          <span class="frame">${room.piece ? `<img src="/pieces/${room.piece}.jpg" alt="" loading="lazy">` : ""}</span>
+          <span class="doorway-text"><span>Sala ${room.number}</span> ${escapeHtml(room.topic.title)}
+            <small>${escapeHtml(refsText(room.topic, course))}</small></span>
+        </a>`)
         .join("")
-    : `<li class="empty">Sin temas asignados.</li>`;
+    : `<p>Todavía no cuelga en ninguna.</p>`;
 }
 
 function drawTopicPicker() {
-  el["topic-picker"].innerHTML = course.topics
+  el["topic-picker"].innerHTML = rooms
     .map(
-      (topic) => `<label>
-        <span class="week">sem. ${topic.week}</span>
+      ({ topic, number }) => `<label>
         <input type="checkbox" value="${topic.id}" ${entry.topics.includes(topic.id) ? "checked" : ""}>
-        <span>${escapeHtml(topic.title)}</span>
+        <span>${number}. ${escapeHtml(topic.title)}</span>
       </label>`,
     )
     .join("");
 }
 
-function drawPreview() {
-  el.preview.innerHTML = el.latex.value.trim()
-    ? renderLatex(el.latex.value)
-    : `<p class="empty">${busy() ? "Esperando la transcripción…" : "Vacío."}</p>`;
+function drawSheet() {
+  const written = el.latex.value.trim();
+  const failed = entry.status === "error";
+  const bare = busy() || (failed && !written);
+  el.sheet.classList.toggle("empty-frame", bare);
+  el.sheet.classList.toggle("preview", !bare);
+  if (busy()) {
+    el.sheet.innerHTML = `<p class="state" role="status">Transcribiendo</p><p>La transcripción aparece aquí sola. Puedes cerrar la página y volver después.</p>`;
+  } else if (bare) {
+    el.sheet.innerHTML = `<p class="state">No se pudo transcribir</p><p>${escapeHtml(entry.error ?? "Algo falló.")}</p>
+      <button type="button" data-retry>Reintentar</button>`;
+  } else {
+    el.sheet.innerHTML = written ? renderLatex(el.latex.value) : `<p class="empty">La hoja está en blanco. Escribe el LaTeX o vuelve a transcribir.</p>`;
+  }
+}
+
+function openSource(open) {
+  el.source.hidden = !open;
+  el.panels.classList.toggle("correcting", open);
+  el.correct.setAttribute("aria-expanded", open);
+  el.correct.textContent = open ? "Cerrar el LaTeX" : "Corregir el LaTeX";
+  if (open) el.latex.focus({ preventScroll: true });
 }
 
 function drawAll() {
   drawFacts();
-  drawNotice();
   drawUnclear();
   drawTopics(entry.topics);
   drawTopicPicker();
   el.title.value = entry.title;
+  fitTitle();
   el.latex.value = entry.latex;
   el.latex.readOnly = busy();
-  for (const id of ["save", "pdf", "retranscribe"]) el[id].disabled = busy();
-  drawPreview();
+  for (const id of ["correct", "pdf", "download", "retranscribe"]) el[id].disabled = busy();
+  drawSheet();
+  if (entry.status === "error" && entry.latex.trim()) showMessage(entry.error ?? "Algo falló.", true);
 }
 
 async function load() {
@@ -135,8 +158,10 @@ async function save() {
     latex: el.latex.value,
   };
   unsaved = false;
+  el.log.hidden = true;
   drawFacts();
   showMessage("Guardado");
+  setTimeout(() => el.message.textContent === "Guardado" && showMessage(""), 2500);
 }
 
 async function saveIfNeeded() {
@@ -163,7 +188,8 @@ async function buildPdf() {
       const { log } = await response.json();
       el.log.textContent = log;
       el.log.hidden = false;
-      showMessage("No compiló", true);
+      el.log.focus();
+      showMessage("El LaTeX no compiló. Arriba está lo que dijo el compilador.", true);
       return;
     }
     const url = URL.createObjectURL(await response.blob());
@@ -183,17 +209,41 @@ function report(action) {
 el.latex.addEventListener("input", () => {
   markUnsaved();
   clearTimeout(previewTimer);
-  previewTimer = setTimeout(drawPreview, 200);
+  previewTimer = setTimeout(drawSheet, 200);
 });
 
-el.title.addEventListener("input", markUnsaved);
+el.title.addEventListener("input", () => {
+  el.title.value = el.title.value.replace(/\n/g, " ");
+  fitTitle();
+  markUnsaved();
+});
+
+el.title.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter") return;
+  event.preventDefault();
+  el.title.blur();
+});
+
+window.addEventListener("resize", fitTitle);
+document.fonts.ready.then(fitTitle);
+
+el.correct.addEventListener("click", () => openSource(el.source.hidden));
+
+el.panels.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-page]");
+  if (!button) return;
+  const label = button.textContent;
+  turnTo(Number(button.dataset.page));
+  const again = [...el.photos.querySelectorAll("button:enabled")];
+  if (!button.isConnected) (again.find((b) => b.textContent === label) ?? again[0])?.focus();
+});
 
 el["topic-picker"].addEventListener("change", () => {
   markUnsaved();
   drawTopics(selectedTopics());
 });
 
-el.notice.addEventListener("click", (event) => {
+el.sheet.addEventListener("click", (event) => {
   if (!event.target.closest("[data-retry]")) return;
   report(async () => {
     await fetchJson(`${api}/transcribe`, { method: "POST" });
@@ -223,11 +273,14 @@ window.addEventListener("beforeunload", (event) => {
   if (unsaved) event.preventDefault();
 });
 
+el.wall.dataset.wing = entryId.split("-")[0];
+
 try {
-  const [courses, first] = await Promise.all([fetchJson("/api/courses"), fetchJson(api)]);
-  course = courses[first.course];
+  const [museum, first] = await Promise.all([fetchJson("/api/museum"), fetchJson(api)]);
+  course = museum.courses[first.course];
+  rooms = museumRooms(museum).filter((room) => room.key === first.course);
   entry = first;
-  drawPhotos();
+  drawPhoto();
   drawAll();
   if (busy()) setTimeout(poll, 3000);
 } catch (error) {

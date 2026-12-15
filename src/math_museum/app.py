@@ -44,9 +44,16 @@ def run_transcription(entry_id: str) -> None:
     )
 
 
+def page(name: str) -> HTMLResponse:
+    version = max(file.stat().st_mtime_ns for file in STATIC.iterdir())
+    html = (STATIC / name).read_text(encoding="utf-8")
+    return HTMLResponse(html.replace('"/static/', f'"/build/{version}/'))
+
+
 def create_app(access_key: str) -> FastAPI:
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
+    app.mount("/build/{version}", StaticFiles(directory=STATIC), name="build")
     PIECES.mkdir(parents=True, exist_ok=True)
     app.mount("/pieces", StaticFiles(directory=PIECES), name="pieces")
     scenes.DRAFTS.mkdir(parents=True, exist_ok=True)
@@ -68,36 +75,42 @@ def create_app(access_key: str) -> FastAPI:
             status_code=401,
         )
 
+    @app.middleware("http")
+    async def check_for_updates(request: Request, call_next):
+        response = await call_next(request)
+        response.headers.setdefault("Cache-Control", "no-cache")
+        return response
+
     @app.exception_handler(storage.NotFound)
     async def not_found(_request, _error):
         return JSONResponse({"detail": "No existe."}, status_code=404)
 
     @app.get("/")
     def home_page():
-        return FileResponse(STATIC / "home.html")
+        return page("home.html")
 
     @app.get("/plan")
     def plan_page():
-        return FileResponse(STATIC / "plan.html")
+        return page("plan.html")
 
     @app.get("/room/{course}/{topic}")
     def room_page(course: str, topic: str):
         if not is_room(course, topic):
             raise HTTPException(404, "No existe esa sala.")
-        return FileResponse(STATIC / "room.html")
+        return page("room.html")
 
     @app.get("/archive")
     def archive_page():
-        return FileResponse(STATIC / "archive.html")
+        return page("archive.html")
 
     @app.get("/upload")
     def upload_page():
-        return FileResponse(STATIC / "upload.html")
+        return page("upload.html")
 
     @app.get("/entry/{entry_id}")
     def entry_page(entry_id: str):
         storage.read(entry_id)
-        return FileResponse(STATIC / "entry.html")
+        return page("entry.html")
 
     @app.get("/api/courses")
     def get_courses():
