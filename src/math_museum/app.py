@@ -6,11 +6,12 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Redirect
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import latex, storage
-from .courses import COURSES, known_topics
+from . import latex, scenes, storage
+from .courses import COURSES, MUSEUM, is_room, known_topics
 from .transcribe import TranscriptionError, transcribe
 
 STATIC = Path(__file__).parent / "static"
+PIECES = Path(__file__).resolve().parents[2] / "pieces" / "video"
 LOCAL_HOSTS = {"127.0.0.1", "::1"}
 COOKIE_MAX_AGE = 60 * 60 * 24 * 365
 
@@ -46,6 +47,10 @@ def run_transcription(entry_id: str) -> None:
 def create_app(access_key: str) -> FastAPI:
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
+    PIECES.mkdir(parents=True, exist_ok=True)
+    app.mount("/pieces", StaticFiles(directory=PIECES), name="pieces")
+    scenes.DRAFTS.mkdir(parents=True, exist_ok=True)
+    app.mount("/drafts", StaticFiles(directory=scenes.DRAFTS), name="drafts")
 
     @app.middleware("http")
     async def require_key(request: Request, call_next):
@@ -68,8 +73,22 @@ def create_app(access_key: str) -> FastAPI:
         return JSONResponse({"detail": "No existe."}, status_code=404)
 
     @app.get("/")
-    def index_page():
-        return FileResponse(STATIC / "index.html")
+    def home_page():
+        return FileResponse(STATIC / "home.html")
+
+    @app.get("/plan")
+    def plan_page():
+        return FileResponse(STATIC / "plan.html")
+
+    @app.get("/room/{course}/{topic}")
+    def room_page(course: str, topic: str):
+        if not is_room(course, topic):
+            raise HTTPException(404, "No existe esa sala.")
+        return FileResponse(STATIC / "room.html")
+
+    @app.get("/archive")
+    def archive_page():
+        return FileResponse(STATIC / "archive.html")
 
     @app.get("/upload")
     def upload_page():
@@ -83,6 +102,67 @@ def create_app(access_key: str) -> FastAPI:
     @app.get("/api/courses")
     def get_courses():
         return COURSES
+
+    @app.get("/api/museum")
+    def get_museum():
+        pieces = sorted(p.stem for p in PIECES.glob("*.mp4"))
+        exhibits = {
+            topic: {**exhibit, "piece": exhibit.get("piece") or (topic if topic in pieces else None)}
+            for topic, exhibit in MUSEUM.items()
+        }
+        return {
+            "courses": COURSES,
+            "exhibits": exhibits,
+            "pieces": pieces,
+            "scene_model": scenes.model_name(),
+            "entries": [
+                {
+                    "id": e["id"],
+                    "course": e["course"],
+                    "title": e.get("title", ""),
+                    "topics": e.get("topics", []),
+                    "pages": e.get("pages", 0),
+                    "created": e.get("created", ""),
+                    "status": e.get("status", "pending"),
+                }
+                for e in storage.list_entries()
+            ],
+        }
+
+    def room_or_404(course: str, topic: str) -> None:
+        if not is_room(course, topic):
+            raise HTTPException(404, "No existe esa sala.")
+
+    @app.get("/api/rooms/{course}/{topic}/draft")
+    def get_draft(course: str, topic: str):
+        room_or_404(course, topic)
+        return scenes.read_status(topic) or {"status": "none"}
+
+    @app.post("/api/rooms/{course}/{topic}/draft", status_code=202)
+    def start_draft(course: str, topic: str):
+        room_or_404(course, topic)
+        try:
+            return scenes.start(course, topic)
+        except scenes.SceneError as e:
+            raise HTTPException(409, str(e))
+
+    @app.post("/api/rooms/{course}/{topic}/draft/publish")
+    def publish_draft(course: str, topic: str):
+        room_or_404(course, topic)
+        try:
+            scenes.publish(topic)
+        except scenes.SceneError as e:
+            raise HTTPException(409, str(e))
+        return {"piece": topic}
+
+    @app.delete("/api/rooms/{course}/{topic}/draft")
+    def discard_draft(course: str, topic: str):
+        room_or_404(course, topic)
+        try:
+            scenes.discard(topic)
+        except scenes.SceneError as e:
+            raise HTTPException(409, str(e))
+        return {"status": "none"}
 
     @app.get("/api/entries")
     def get_entries():

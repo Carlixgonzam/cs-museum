@@ -103,6 +103,10 @@ def transcribe(pages: list[Path], course: str, title: str) -> dict:
     except anthropic.RateLimitError:
         raise TranscriptionError("Se alcanzó el límite de uso de la API. Intenta de nuevo en un rato.")
     except anthropic.APIStatusError as e:
+        if "credit balance" in str(e.message):
+            raise TranscriptionError(
+                "La cuenta de la API no tiene créditos. Cárgalos en console.anthropic.com, en Plans & Billing."
+            )
         raise TranscriptionError(f"La API respondió {e.status_code}: {e.message}")
     except anthropic.APIConnectionError:
         raise TranscriptionError("No hay conexión con la API.")

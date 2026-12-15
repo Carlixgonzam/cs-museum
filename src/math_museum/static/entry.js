@@ -52,7 +52,7 @@ function drawNotice() {
     el.notice.innerHTML = `<p class="notice">Transcribiendo. Suele tardar uno o dos minutos; esta página se actualiza sola.</p>`;
   } else if (entry.status === "error") {
     el.notice.innerHTML = `<div class="notice error">${escapeHtml(entry.error ?? "Algo falló.")}
-      <br><button class="button secondary" type="button" data-retry>Reintentar</button></div>`;
+      <br><button class="button" type="button" data-retry>Reintentar</button></div>`;
   } else {
     el.notice.innerHTML = "";
   }
@@ -73,7 +73,7 @@ function drawTopics(ids) {
   const chosen = course.topics.filter((topic) => ids.includes(topic.id));
   el["topic-list"].innerHTML = chosen.length
     ? chosen
-        .map((topic) => `<li>${escapeHtml(topic.title)}<span class="refs">${escapeHtml(refsText(topic, course))}</span></li>`)
+        .map((topic) => `<li><a href="/room/${entry.course}/${topic.id}">${escapeHtml(topic.title)}</a><span class="refs">${escapeHtml(refsText(topic, course))}</span></li>`)
         .join("")
     : `<li class="empty">Sin temas asignados.</li>`;
 }

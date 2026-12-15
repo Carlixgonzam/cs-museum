@@ -5,19 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tarea · Museo de matemáticas</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
+    <link rel="icon" href="/static/favicon.svg">
     <link rel="stylesheet" href="/static/style.css">
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
   </head>
   <body>
-    <header class="top">
-      <a class="wordmark" href="/">Museo de matemáticas</a>
-      <nav>
-        <a href="/">Archivo</a>
-        <a href="/upload">Subir tarea</a>
+    <header class="masthead">
+      <a class="wordmark" href="/"><span class="emblem" aria-hidden="true"></span>Museo de matemáticas</a>
+      <nav class="primary" aria-label="Principal">
+        <a href="/plan">Plano</a>
+        <a href="/archive">Archivo</a>
       </nav>
+      <a class="ticket" href="/upload">Subir tarea</a>
     </header>
-    <main>
-      <div class="label-card">
+    <main class="page">
+      <div class="entry-head">
         <span class="number" id="number"></span>
         <input class="title-input" id="title" type="text" aria-label="Título" placeholder="Sin título">
         <p class="facts" id="facts"></p>
@@ -33,7 +35,7 @@
             <textarea id="latex" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
           </details>
           <div class="topics">
-            <p class="section-label">Temas del curso</p>
+            <p class="section-label">Salas donde está colgada</p>
             <ul class="topic-list" id="topic-list"></ul>
             <details class="topic-picker">
               <summary>Cambiar temas</summary>
@@ -41,9 +43,9 @@
             </details>
           </div>
           <div class="actions">
-            <button class="button" id="save" type="button">Guardar</button>
-            <button class="button secondary" id="download" type="button">Descargar .tex</button>
-            <button class="button secondary" id="pdf" type="button">Compilar PDF</button>
+            <button class="button primary-action" id="save" type="button">Guardar</button>
+            <button class="button" id="download" type="button">Descargar .tex</button>
+            <button class="button" id="pdf" type="button">Compilar PDF</button>
             <button class="button quiet" id="retranscribe" type="button">Volver a transcribir</button>
             <span class="message" id="message" role="status"></span>
           </div>
@@ -51,6 +53,26 @@
         </section>
       </div>
     </main>
+    <footer class="colophon">
+      <div class="colophon-grid">
+        <div>
+          <a class="wordmark" href="/"><span class="emblem" aria-hidden="true"></span>Museo de matemáticas</a>
+          <p>Una sala por cada tema de Matemática Estructural y Teoría de Números, con las tareas hechas a mano colgadas en sus paredes.</p>
+        </div>
+        <div>
+          <h2>Visitar</h2>
+          <a href="/plan">Plano</a>
+          <a href="/archive">Archivo</a>
+          <a href="/upload">Subir tarea</a>
+        </div>
+        <div>
+          <h2>Más allá del museo</h2>
+          <a href="https://github.com/Carlixgonzam/manim-clases/releases/latest" target="_blank" rel="noopener">Lecciones completas de teoría de números</a>
+          <a href="https://github.com/Carlixgonzam/math-museum" target="_blank" rel="noopener">Código del museo</a>
+        </div>
+      </div>
+      <p class="fine">Animaciones hechas con Manim. Texto en Latin Modern, bajo la licencia GUST.</p>
+    </footer>
     <script type="module" src="/static/entry.js"></script>
   </body>
 </html>

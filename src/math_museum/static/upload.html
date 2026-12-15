@@ -4,17 +4,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Subir tarea · Museo de matemáticas</title>
+    <link rel="icon" href="/static/favicon.svg">
     <link rel="stylesheet" href="/static/style.css">
   </head>
   <body>
-    <header class="top">
-      <a class="wordmark" href="/">Museo de matemáticas</a>
-      <nav>
-        <a href="/">Archivo</a>
-        <a href="/upload" aria-current="page">Subir tarea</a>
+    <header class="masthead">
+      <a class="wordmark" href="/"><span class="emblem" aria-hidden="true"></span>Museo de matemáticas</a>
+      <nav class="primary" aria-label="Principal">
+        <a href="/plan">Plano</a>
+        <a href="/archive">Archivo</a>
       </nav>
+      <a class="ticket" href="/upload" aria-current="page">Subir tarea</a>
     </header>
-    <main class="narrow">
+    <main class="page narrow">
+      <span class="kicker">Nueva adquisición</span>
       <h1>Subir tarea</h1>
       <p class="lede">Fotos de las páginas en orden. La transcripción tarda uno o dos minutos.</p>
       <form id="upload-form">
@@ -35,10 +38,30 @@
             <input type="file" id="picker" accept="image/*" multiple hidden>
           </label>
         </div>
-        <button class="button" type="submit" disabled>Transcribir</button>
+        <button class="button primary-action" type="submit" disabled>Transcribir</button>
         <p class="message" id="message" role="status"></p>
       </form>
     </main>
+    <footer class="colophon">
+      <div class="colophon-grid">
+        <div>
+          <a class="wordmark" href="/"><span class="emblem" aria-hidden="true"></span>Museo de matemáticas</a>
+          <p>Una sala por cada tema de Matemática Estructural y Teoría de Números, con las tareas hechas a mano colgadas en sus paredes.</p>
+        </div>
+        <div>
+          <h2>Visitar</h2>
+          <a href="/plan">Plano</a>
+          <a href="/archive">Archivo</a>
+          <a href="/upload">Subir tarea</a>
+        </div>
+        <div>
+          <h2>Más allá del museo</h2>
+          <a href="https://github.com/Carlixgonzam/manim-clases/releases/latest" target="_blank" rel="noopener">Lecciones completas de teoría de números</a>
+          <a href="https://github.com/Carlixgonzam/math-museum" target="_blank" rel="noopener">Código del museo</a>
+        </div>
+      </div>
+      <p class="fine">Animaciones hechas con Manim. Texto en Latin Modern, bajo la licencia GUST.</p>
+    </footer>
     <script type="module" src="/static/upload.js"></script>
   </body>
 </html>

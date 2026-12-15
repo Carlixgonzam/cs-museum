@@ -1,6 +1,8 @@
 # math-museum
 
 Fotos de tareas de matemáticas escritas a mano → LaTeX sin estilos, revisado al lado de la foto.
+Cada tema del programa es una sala de un museo, con una animación hecha en Manim y las tareas
+de ese tema colgadas en la pared.
 
 Cursos: MATE-1102 Matemática Estructural y MATE-1103 Teoría de Números. Los temas y las
 secciones de los libros salen de los programas de cada curso (`src/math_museum/courses.json`).
@@ -21,3 +23,35 @@ Para compilar el PDF hace falta `latexmk` (MacTeX o BasicTeX).
 
 `archive/<curso>-<número>/`: las páginas en `pages/`, la transcripción en
 `transcription.tex` y el resto en `meta.json`. La carpeta está fuera de git.
+
+## El museo
+
+`/` es el plano: una sala por tema, en el orden del semestre. Las cédulas (origen, fecha y
+texto de cada sala) están en `src/math_museum/museum.json`; ahí también se dice qué animación
+va en cada sala. Las salas sin animación aparecen "en montaje".
+
+Las animaciones están en `pieces/` y se hacen con `manimgx`:
+
+```sh
+pieces/render.sh          # todas
+pieces/render.sh crt      # solo una
+```
+
+Cada una queda en `pieces/video/` como `.mp4`, con su póster `.jpg`.
+
+## Montar una sala
+
+Las salas en montaje tienen el botón "Montar sala". Un modelo escribe la escena con la cédula de la
+sala y dos piezas como ejemplo, `manimgx inspect` la revisa y, si algo falla, el error vuelve al
+modelo (hasta 4 intentos). El borrador queda en `pieces/drafts/` hasta que se cuelga o se descarta;
+al colgarlo pasa a `pieces/<tema>.py` y `pieces/video/<tema>.mp4`.
+
+El modelo se escoge con `SCENE_MODEL` en `.env`:
+
+- vacío o `claude`: Claude Opus 5.5, con los créditos de `ANTHROPIC_API_KEY`.
+- `ollama` o `ollama:<modelo>`: un modelo local con [Ollama](https://ollama.com), gratis y sin
+  cuenta. Por defecto `qwen2.5-coder:7b` (`ollama pull qwen2.5-coder:7b`).
+
+Antes de ejecutar una escena se revisa el código: solo puede importar `manimgx`, `style` y módulos
+de matemáticas, y no puede abrir archivos ni ejecutar comandos. Es un filtro, no un aislamiento
+completo: revisa el borrador antes de colgarlo.

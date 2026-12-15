@@ -1,0 +1,183 @@
+{
+  "propositional-logic": {
+    "origin": "George Boole", "date": "1854",
+    "text": "Las proposiciones se combinan con conectivos y su verdad depende solo de la de sus partes. Una tabla de verdad recorre todos los casos: dos fórmulas son equivalentes cuando sus tablas coinciden."
+  },
+  "quantifiers": {
+    "origin": "Gottlob Frege, Begriffsschrift", "date": "1879",
+    "text": "$\\forall$ habla de todos y $\\exists$ de alguno. El orden importa: $\\forall x\\, \\exists y$ no dice lo mismo que $\\exists y\\, \\forall x$."
+  },
+  "direct-proof": {
+    "origin": "Aristóteles, Analíticos primeros", "date": "c. 350 a. C.",
+    "text": "De las hipótesis a la conclusión, paso a paso. La contrapositiva prueba $P \\to Q$ mostrando $\\neg Q \\to \\neg P$, que es la misma afirmación."
+  },
+  "contradiction-existence": {
+    "origin": "Euclides, Elementos IX.20", "date": "c. 300 a. C.",
+    "text": "Se supone lo contrario hasta llegar a un absurdo. La prueba de Euclides de que hay infinitos primos es el ejemplo clásico."
+  },
+  "sets": {
+    "origin": "Georg Cantor", "date": "1874",
+    "text": "Un conjunto queda determinado por sus elementos. Para probar $A = B$ se prueban las dos contenencias, $A \\subseteq B$ y $B \\subseteq A$."
+  },
+  "set-operations": {
+    "origin": "Augustus De Morgan", "date": "1847",
+    "text": "Unión, intersección, diferencia y complemento. Las leyes de De Morgan cambian una por otra al negar: $(A \\cup B)^c = A^c \\cap B^c$."
+  },
+  "functions": {
+    "origin": "Peter Gustav Lejeune Dirichlet", "date": "1837",
+    "text": "Una función asigna a cada elemento del dominio exactamente uno del codominio. Inyectiva, sobreyectiva y biyectiva dicen cuánto se pierde y cuánto se cubre."
+  },
+  "cardinality": {
+    "origin": "Georg Cantor", "date": "1891", "piece": "cantor",
+    "text": "Dos conjuntos tienen el mismo tamaño si hay una biyección entre ellos. El argumento diagonal construye una sucesión que difiere de cada una de la lista: no hay lista completa."
+  },
+  "schroder-bernstein": {
+    "origin": "Richard Dedekind y Felix Bernstein", "date": "1887–1897",
+    "text": "Si $A$ se inyecta en $B$ y $B$ en $A$, hay una biyección entre ellos, aunque ninguna de las dos inyecciones lo sea."
+  },
+  "divisibility-modular": {
+    "origin": "Carl Friedrich Gauss, Disquisitiones Arithmeticae", "date": "1801", "piece": "clock", "lesson": 1,
+    "text": "$a \\mid b$ si $b = ak$ para algún entero $k$. Gauss escribió $a \\equiv b \\pmod n$ para decir que $n \\mid a - b$: es enrollar la recta numérica en un círculo de $n$ posiciones."
+  },
+  "fta-gcd-euclid": {
+    "origin": "Euclides, Elementos VII.1–2", "date": "c. 300 a. C.", "piece": "euclid", "lesson": 1,
+    "text": "El máximo común divisor aparece dividiendo una y otra vez: lo que sobra al final cabe exacto en los dos números. Todo entero mayor que 1 es producto de primos de una sola forma."
+  },
+  "bezout": {
+    "origin": "Claude-Gaspard Bachet de Méziriac", "date": "1624", "lesson": 2,
+    "text": "$\\operatorname{mcd}(a, b) = ax + by$ para algunos enteros $x, y$. Los coeficientes salen de recorrer el algoritmo de Euclides hacia atrás."
+  },
+  "modular-inverses": {
+    "lesson": 2,
+    "text": "$a$ tiene inverso módulo $n$ exactamente cuando $\\operatorname{mcd}(a, n) = 1$. La identidad de Bézout lo construye: si $ax + ny = 1$, entonces $ax \\equiv 1 \\pmod n$."
+  },
+  "chinese-remainder": {
+    "origin": "Sunzi Suanjing", "date": "siglos III–V", "piece": "crt", "lesson": 3,
+    "text": "Si los módulos son coprimos, un sistema de congruencias tiene una única solución módulo el producto. En la tabla, el recorrido en diagonal pasa por cada casilla una sola vez."
+  },
+  "fermat-wilson": {
+    "origin": "Pierre de Fermat; John Wilson y Joseph-Louis Lagrange", "date": "1640–1771", "lesson": 3,
+    "text": "Si $p$ es primo y $p \\nmid a$, entonces $a^{p-1} \\equiv 1 \\pmod p$. Wilson: $(p-1)! \\equiv -1 \\pmod p$ exactamente cuando $p$ es primo."
+  },
+  "euler-phi": {
+    "origin": "Leonhard Euler", "date": "1763", "lesson": 4,
+    "text": "$\\varphi(n)$ cuenta los enteros entre $1$ y $n$ coprimos con $n$. Es multiplicativa: $\\varphi(mn) = \\varphi(m)\\varphi(n)$ cuando $\\operatorname{mcd}(m, n) = 1$."
+  },
+  "induction": {
+    "origin": "Blaise Pascal, Traité du triangle arithmétique", "date": "1654",
+    "text": "Si vale para el primer caso y cada caso implica el siguiente, vale para todos."
+  },
+  "strong-induction": {
+    "text": "En el paso inductivo se pueden usar todos los casos anteriores, no solo el inmediato. Es equivalente al principio del buen orden: todo subconjunto no vacío de $\\mathbb{N}$ tiene mínimo."
+  },
+  "counting-pigeonhole": {
+    "origin": "Peter Gustav Lejeune Dirichlet", "date": "1834",
+    "text": "Si se reparten más de $n$ objetos en $n$ cajas, alguna recibe al menos dos."
+  },
+  "permutations-combinations": {
+    "text": "Ordenar $k$ de $n$ objetos se puede hacer de $n!/(n-k)!$ formas; escogerlos sin importar el orden, de $\\binom{n}{k}$."
+  },
+  "binomial": {
+    "origin": "Blaise Pascal; antes al-Karajī y Yang Hui", "date": "1654", "piece": "pascal",
+    "text": "Cada número del triángulo es la suma de los dos de arriba, y son los coeficientes de $(x + y)^n$. Los impares dibujan el triángulo de Sierpinski."
+  },
+  "counting-with-repetition": {
+    "text": "Escoger $k$ elementos de $n$ tipos con repetición es ordenar $k$ estrellas y $n - 1$ barras: $\\binom{n + k - 1}{k}$ formas."
+  },
+  "relations": {
+    "origin": "Augustus De Morgan", "date": "1860",
+    "text": "Una relación es un conjunto de parejas. Reflexiva, simétrica, antisimétrica y transitiva son las propiedades que deciden qué estructura es."
+  },
+  "equivalence-relations": {
+    "piece": "clock",
+    "text": "Reflexiva, simétrica y transitiva: parte el conjunto en clases disjuntas. La congruencia módulo $n$ parte a $\\mathbb{Z}$ en $n$ clases, una por rayo."
+  },
+  "closures": {
+    "text": "La clausura transitiva agrega lo mínimo para que la relación sea transitiva: todas las parejas unidas por un camino."
+  },
+  "partial-orders": {
+    "origin": "Felix Hausdorff, Grundzüge der Mengenlehre", "date": "1914", "piece": "hasse",
+    "text": "Reflexiva, antisimétrica y transitiva, sin pedir que todos se comparen. El diagrama de Hasse guarda solo las relaciones que no se deducen de otras."
+  },
+  "isomorphisms": {
+    "text": "Una biyección que respeta la estructura: los dos objetos son el mismo con otros nombres."
+  },
+  "induction-bases": {
+    "text": "Todo entero positivo se escribe de forma única en base $b$. La prueba es una inducción sobre el número."
+  },
+  "division-euclid": {
+    "origin": "Euclides, Elementos VII.1–2", "date": "c. 300 a. C.", "piece": "euclid", "lesson": 1,
+    "text": "Dados $a$ y $b > 0$ hay únicos $q$ y $r$ con $a = bq + r$ y $0 \\le r < b$. Repetirlo con $b$ y $r$ es el algoritmo de Euclides."
+  },
+  "diophantine-fta": {
+    "origin": "Diofanto de Alejandría, Arithmetica", "date": "c. 250", "lesson": 2,
+    "text": "$ax + by = c$ tiene soluciones enteras exactamente cuando $\\operatorname{mcd}(a, b) \\mid c$, y conocida una se obtienen todas."
+  },
+  "diophantine-systems": {
+    "origin": "Charles Hermite", "date": "1851",
+    "text": "Un sistema lineal sobre $\\mathbb{Z}$ se resuelve llevando la matriz a la forma normal de Hermite con operaciones enteras invertibles."
+  },
+  "congruences-residues": {
+    "origin": "Carl Friedrich Gauss, Disquisitiones Arithmeticae", "date": "1801", "piece": "clock", "lesson": 3,
+    "text": "Un sistema completo de residuos toma un representante de cada clase módulo $n$. En la espiral, uno por rayo."
+  },
+  "euler-fermat-wilson": {
+    "origin": "Pierre de Fermat, Leonhard Euler y Joseph-Louis Lagrange", "date": "1640–1771", "lesson": 3,
+    "text": "Si $\\operatorname{mcd}(a, n) = 1$, entonces $a^{\\varphi(n)} \\equiv 1 \\pmod n$. Fermat es el caso en que $n$ es primo."
+  },
+  "rsa": {
+    "origin": "Ron Rivest, Adi Shamir y Leonard Adleman", "date": "1977", "lesson": 4,
+    "text": "Cifrar es elevar a $e$ módulo $n = pq$; descifrar, elevar a $d$ con $ed \\equiv 1 \\pmod{\\varphi(n)}$. Romperlo parece exigir factorizar $n$."
+  },
+  "arithmetic-functions": {
+    "origin": "August Ferdinand Möbius", "date": "1832",
+    "text": "$\\mu(n)$ vale $0$ si $n$ tiene un factor cuadrado y, si no, $(-1)^k$ con $k$ el número de primos de $n$."
+  },
+  "mobius-inversion": {
+    "origin": "August Ferdinand Möbius", "date": "1832",
+    "text": "Si $g(n) = \\sum_{d \\mid n} f(d)$, entonces $f(n) = \\sum_{d \\mid n} \\mu(d)\\, g(n/d)$."
+  },
+  "primitive-roots": {
+    "origin": "Carl Friedrich Gauss, Disquisitiones Arithmeticae", "date": "1801",
+    "text": "$g$ es raíz primitiva módulo $p$ si sus potencias recorren todos los residuos no nulos. Existen para todo primo."
+  },
+  "combinatorics": {
+    "origin": "Blaise Pascal; antes al-Karajī y Yang Hui", "date": "1654", "piece": "pascal",
+    "text": "$\\binom{n}{k}$ cuenta los subconjuntos de $k$ elementos y cumple $\\binom{n}{k} = \\binom{n-1}{k-1} + \\binom{n-1}{k}$."
+  },
+  "prime-counting": {
+    "origin": "Adrien-Marie Legendre y Carl Friedrich Gauss", "date": "1792–1798",
+    "text": "$\\pi(x)$ cuenta los primos hasta $x$. Crece como $x / \\ln x$."
+  },
+  "chebyshev": {
+    "origin": "Pafnuti Chebyshev", "date": "1852",
+    "text": "Entre $n$ y $2n$ siempre hay un primo, y $\\pi(x)$ queda entre dos múltiplos de $x / \\ln x$."
+  },
+  "quadratic-residues": {
+    "origin": "Adrien-Marie Legendre", "date": "1798",
+    "text": "$a$ es residuo cuadrático módulo $p$ si es congruente con un cuadrado. El símbolo $\\left(\\frac{a}{p}\\right)$ vale $1$, $-1$ o $0$."
+  },
+  "quadratic-reciprocity": {
+    "origin": "Carl Friedrich Gauss", "date": "1796",
+    "text": "Para primos impares distintos, $\\left(\\frac{p}{q}\\right)\\left(\\frac{q}{p}\\right) = (-1)^{\\frac{p-1}{2}\\cdot\\frac{q-1}{2}}$."
+  },
+  "reciprocity-applications": {
+    "text": "La reciprocidad convierte preguntas sobre módulos grandes en otras sobre módulos pequeños."
+  },
+  "two-squares": {
+    "origin": "Pierre de Fermat; demostrado por Leonhard Euler", "date": "1640–1749",
+    "text": "Un primo impar es suma de dos cuadrados exactamente cuando $p \\equiv 1 \\pmod 4$."
+  },
+  "four-squares": {
+    "origin": "Joseph-Louis Lagrange", "date": "1770",
+    "text": "Todo entero positivo es suma de cuatro cuadrados."
+  },
+  "partitions": {
+    "origin": "Leonhard Euler, Introductio in analysin infinitorum", "date": "1748",
+    "text": "$p(n)$ cuenta las formas de escribir $n$ como suma de enteros positivos sin importar el orden."
+  },
+  "euler-partition-theorem": {
+    "origin": "Leonhard Euler", "date": "1748",
+    "text": "Hay tantas particiones de $n$ en partes impares como en partes distintas."
+  }
+}

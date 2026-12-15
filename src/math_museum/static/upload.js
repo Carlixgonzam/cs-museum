@@ -93,7 +93,7 @@ options.innerHTML = keys
   .map(
     (key) => `<label class="course-option">
       <input type="radio" name="course" value="${key}" ${key === selected ? "checked" : ""}>
-      <span class="code">${courses[key].code}</span>
+      <span class="number">${courses[key].code}</span>
       ${escapeHtml(courses[key].name)}
     </label>`,
   )

@@ -4,3 +4,5 @@ __pycache__/
 archive/
 .DS_Store
 .env
+
+pieces/drafts/
