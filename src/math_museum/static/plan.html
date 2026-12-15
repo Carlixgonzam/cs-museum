@@ -16,21 +16,8 @@
       </nav>
       <a class="ticket" href="/upload">Subir tarea</a>
     </header>
-    <main class="page">
-      <h1>Plano del museo</h1>
-      <p class="lede">Una sala por tema, en el orden del semestre. El recorrido empieza en la entrada de cada ala y sigue la línea punteada.</p>
-      <div class="view-switch" role="group" aria-label="Vista">
-        <button type="button" data-view="plan" aria-pressed="true">Plano</button>
-        <button type="button" data-view="list" aria-pressed="false">Lista</button>
-      </div>
-      <ul class="legend">
-        <li id="legend-unfinished" hidden><svg width="22" height="16" viewBox="0 0 22 16"><defs><pattern id="legend-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#000" stroke-width="1"/></pattern></defs><rect x="1" y="1" width="20" height="14" fill="url(#legend-hatch)" opacity="0.3" stroke="#000"/></svg>Sala en montaje</li>
-        <li><svg width="30" height="6" viewBox="0 0 30 6"><line x1="2" y1="3" x2="28" y2="3" stroke="#a07a2c" stroke-width="1.5" stroke-dasharray="1 4" stroke-linecap="round"/></svg>Recorrido</li>
-        <li><span style="color:#a07a2c">2 tareas</span>Tareas colgadas en la sala</li>
-      </ul>
-      <div id="wings"><p class="empty">Cargando el plano…</p></div>
-    </main>
-    <footer class="colophon">
+    <main id="wings"></main>
+    <footer class="colophon flush">
       <nav aria-label="Pie de página">
         <a href="/plan">Plano</a>
         <a href="/archive">Archivo</a>

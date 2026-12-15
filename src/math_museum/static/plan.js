@@ -1,185 +1,183 @@
-import { escapeHtml, fetchJson } from "./common.js";
+import { escapeHtml, fetchJson, museumRooms, roomLink } from "./common.js";
 
 const wings = document.getElementById("wings");
-const ROOM_W = 200;
-const PAD = 24;
+const OUTER = 12;
+const INNER = 8;
 const DOOR = 34;
-const WIDE = { cols: 5, height: 150, size: 13, lead: 16, limit: 22 };
-const MEDIUM = { ...WIDE, cols: 3 };
-const NARROW = { cols: 2, height: 184, size: 15.5, lead: 18, limit: 18 };
+const SIDE = 248;
+const EDGE = OUTER - INNER / 2;
 let data = null;
-let layout = null;
-let view = "plan";
+let rooms = [];
+let drawnWidth = 0;
 
-function layoutFor(width) {
-  if (width < 520) return NARROW;
-  if (width < 900) return MEDIUM;
-  return WIDE;
+const sum = (numbers) => numbers.reduce((a, b) => a + b, 0);
+
+function linesOf(room, width) {
+  return Math.ceil((room.topic.title.length * 8.6) / width);
 }
 
-function wrap(text, limit) {
-  const lines = [];
-  let line = "";
-  for (const word of text.split(" ")) {
-    if (line && (line + " " + word).length > limit) {
-      lines.push(line);
-      line = word;
-    } else {
-      line = line ? line + " " + word : word;
-    }
+function share(total, weights) {
+  const whole = sum(weights);
+  return weights.map((weight) => (total * weight) / whole);
+}
+
+function widthsFor(row, total) {
+  return share(total, row.map((room) => 34 + Math.min(room.topic.title.length, 64)));
+}
+
+function rowHeight(row, widths) {
+  return Math.max(...row.map((room, i) => 92 + linesOf(room, widths[i] - 40) * 21));
+}
+
+function layRow(row, top, total, backwards) {
+  const widths = widthsFor(row, total);
+  const height = rowHeight(row, widths);
+  let left = backwards ? EDGE + total : EDGE;
+  const cells = row.map((room, i) => {
+    if (backwards) left -= widths[i];
+    const cell = { room, x: left, y: top, w: widths[i], h: height };
+    if (!backwards) left += widths[i];
+    return cell;
+  });
+  return { cells, height };
+}
+
+function layColumn(column, x, top, height, upwards) {
+  const heights = share(height, column.map((room) => 44 + linesOf(room, SIDE - 80) * 20));
+  let y = upwards ? top + height : top;
+  return column.map((room, i) => {
+    if (upwards) y -= heights[i];
+    const cell = { room, x, y, w: SIDE, h: heights[i], side: true };
+    if (!upwards) y += heights[i];
+    return cell;
+  });
+}
+
+function doorBetween(a, b) {
+  if (Math.abs(a.y - b.y) < 1 && !a.side && !b.side) {
+    return { x: Math.max(a.x, b.x) - INNER / 2 - 1, y: a.y + a.h - 30 - DOOR, w: INNER + 2, h: DOOR };
   }
-  return line ? [...lines, line] : lines;
+  const left = Math.max(a.x, b.x);
+  const right = Math.min(a.x + a.w, b.x + b.w);
+  const x = left < EDGE + 1 ? left + 28 : right - 28 - DOOR;
+  return { x, y: Math.max(a.y, b.y) - INNER / 2 - 1, w: DOOR, h: INNER + 2 };
 }
 
-function place(index) {
-  const row = Math.floor(index / layout.cols);
-  const step = index % layout.cols;
-  const col = row % 2 === 0 ? step : layout.cols - 1 - step;
-  return { row, col, x: PAD + col * ROOM_W, y: PAD + 30 + row * layout.height };
+function aroundCourt(own, width) {
+  const total = width - EDGE * 2;
+  const across = Math.min(Math.floor(total / 180), Math.ceil(own.length / 4));
+  const beside = own.length - across * 2;
+  const right = Math.ceil(beside / 2);
+  const parts = [own.slice(0, across), own.slice(across, across + right), own.slice(across + right, across * 2 + right), own.slice(across * 2 + right)];
+  const needed = (column) => sum(column.map((room) => 48 + linesOf(room, SIDE - 80) * 21));
+  const middle = Math.max(needed(parts[1]), needed(parts[3]), 610);
+  const top = layRow(parts[0], EDGE, total, false);
+  const start = EDGE + top.height;
+  const bottom = layRow(parts[2], start + middle, total, true);
+  const cells = [
+    ...top.cells,
+    ...layColumn(parts[1], EDGE + total - SIDE, start, middle, false),
+    ...bottom.cells,
+    ...layColumn(parts[3], EDGE, start, middle, true),
+  ];
+  const last = cells.at(-1);
+  return {
+    cells,
+    height: start + middle + bottom.height + EDGE,
+    court: { x: EDGE + SIDE, y: start, w: total - SIDE * 2, h: middle },
+    courtDoor: { x: EDGE + SIDE - INNER / 2 - 1, y: last.y + last.h / 2 - DOOR / 2, w: INNER + 2, h: DOOR },
+  };
 }
 
-function routeY(spot) {
-  return spot.y + layout.height - 36;
-}
-
-function opening(x, y) {
-  return `<path d="M${x} ${y} H${x + DOOR}" class="opening" stroke-width="5"/>
-    <path class="door" d="M${x} ${y - 5} V${y + 5} M${x + DOOR} ${y - 5} V${y + 5}"/>`;
-}
-
-function door(a, b) {
-  if (a.row === b.row) {
-    const x = Math.max(a.x, b.x);
-    const y = routeY(a) - DOOR / 2;
-    return {
-      points: [[x, routeY(a)]],
-      svg: `<path d="M${x} ${y} V${y + DOOR}" class="opening" stroke-width="5"/>
-        <path class="door" d="M${x} ${y} L${x - DOOR} ${y}"/>
-        <path class="door" d="M${x - DOOR} ${y} A${DOOR} ${DOOR} 0 0 0 ${x} ${y + DOOR}" stroke-dasharray="2 3"/>`,
-    };
+function inRows(own, width) {
+  const total = width - EDGE * 2;
+  const across = width < 620 ? 2 : 3;
+  const cells = [];
+  let y = EDGE;
+  for (let i = 0; i < own.length; i += across) {
+    const row = layRow(own.slice(i, i + across), y, total, (i / across) % 2 === 1);
+    cells.push(...row.cells);
+    y += row.height;
   }
-  const left = a.col === 0;
-  const x = left ? a.x + 4 : a.x + ROOM_W - 4 - DOOR;
-  const line = left ? a.x + 10 : a.x + ROOM_W - 10;
-  return { points: [[line, routeY(a)], [line, routeY(b)]], svg: opening(x, b.y) };
+  return { cells, height: y + EDGE };
 }
 
-function room(topic, index, spot, key) {
-  const exhibit = data.exhibits[topic.id] ?? {};
-  const piece = Boolean(exhibit.piece && data.pieces.includes(exhibit.piece));
-  const works = data.entries.filter((e) => e.course === key && e.topics.includes(topic.id)).length;
-  const lines = wrap(topic.title, layout.limit)
-    .map((line, i) => `<tspan x="${spot.x + 16}" dy="${i === 0 ? 0 : layout.lead}">${escapeHtml(line)}</tspan>`)
-    .join("");
-  const week = topic.week ? `sem. ${topic.week}` : "";
-  const worksText = works ? `<tspan class="works">${works === 1 ? "1 tarea" : `${works} tareas`}</tspan>` : "";
-  const hatch = piece
-    ? ""
-    : `<rect x="${spot.x + 2}" y="${spot.y + 2}" width="${ROOM_W - 4}" height="${layout.height - 4}" fill="url(#hatch-${key})" opacity="0.22"/>`;
-  return `<a href="/room/${key}/${topic.id}" aria-label="Sala ${index + 1}: ${escapeHtml(topic.title)}${piece ? "" : ", en montaje"}">
-    ${hatch}
-    <rect class="room-hit" x="${spot.x}" y="${spot.y}" width="${ROOM_W}" height="${layout.height}"/>
-    <circle cx="${spot.x + 24}" cy="${spot.y + 24}" r="12" class="room-badge"/>
-    <text class="room-number" x="${spot.x + 24}" y="${spot.y + 28}" text-anchor="middle">${index + 1}</text>
-    <text class="room-title" x="${spot.x + 16}" y="${spot.y + 60}" font-size="${layout.size}">${lines}</text>
-    <text class="room-foot" x="${spot.x + 16}" y="${spot.y + layout.height - 12}">${week}${week && worksText ? ", " : ""}${worksText}</text>
-  </a>`;
+function box({ x, y, w, h }, inset = 0) {
+  return `style="left:${x + inset}px;top:${y + inset}px;width:${w - inset * 2}px;height:${h - inset * 2}px"`;
 }
 
-function plan(key, course) {
-  const topics = course.topics;
-  const spots = topics.map((_, i) => place(i));
-  const rows = Math.ceil(topics.length / layout.cols);
-  const width = PAD * 2 + layout.cols * ROOM_W;
-  const height = PAD * 2 + 30 + rows * layout.height;
-  const walls = spots
-    .map((s) => `<rect x="${s.x}" y="${s.y}" width="${ROOM_W}" height="${layout.height}" fill="none"/>`)
-    .join("");
-  const doors = spots.slice(1).map((s, i) => door(spots[i], s));
-  const first = spots[0];
-  const last = spots[spots.length - 1];
-  const route = [
-    [first.x + 10, first.y - 26],
-    [first.x + 10, routeY(first)],
-    ...doors.flatMap((d) => d.points),
-    [last.x + ROOM_W / 2, routeY(last)],
-  ]
-    .map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`)
-    .join(" ");
-  return `<svg class="plan" viewBox="0 0 ${width} ${height}" role="group" aria-label="Plano del ala ${course.code}">
-    <defs>
-      <pattern id="hatch-${key}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink)" stroke-width="1"/>
-      </pattern>
-    </defs>
-    <text class="entrance" x="${first.x + 46}" y="${first.y - 12}">entrada</text>
-    <g class="partition" stroke-width="3">${walls}</g>
-    ${opening(first.x + 4, first.y)}
-    ${doors.map((d) => d.svg).join("")}
-    <path class="route" d="${route}"/>
-    ${topics.map((t, i) => room(t, i, spots[i], key)).join("")}
-  </svg>`;
+function roomCell(cell) {
+  const { room } = cell;
+  const works = data.entries.filter((entry) => entry.course === room.key && entry.topics.includes(room.topic.id)).length;
+  const foot = [room.topic.week ? `semana ${room.topic.week}` : "", room.piece ? "" : "en montaje"].filter(Boolean).join(", ");
+  const hung = works ? `<b>${works === 1 ? "1 tarea" : `${works} tareas`}</b>` : "";
+  return `<li><a class="plan-room ${cell.side ? "beside" : ""} ${room.piece ? "" : "closed"}" href="${roomLink(room)}" data-number="${room.number}" ${box(cell, INNER / 2)}>
+    <span class="plan-number">${room.number}</span>
+    <span class="plan-name">${escapeHtml(room.topic.title)}</span>
+    <span class="plan-foot">${foot} ${hung}</span>
+  </a></li>`;
 }
 
-function table(key, course) {
-  const rows = course.topics
-    .map((topic, index) => {
-      const exhibit = data.exhibits[topic.id] ?? {};
-      const piece = Boolean(exhibit.piece && data.pieces.includes(exhibit.piece));
-      const works = data.entries.filter((e) => e.course === key && e.topics.includes(topic.id)).length;
-      return `<tr>
-        <td>${index + 1}</td>
-        <td><a href="/room/${key}/${topic.id}">${escapeHtml(topic.title)}</a></td>
-        <td class="optional">${topic.week ?? ""}</td>
-        <td class="${piece ? "" : "closed"}">${piece ? "Pieza animada" : "En montaje"}</td>
-        <td class="optional">${works || ""}</td>
-      </tr>`;
-    })
-    .join("");
-  return `<table class="room-table">
-    <thead><tr><th>Sala</th><th>Tema</th><th class="optional">Semana</th><th>Estado</th><th class="optional">Tareas</th></tr></thead>
-    <tbody>${rows}</tbody>
-  </table>`;
+function shown(room) {
+  const { exhibit } = room;
+  const maker = [exhibit.origin, exhibit.date].filter(Boolean).map(escapeHtml).join(", ");
+  return `<div class="frame">${room.piece ? `<img src="/pieces/${room.piece}.jpg" alt="">` : ""}</div>
+    <p><strong>${room.number}. ${escapeHtml(room.topic.title)}</strong>${maker}</p>`;
 }
 
-function draw(force = false) {
-  const next = layoutFor(wings.clientWidth);
-  if (next === layout && !force) return;
-  layout = next;
-  const unfinished = Object.values(data.courses).some((course) =>
-    course.topics.some((t) => !data.pieces.includes(data.exhibits[t.id]?.piece)),
-  );
-  document.getElementById("legend-unfinished").hidden = !unfinished;
+function wing(key, course, width, first) {
+  const own = rooms.filter((room) => room.key === key);
+  const open = width >= 960;
+  const { cells, height, court, courtDoor } = open ? aroundCourt(own, width) : inRows(own, width);
+  const doors = cells.slice(1).map((cell, i) => doorBetween(cells[i], cell));
+  const entrance = { x: EDGE + 28, y: 0, w: DOOR, h: OUTER + 1 };
+  const withPiece = own.filter((room) => room.piece);
+  const featured = withPiece[Math.floor(Date.now() / 86400000) % withPiece.length] ?? own[0];
+  const heading = `<h2>${escapeHtml(course.name)}</h2><p class="wing-code">${course.code}, ${own.length} salas</p>`;
+  return `<section class="wall" data-wing="${key}" id="ala-${key}">
+    ${first ? `<div class="wall-title"><h1>Plano del museo</h1></div>` : ""}
+    ${open ? "" : `<header class="plan-head">${heading}</header>`}
+    <p class="entrance">Entrada</p>
+    <div class="building" style="height:${height}px">
+      ${open ? `<div class="court" ${box(court, INNER / 2)}>${heading}<div class="court-piece" aria-hidden="true">${shown(featured)}</div></div>` : ""}
+      <ol>${cells.map(roomCell).join("")}</ol>
+      ${[entrance, ...doors].map((door) => `<i class="doorgap" ${box(door)}></i>`).join("")}
+      ${open ? `<i class="doorgap to-court" ${box(courtDoor)}></i>` : ""}
+    </div>
+  </section>`;
+}
+
+function draw() {
+  const style = getComputedStyle(wings.querySelector(".wall") ?? wings);
+  const width = Math.min(wings.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight), 1360);
+  if (Math.abs(width - drawnWidth) < 1) return;
+  drawnWidth = width;
   wings.innerHTML = Object.entries(data.courses)
-    .map(([key, course]) => {
-      const open = course.topics.filter((t) => data.pieces.includes(data.exhibits[t.id]?.piece)).length;
-      return `<section class="wing" id="ala-${key}" data-wing="${key}">
-        <header class="wing-head">
-          <h2>${escapeHtml(course.name)}</h2>
-          <span class="count">${course.code}, ${course.topics.length} salas${open < course.topics.length ? `, ${open} con pieza` : ""}</span>
-        </header>
-        ${view === "plan" ? plan(key, course) : table(key, course)}
-      </section>`;
-    })
+    .map(([key, course], i) => wing(key, course, width, i === 0))
     .join("");
 }
 
-const switches = document.querySelectorAll("[data-view]");
-switches.forEach((button) =>
-  button.addEventListener("click", () => {
-    view = button.dataset.view;
-    switches.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
-    draw(true);
-  }),
-);
+function showInCourt(event) {
+  const link = event.target.closest(".plan-room");
+  const court = link?.closest(".building").querySelector(".court-piece");
+  if (!court || court.dataset.number === link.dataset.number) return;
+  const key = link.closest(".wall").dataset.wing;
+  court.dataset.number = link.dataset.number;
+  court.innerHTML = shown(rooms.find((room) => room.key === key && room.number === Number(link.dataset.number)));
+}
+
+wings.addEventListener("pointerover", showInCourt);
+wings.addEventListener("focusin", showInCourt);
 
 fetchJson("/api/museum")
   .then((museum) => {
     data = museum;
+    rooms = museumRooms(museum);
+    wings.innerHTML = `<section class="wall"></section>`;
     draw();
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
-    new ResizeObserver(() => draw()).observe(wings);
+    new ResizeObserver(() => requestAnimationFrame(draw)).observe(wings);
   })
   .catch((error) => {
-    wings.innerHTML = `<p class="message error">${escapeHtml(error.message)}</p>`;
+    wings.innerHTML = `<div class="page"><p class="message error">${escapeHtml(error.message)}</p></div>`;
   });

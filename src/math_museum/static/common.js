@@ -39,7 +39,7 @@ export function workCard(work, label = "") {
   const image = work.pages > 0
     ? `<img src="/api/entries/${work.id}/pages/01.jpg" alt="" loading="lazy">`
     : `<span class="no-image">Sin páginas</span>`;
-  const status = work.status ? `<span class="status status-${work.status}">${STATUS_LABELS[work.status]}</span>` : "";
+  const status = work.status && work.status !== "ready" ? `<span class="status status-${work.status}">${STATUS_LABELS[work.status]}</span>` : "";
   const date = work.created ? `<span>${formatDate(work.created)}</span>` : "";
   const extra = label ? `<span>${escapeHtml(label)}</span>` : "";
   return `<li class="work"><a href="/entry/${work.id}">
