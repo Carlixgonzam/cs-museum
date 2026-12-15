@@ -1,4 +1,4 @@
-import { cartel, escapeHtml, fetchJson, museumRooms, roomLink, showDuration, wantsStillness, workCard } from "./common.js";
+import { cartel, escapeHtml, fetchJson, keptWork, museumRooms, roomLink, showDuration, wantsStillness } from "./common.js";
 
 const main = document.getElementById("room");
 const [, , key, topicId] = location.pathname.split("/");
@@ -9,24 +9,92 @@ const LESSONS = {
   3: "Congruencias, residuo chino, Fermat y Wilson",
   4: "La φ de Euler y RSA",
 };
+const ON_SHELF = 6;
 
-function books(topic, course) {
-  return topic.refs
-    .map((ref) => {
-      const plural = /[,–-]/.test(ref.sections) ? "secciones" : "sección";
-      const sections = ref.sections ? `, ${plural} ${escapeHtml(ref.sections)}` : "";
-      return `<li>${escapeHtml(course.books[ref.book] ?? ref.book)}${sections}</li>`;
-    })
-    .join("");
+function book(ref, course) {
+  const citation = course.books[ref.book] ?? ref.book;
+  const [author, title, ...edition] = citation.split(", ");
+  const cloth = Object.keys(course.books).indexOf(ref.book) % 3;
+  const plural = /[,–-]/.test(ref.sections) ? "Secciones" : "Sección";
+  const cover = title
+    ? `<span class="book-author">${escapeHtml(author)}</span><span class="book-title">${escapeHtml(title)}</span>`
+    : `<span class="book-title">${escapeHtml(author)}</span>`;
+  return `<li class="kept">
+    <span class="standing"><span class="book cloth-${cloth}">${cover}</span></span>
+    <span class="kept-label">
+      ${ref.sections ? `<span class="kept-title">${plural} ${escapeHtml(ref.sections)}</span>` : ""}
+      <span>${escapeHtml(edition.join(", "))}</span>
+    </span>
+  </li>`;
 }
 
-function doorway(room, side) {
-  if (!room) return "";
-  const view = room.piece ? `<img src="/pieces/${room.piece}.jpg" alt="" loading="lazy">` : "";
-  return `<a class="doorway ${side}" href="${roomLink(room)}">
-    <span class="frame">${view}</span>
-    <span class="doorway-text"><span>Sala ${room.number}</span> ${escapeHtml(room.topic.title)}</span>
+function emptySpot() {
+  return `<li><a class="kept" href="/upload?course=${key}">
+    <span class="standing"><span class="free-spot"></span></span>
+    <span class="kept-label"><span class="kept-title">Sube una tarea</span><span>Si es de este tema, queda aquí.</span></span>
+  </a></li>`;
+}
+
+function shelf(topic, course, works) {
+  const recent = [...works].sort((a, b) => b.created.localeCompare(a.created)).slice(0, ON_SHELF);
+  const rest = works.length > recent.length
+    ? `<p class="shelf-more"><a href="/archive#ala-${key}">Las ${works.length} tareas de esta sala están en el archivo</a></p>`
+    : "";
+  return `<div class="room-shelf">
+    <ul class="shelf" aria-label="Libros y tareas de esta sala">${topic.refs.map((ref) => book(ref, course)).join("")}${recent.map(keptWork).join("")}${works.length ? "" : emptySpot()}</ul>
+    ${rest}
+  </div>`;
+}
+
+function portal(room, side) {
+  if (!room) return `<span class="portal-gap"></span>`;
+  const view = room.piece ? `<span class="frame"><img src="/pieces/${room.piece}.jpg" alt="" loading="lazy"></span>` : "";
+  return `<a class="portal ${side}" href="${roomLink(room)}">
+    <span class="portal-view">${view}</span>
+    <span class="portal-text"><span class="portal-number">${room.number}</span> ${escapeHtml(room.topic.title)}</span>
   </a>`;
+}
+
+function controls() {
+  return `<div class="player">
+    <button type="button" data-player="toggle">Pausar</button>
+    <input type="range" min="0" max="1000" value="0" aria-label="Momento de la animación">
+    <button type="button" data-player="full">Pantalla completa</button>
+  </div>`;
+}
+
+function runPlayer(video) {
+  const player = main.querySelector(".player");
+  const toggle = player.querySelector('[data-player="toggle"]');
+  const full = player.querySelector('[data-player="full"]');
+  const slider = player.querySelector("input");
+  const show = () => {
+    toggle.textContent = video.paused ? "Ver" : "Pausar";
+  };
+  const follow = () => {
+    if (video.duration) {
+      slider.value = (video.currentTime / video.duration) * 1000;
+      slider.style.setProperty("--seen", `${slider.value / 10}%`);
+    }
+    if (!video.paused) requestAnimationFrame(follow);
+  };
+  const press = () => (video.paused ? video.play() : video.pause());
+  toggle.addEventListener("click", press);
+  video.addEventListener("click", press);
+  video.addEventListener("play", () => {
+    show();
+    follow();
+  });
+  video.addEventListener("pause", show);
+  video.addEventListener("seeked", follow);
+  slider.addEventListener("input", () => {
+    video.pause();
+    video.currentTime = (slider.value / 1000) * video.duration;
+  });
+  full.hidden = !video.requestFullscreen && !video.webkitEnterFullscreen;
+  full.addEventListener("click", () => (video.requestFullscreen ? video.requestFullscreen() : video.webkitEnterFullscreen()));
+  show();
+  follow();
 }
 
 let sceneModel = "";
@@ -113,55 +181,57 @@ main.addEventListener("click", (event) => {
 
 async function load() {
   const data = await fetchJson("/api/museum");
-  const rooms = museumRooms(data).filter((r) => r.key === key);
+  const everyRoom = museumRooms(data);
+  const rooms = everyRoom.filter((r) => r.key === key);
   const room = rooms.find((r) => r.topic.id === topicId);
   const { course, topic, number, exhibit, piece } = room;
   const works = data.entries.filter((e) => e.course === key && e.topics.includes(topicId));
   document.title = `${topic.title} · Museo de matemáticas`;
 
-  const motion = wantsStillness() ? "" : "autoplay muted loop";
+  const motion = wantsStillness() ? "" : "autoplay";
   const screen = piece
-    ? `<video src="/pieces/${piece}.mp4" poster="/pieces/${piece}.jpg" ${motion} playsinline controls aria-label="${escapeHtml(topic.title)}"></video>`
+    ? `<video src="/pieces/${piece}.mp4" poster="/pieces/${piece}.jpg" ${motion} muted loop playsinline aria-label="${escapeHtml(topic.title)}"></video>`
     : `<div class="unfinished">Sala en montaje</div>`;
   const lesson = exhibit.lesson
-    ? `<p>La lección completa en video: <a href="${RELEASE}" target="_blank" rel="noopener">${escapeHtml(LESSONS[exhibit.lesson])}</a>.</p>`
+    ? `<p>Lección completa: <a href="${RELEASE}" target="_blank" rel="noopener">${escapeHtml(LESSONS[exhibit.lesson])}</a></p>`
     : "";
+  const twins = piece ? everyRoom.filter((r) => r.piece === piece && r !== room) : [];
+  const alsoIn = twins.length
+    ? `<p>También cuelga en ${twins
+        .map((r) => `<a href="${roomLink(r)}">${r.key === key ? "" : `${escapeHtml(r.course.name)}, `}sala ${r.number}</a>`)
+        .join(" y ")}</p>`
+    : "";
+  const more = lesson || alsoIn ? `<div class="cartel-more">${lesson}${alsoIn}</div>` : "";
   const week = topic.week ? `, semana ${topic.week}` : "";
 
   main.innerHTML = `
-    <section class="wall" data-wing="${key}">
+    <section class="wall gallery" data-wing="${key}">
       <div class="wall-title"><span class="room-no">${number}</span><h1>${escapeHtml(topic.title)}</h1></div>
+      <p class="room-place"><a href="/plan#ala-${key}">${escapeHtml(course.name)}${week}</a></p>
       <div class="hang">
-        <div class="frame big" id="screen">${screen}</div>
-        ${cartel(room)}
+        <div>
+          <div class="frame big" id="screen">${screen}</div>
+          ${piece ? controls() : ""}
+        </div>
+        ${cartel(room, more)}
       </div>
-      <nav class="enfilade" aria-label="Salas vecinas">
-        ${doorway(rooms[number - 2], "previous")}
-        ${doorway(rooms[number], "following")}
-      </nav>
+      <div class="lower-wall">
+        ${portal(rooms[number - 2], "previous")}
+        ${shelf(topic, course, works)}
+        ${portal(rooms[number], "following")}
+      </div>
     </section>
-    ${piece ? "" : `<section class="workshop" id="workshop" aria-live="polite"></section>`}
-    <div class="page room-notes">
-      <section class="reading">
-        <h2>Dónde leerlo</h2>
-        <ul>${books(topic, course)}</ul>
-        ${lesson}
-        <p><a href="/plan#ala-${key}">${escapeHtml(course.name)}${week}</a></p>
-      </section>
-      <section>
-        <h2>Tareas en esta sala</h2>
-        ${works.length
-          ? `<ul class="works-grid">${works.map((work) => workCard(work)).join("")}</ul>`
-          : `<p class="empty">Ninguna todavía. <a href="/upload?course=${key}">Sube una tarea</a> de este tema y queda colgada aquí.</p>`}
-      </section>
-    </div>`;
+    <div class="floor" data-wing="${key}"></div>
+    ${piece ? "" : `<section class="workshop" id="workshop" aria-live="polite"></section>`}`;
 
   if (!piece) {
     sceneModel = data.scene_model;
     refreshDraft();
+    return;
   }
   const video = main.querySelector("video");
-  if (video) showDuration(video);
+  showDuration(video);
+  runPlayer(video);
 }
 
 load().catch((error) => {

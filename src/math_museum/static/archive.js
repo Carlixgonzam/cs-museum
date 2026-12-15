@@ -1,23 +1,6 @@
-import { escapeHtml, fetchJson, formatDate } from "./common.js";
+import { escapeHtml, fetchJson, keptWork } from "./common.js";
 
 const shelves = document.getElementById("shelves");
-const STATES = { pending: "En cola", transcribing: "Transcribiendo", error: "No se pudo transcribir" };
-
-function work(entry) {
-  const state = STATES[entry.status] ? `<span class="work-state">${STATES[entry.status]}</span>` : "";
-  const behind = Math.min(Math.max(entry.pages - 1, 0), 3);
-  const sheet = entry.pages
-    ? `<img src="/api/entries/${entry.id}/pages/01.jpg" alt="" loading="lazy">`
-    : `<span class="blank-sheet"></span>`;
-  return `<li><a class="kept" href="/entry/${entry.id}">
-    <span class="standing"><span class="stack behind-${behind}">${sheet}</span></span>
-    <span class="kept-label">
-      <span class="kept-title">${escapeHtml(entry.title || "Sin título")}</span>
-      <span>${formatDate(entry.created)}${entry.pages > 1 ? `, ${entry.pages}\u00a0hojas` : ""}</span>
-      ${state}
-    </span>
-  </a></li>`;
-}
 
 function wing(key, course, entries, first) {
   const own = entries.filter((entry) => entry.course === key);
@@ -28,7 +11,7 @@ function wing(key, course, entries, first) {
       <h2>${escapeHtml(course.name)}</h2>
       <a href="/upload?course=${key}">${own.length ? "Subir otra tarea" : "Subir la primera tarea"}</a>
     </header>
-    <ul class="shelf ${own.length ? "" : "vacant"}" aria-label="${escapeHtml(course.name)}, ${count}">${own.map(work).join("")}</ul>
+    <ul class="shelf ${own.length ? "" : "vacant"}" aria-label="${escapeHtml(course.name)}, ${count}">${own.map(keptWork).join("")}</ul>
   </section>`;
 }
 

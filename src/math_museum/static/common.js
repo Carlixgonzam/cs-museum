@@ -2,6 +2,8 @@ import { escapeHtml, renderLatex } from "./render.js";
 
 export { escapeHtml };
 
+const STATES = { pending: "En cola", transcribing: "Transcribiendo", error: "No se pudo transcribir" };
+
 export const STATUS_LABELS = {
   pending: "En cola",
   transcribing: "Transcribiendo",
@@ -87,4 +89,20 @@ export function showDuration(video) {
 
 export function wantsStillness() {
   return matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+export function keptWork(entry) {
+  const state = STATES[entry.status] ? `<span class="work-state">${STATES[entry.status]}</span>` : "";
+  const behind = Math.min(Math.max(entry.pages - 1, 0), 3);
+  const sheet = entry.pages
+    ? `<img src="/api/entries/${entry.id}/pages/01.jpg" alt="" loading="lazy">`
+    : `<span class="blank-sheet"></span>`;
+  return `<li><a class="kept" href="/entry/${entry.id}">
+    <span class="standing"><span class="stack behind-${behind}">${sheet}</span></span>
+    <span class="kept-label">
+      <span class="kept-title">${escapeHtml(entry.title || "Sin título")}</span>
+      <span>${formatDate(entry.created)}${entry.pages > 1 ? `, ${entry.pages}\u00a0hojas` : ""}</span>
+      ${state}
+    </span>
+  </a></li>`;
 }
