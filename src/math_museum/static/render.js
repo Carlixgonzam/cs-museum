@@ -173,5 +173,8 @@ export function renderLatex(source) {
   text = text.replace(/\\\(([\s\S]*?)\\\)/g, (_, m) => hold(math(m, false)));
   text = text.replace(/(^|[^\\])\$((?:\\.|[^$\\])+)\$/g, (_, before, m) => before + hold(math(m, false)));
 
-  return renderBlocks(text).replace(/\u0000(\d+)\u0000/g, (_, i) => held[Number(i)]);
+  return renderBlocks(text).replace(/\u0000(\d+)\u0000([.,;:)?]?)/g, (_, i, mark) => {
+    const formula = held[Number(i)];
+    return mark && !formula.includes("katex-display") ? `<span class="with-mark">${formula}${mark}</span>` : formula + mark;
+  });
 }

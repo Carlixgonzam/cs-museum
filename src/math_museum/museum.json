@@ -179,5 +179,155 @@
   "euler-partition-theorem": {
     "origin": "Leonhard Euler", "date": "1748",
     "text": "Hay tantas particiones de $n$ en partes impares como en partes distintas."
+  },
+  "two-variable-systems": {
+    "origin": "Los nueve capítulos sobre el arte matemático, China",
+    "date": "c. siglo I",
+    "text": "Cada ecuación $ax + by = c$ es una recta, y resolver el sistema es buscar dónde se cortan. Hay una solución, ninguna o infinitas."
+  },
+  "plane-vectors": {
+    "origin": "Giusto Bellavitis",
+    "date": "1835",
+    "text": "Un vector tiene largo y dirección. Se suman poniendo uno a continuación del otro y se estiran al multiplicarlos por un número."
+  },
+  "dot-product": {
+    "origin": "J. Willard Gibbs, Elements of Vector Analysis",
+    "date": "1881",
+    "text": "$u \\cdot v = \\|u\\|\\,\\|v\\| \\cos\\theta$. Vale cero cuando los vectores son perpendiculares, y con él se calcula la sombra de uno sobre el otro."
+  },
+  "space-vectors": {
+    "origin": "Alexis Clairaut, Recherches sur les courbes à double courbure",
+    "date": "1731",
+    "text": "Con una tercera coordenada las cuentas son las mismas del plano: suma, norma y producto escalar se calculan entrada por entrada."
+  },
+  "cross-product": {
+    "origin": "William Rowan Hamilton",
+    "date": "1843",
+    "text": "$u \\times v$ es perpendicular a los dos vectores, y su largo es el área del paralelogramo que forman. Al cambiar el orden, cambia el signo."
+  },
+  "lines-planes": {
+    "origin": "Gaspard Monge, Feuilles d'analyse appliquée à la géométrie",
+    "date": "1795",
+    "text": "Una recta queda fija con un punto y una dirección. Un plano, con un punto y un vector normal. Dos planos que no son paralelos se cortan en una recta."
+  },
+  "gauss-jordan": {
+    "origin": "Carl Friedrich Gauss y Wilhelm Jordan",
+    "date": "1810 y 1888",
+    "text": "Sumar a una fila un múltiplo de otra no cambia las soluciones. Se repite hasta que el sistema se lee solo."
+  },
+  "homogeneous-systems": {
+    "origin": "Henry J. S. Smith",
+    "date": "1861",
+    "text": "Si $x_0$ resuelve $Ax = b$, todas las demás soluciones son $x_0$ más una solución de $Ax = 0$."
+  },
+  "matrix-product": {
+    "origin": "Arthur Cayley, A Memoir on the Theory of Matrices",
+    "date": "1858",
+    "text": "Multiplicar matrices es aplicar una después de la otra. Por eso el orden importa: casi nunca $AB = BA$."
+  },
+  "inverse-matrix": {
+    "origin": "Arthur Cayley, A Memoir on the Theory of Matrices",
+    "date": "1858",
+    "text": "$A^{-1}$ deshace lo que hace $A$. Se encuentra reduciendo $(A \\mid I)$ hasta que a la izquierda queda la identidad."
+  },
+  "transpose": {
+    "origin": "Arthur Cayley, A Memoir on the Theory of Matrices",
+    "date": "1858",
+    "text": "Las filas pasan a ser columnas. Al transponer un producto se invierte el orden: $(AB)^t = B^t A^t$."
+  },
+  "determinant": {
+    "origin": "Seki Takakazu y Gottfried Leibniz",
+    "date": "1683 y 1693",
+    "text": "Un solo número dice si una matriz cuadrada es invertible: lo es exactamente cuando $\\det A \\neq 0$. Además, $\\det(AB) = \\det A \\det B$."
+  },
+  "determinant-geometry": {
+    "origin": "Joseph-Louis Lagrange",
+    "date": "1773",
+    "text": "El valor absoluto del determinante es el área del paralelogramo que forman las columnas, o el volumen en tres dimensiones. Si vale cero, la figura quedó aplastada."
+  },
+  "cramer": {
+    "origin": "Gabriel Cramer, Introduction à l'analyse des lignes courbes algébriques",
+    "date": "1750",
+    "text": "Cuando $\\det A \\neq 0$, cada incógnita es un cociente de dos determinantes."
+  },
+  "vector-spaces": {
+    "origin": "Giuseppe Peano, Calcolo geometrico",
+    "date": "1888",
+    "text": "Polinomios, matrices y funciones también se suman y se multiplican por números. Lo que se demuestra con los axiomas vale para todos a la vez."
+  },
+  "span-independence": {
+    "origin": "Hermann Grassmann, Die lineale Ausdehnungslehre",
+    "date": "1844",
+    "text": "Dos vectores independientes del plano lo alcanzan todo con sus combinaciones. Si uno es múltiplo del otro, no salen de una recta."
+  },
+  "bases-dimension": {
+    "origin": "Ernst Steinitz",
+    "date": "1913",
+    "text": "Una base genera todo el espacio sin que le sobre ningún vector. Todas las bases tienen la misma cantidad, y ese número es la dimensión."
+  },
+  "linear-maps": {
+    "origin": "James Joseph Sylvester",
+    "date": "1884",
+    "text": "Una transformación lineal respeta sumas y múltiplos. La dimensión de lo que manda a cero más la de lo que alcanza da la dimensión del espacio de salida."
+  },
+  "matrices-as-maps": {
+    "origin": "Gotthold Eisenstein",
+    "date": "1844",
+    "text": "Toda función lineal de $\\mathbb{R}^n$ en $\\mathbb{R}^m$ es multiplicar por una matriz. Sus columnas son las imágenes de los vectores canónicos."
+  },
+  "change-of-basis": {
+    "origin": "Carl Friedrich Gauss, Disquisitiones arithmeticae",
+    "date": "1801",
+    "text": "El vector es el mismo y cambian sus coordenadas. La matriz de cambio de base traduce de unas a otras."
+  },
+  "matrix-of-a-map": {
+    "origin": "Giuseppe Peano, Calcolo geometrico",
+    "date": "1888",
+    "text": "Al escoger bases, hasta la derivada de un polinomio se vuelve una matriz."
+  },
+  "orthogonal-bases": {
+    "origin": "Leonhard Euler",
+    "date": "1770",
+    "text": "En una base ortonormal no hay que resolver un sistema para hallar las coordenadas: cada una es un producto escalar."
+  },
+  "orthogonal-complement": {
+    "origin": "Erhard Schmidt",
+    "date": "1908",
+    "text": "$U^\\perp$ reúne los vectores perpendiculares a todo $U$. Las dos dimensiones suman la del espacio completo."
+  },
+  "orthogonal-projection": {
+    "origin": "Euclides, Elementos XI.11",
+    "date": "c. 300 a. C.",
+    "text": "El punto de un subespacio más cercano a $v$ se encuentra bajando una perpendicular."
+  },
+  "gram-schmidt": {
+    "origin": "Jørgen Gram y Erhard Schmidt",
+    "date": "1883 y 1907",
+    "text": "A cada vector se le quita su sombra sobre los anteriores. Lo que queda es perpendicular a ellos y genera el mismo espacio."
+  },
+  "least-squares": {
+    "origin": "Adrien-Marie Legendre",
+    "date": "1805",
+    "text": "Cuando $Ax = b$ no tiene solución, se busca la $x$ que deja el menor error: la que cumple $A^t A x = A^t b$."
+  },
+  "similar-matrices": {
+    "origin": "Camille Jordan, Traité des substitutions",
+    "date": "1870",
+    "text": "$B = C^{-1} A C$ es la misma transformación vista en otra base. Las dos matrices comparten determinante, traza y valores propios."
+  },
+  "eigenvalues": {
+    "origin": "David Hilbert, que les dio el nombre",
+    "date": "1904",
+    "text": "Un vector propio no se sale de su recta: $Av = \\lambda v$. Los valores $\\lambda$ son las raíces de $\\det(A - \\lambda I) = 0$."
+  },
+  "symmetric-matrices": {
+    "origin": "Augustin-Louis Cauchy",
+    "date": "1829",
+    "text": "Una matriz simétrica real siempre se diagonaliza con una base ortonormal, y todos sus valores propios son reales."
+  },
+  "quadratic-forms": {
+    "origin": "Apolonio de Perga, Cónicas",
+    "date": "c. 200 a. C.",
+    "text": "Al girar los ejes desaparece el término $xy$. Los signos de los valores propios dicen si la curva es una elipse o una hipérbola."
   }
 }

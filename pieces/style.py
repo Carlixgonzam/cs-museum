@@ -27,3 +27,30 @@ def words(s, size=32, color=INK):
 class Piece(m.Scene):
     def setup(self):
         self.camera.background_color = BG
+
+
+class Plane:
+    def __init__(self, center=(0, 0), unit=0.8):
+        self.center = center
+        self.unit = unit
+
+    def at(self, x, y):
+        return [self.center[0] + self.unit * x, self.center[1] + self.unit * y, 0]
+
+    def arrow(self, x, y, color, start=(0, 0), width=6):
+        return m.Arrow(self.at(*start), self.at(x, y), buff=0, color=color, stroke_width=width,
+                       max_tip_length_to_length_ratio=0.2, tip_length=0.22)
+
+    def grid(self, reach, matrix=((1, 0), (0, 1)), color=DIM):
+        (a, b), (c, d) = matrix
+
+        def moved(x, y):
+            return self.at(a * x + b * y, c * x + d * y)
+
+        lines = m.VGroup()
+        for k in range(-reach, reach + 1):
+            width = 2.6 if k == 0 else 1.2
+            shade = MUTED if k == 0 else color
+            lines.add(m.Line(moved(k, -reach), moved(k, reach), color=shade, stroke_width=width))
+            lines.add(m.Line(moved(-reach, k), moved(reach, k), color=shade, stroke_width=width))
+        return lines

@@ -91,6 +91,7 @@
   --night: #000;
   --green-wall: #1f4239;
   --red-wall: #6b1f1c;
+  --blue-wall: #1f3f5c;
   --gold: #a07a2c;
   --red: #b5372a;
   --green: #2f6b4a;
@@ -112,6 +113,10 @@
 
 [data-wing="1103"] {
   --ground: var(--red-wall);
+}
+
+[data-wing="1105"] {
+  --ground: var(--blue-wall);
 }
 
 [hidden] {
@@ -649,6 +654,10 @@ input[type="text"]::placeholder {
 
 .wall a {
   color: inherit;
+}
+
+.cartel .with-mark {
+  white-space: nowrap;
 }
 
 .cartel .katex {
@@ -1853,6 +1862,10 @@ a.kept:hover .kept-title {
 
 .cloth-0 {
   --cloth: #23324f;
+}
+
+[data-wing="1105"] .cloth-0 {
+  --cloth: #7a2b25;
 }
 
 .cloth-1 {

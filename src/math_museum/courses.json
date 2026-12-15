@@ -614,5 +614,345 @@
         ]
       }
     ]
+  },
+  "1105": {
+    "code": "MATE-1105",
+    "name": "Álgebra Lineal",
+    "source": "Programa MATE-1105, primer semestre de 2025",
+    "books": {
+      "Winklmeier": "M. Winklmeier, Notas de clase de Álgebra Lineal, Universidad de los Andes"
+    },
+    "topics": [
+      {
+        "id": "two-variable-systems",
+        "title": "Sistemas lineales con dos incógnitas",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "1.2"
+          }
+        ]
+      },
+      {
+        "id": "plane-vectors",
+        "title": "Vectores en el plano",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "2.1"
+          }
+        ]
+      },
+      {
+        "id": "dot-product",
+        "title": "Producto escalar y proyecciones en el plano",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "2.2, 2.3"
+          }
+        ]
+      },
+      {
+        "id": "space-vectors",
+        "title": "Vectores en el espacio",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "2.4"
+          }
+        ]
+      },
+      {
+        "id": "cross-product",
+        "title": "Producto cruz de dos vectores",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "2.5"
+          }
+        ]
+      },
+      {
+        "id": "lines-planes",
+        "title": "Rectas, planos y sus intersecciones",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "2.6, 2.7"
+          }
+        ]
+      },
+      {
+        "id": "gauss-jordan",
+        "title": "Eliminación de Gauss-Jordan",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "3.1"
+          }
+        ]
+      },
+      {
+        "id": "homogeneous-systems",
+        "title": "Sistemas homogéneos y sistemas como Ax = b",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "3.2, 3.3"
+          }
+        ]
+      },
+      {
+        "id": "matrix-product",
+        "title": "Producto de matrices",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "3.4"
+          }
+        ]
+      },
+      {
+        "id": "inverse-matrix",
+        "title": "Matriz inversa y matrices elementales",
+        "week": 5,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "3.5, 3.8"
+          }
+        ]
+      },
+      {
+        "id": "transpose",
+        "title": "Transpuesta de una matriz",
+        "week": 5,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "3.7"
+          }
+        ]
+      },
+      {
+        "id": "determinant",
+        "title": "Determinante y sus propiedades",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "4.1, 4.2"
+          }
+        ]
+      },
+      {
+        "id": "determinant-geometry",
+        "title": "El determinante como área y volumen",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "4.3"
+          }
+        ]
+      },
+      {
+        "id": "cramer",
+        "title": "Regla de Cramer e inversa con cofactores",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "4.4"
+          }
+        ]
+      },
+      {
+        "id": "vector-spaces",
+        "title": "Espacios y subespacios vectoriales",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "5.1, 5.2"
+          }
+        ]
+      },
+      {
+        "id": "span-independence",
+        "title": "Combinaciones lineales, espacio generado e independencia",
+        "week": 8,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "5.3"
+          }
+        ]
+      },
+      {
+        "id": "bases-dimension",
+        "title": "Bases y dimensión",
+        "week": 9,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "5.4"
+          }
+        ]
+      },
+      {
+        "id": "linear-maps",
+        "title": "Transformaciones lineales, núcleo e imagen",
+        "week": 10,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "6.1"
+          }
+        ]
+      },
+      {
+        "id": "matrices-as-maps",
+        "title": "Matrices como funciones lineales",
+        "week": 10,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "6.2"
+          }
+        ]
+      },
+      {
+        "id": "change-of-basis",
+        "title": "Cambio de base",
+        "week": 11,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "6.3"
+          }
+        ]
+      },
+      {
+        "id": "matrix-of-a-map",
+        "title": "Representación matricial de una transformación",
+        "week": 11,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "6.4"
+          }
+        ]
+      },
+      {
+        "id": "orthogonal-bases",
+        "title": "Bases ortogonales y ortonormales",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "7.1, 7.2"
+          }
+        ]
+      },
+      {
+        "id": "orthogonal-complement",
+        "title": "Complementos ortogonales",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "7.3"
+          }
+        ]
+      },
+      {
+        "id": "orthogonal-projection",
+        "title": "Proyecciones ortogonales",
+        "week": 13,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "7.4"
+          }
+        ]
+      },
+      {
+        "id": "gram-schmidt",
+        "title": "El proceso de Gram-Schmidt",
+        "week": 13,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "7.5"
+          }
+        ]
+      },
+      {
+        "id": "least-squares",
+        "title": "Aproximación por mínimos cuadrados",
+        "week": 14,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "7.6"
+          }
+        ]
+      },
+      {
+        "id": "similar-matrices",
+        "title": "Matrices semejantes",
+        "week": 14,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "8.2"
+          }
+        ]
+      },
+      {
+        "id": "eigenvalues",
+        "title": "Valores y vectores propios",
+        "week": 14,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "8.3, 8.4"
+          }
+        ]
+      },
+      {
+        "id": "symmetric-matrices",
+        "title": "Matrices simétricas y diagonalización ortogonal",
+        "week": 15,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "8.5"
+          }
+        ]
+      },
+      {
+        "id": "quadratic-forms",
+        "title": "Formas cuadráticas y secciones cónicas",
+        "week": 15,
+        "refs": [
+          {
+            "book": "Winklmeier",
+            "sections": "8.5"
+          }
+        ]
+      }
+    ]
   }
 }
