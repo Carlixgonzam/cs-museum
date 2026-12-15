@@ -1,4 +1,4 @@
-import { escapeHtml } from "./render.js";
+import { escapeHtml, renderLatex } from "./render.js";
 
 export { escapeHtml };
 
@@ -26,7 +26,7 @@ export function formatDate(iso) {
 }
 
 export function refsText(topic, course) {
-  return topic.refs.map((ref) => (ref.sections ? `${ref.book} ${ref.sections}` : course.books[ref.book])).join(" · ");
+  return topic.refs.map((ref) => (ref.sections ? `${ref.book} ${ref.sections}` : course.books[ref.book])).join("; ");
 }
 
 export function pad(n) {
@@ -56,4 +56,33 @@ export function museumRooms(data) {
       return { key, course, topic, index, number: index + 1, exhibit, piece };
     }),
   );
+}
+
+export function roomLink(room) {
+  return `/room/${room.key}/${room.topic.id}`;
+}
+
+export function cartel(room, extra = "") {
+  const { exhibit, piece } = room;
+  const maker = exhibit.origin ? `<p class="maker">${escapeHtml(exhibit.origin)}</p>` : "";
+  const date = exhibit.date ? `<p>${escapeHtml(exhibit.date)}</p>` : "";
+  const medium = piece ? `<p>Animación en Manim<span class="duration"></span></p>` : "<p>Pieza en preparación</p>";
+  return `<div class="cartel">
+    ${maker}${date}${medium}
+    <div class="cartel-text">${renderLatex(exhibit.text ?? "")}</div>
+    <p class="inventory">Inv. ${room.key}.${pad(room.number)}</p>
+    ${extra}
+  </div>`;
+}
+
+export function showDuration(video) {
+  const write = () => {
+    document.querySelector(".cartel .duration").textContent = `, ${Math.round(video.duration)} s`;
+  };
+  if (video.readyState >= 1) write();
+  else video.addEventListener("loadedmetadata", write, { once: true });
+}
+
+export function wantsStillness() {
+  return matchMedia("(prefers-reduced-motion: reduce)").matches;
 }

@@ -1,74 +1,86 @@
-import { escapeHtml, fetchJson, museumRooms, workCard } from "./common.js";
-import { renderLatex } from "./render.js";
+import { cartel, escapeHtml, fetchJson, museumRooms, roomLink, showDuration, wantsStillness, workCard } from "./common.js";
 
-const hero = document.getElementById("hero");
+const walls = document.getElementById("walls");
+const PATTERN = ["large", "pair", "medium", "pair", "wide", "pair", "large", "pair", "medium", "medium", "pair", "wide", "large", "pair", "medium"];
 
-function firstSentence(text) {
-  return (text ?? "").split(/(?<=\.)\s/)[0];
-}
-
-function roomLink(room) {
-  return `/room/${room.key}/${room.topic.id}`;
-}
-
-function featured(rooms) {
+function withoutRepeats(rooms) {
   const seen = new Set();
   return rooms.filter((room) => room.piece && !seen.has(room.piece) && seen.add(room.piece));
 }
 
-function drawHero(pick, rooms, entries) {
-  const open = rooms.filter((room) => room.piece).length;
-  const works = entries.length === 1 ? "1 tarea en el archivo" : `${entries.length} tareas en el archivo`;
-  hero.innerHTML = `
-    <video src="/pieces/${pick.piece}.mp4" poster="/pieces/${pick.piece}.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
-    <div class="hero-text">
-      <div>
-        <span class="kicker">Pieza del día · <a href="${roomLink(pick)}">Sala ${pick.number}, ala ${pick.course.code}</a></span>
-        <h1>${escapeHtml(pick.topic.title)}</h1>
-        <p class="hero-status"><span class="status">Abierto</span> · ${open} de ${rooms.length} salas con pieza · ${works}</p>
-      </div>
-      <div class="hero-actions">
-        <a class="button primary-action" href="${roomLink(pick)}">Entrar a la sala</a>
-        <a class="button" href="/plan">Recorrer el plano</a>
-      </div>
+function todaysPiece(room) {
+  const motion = wantsStillness() ? "controls" : "autoplay muted loop";
+  return `<div class="wall-title"><span class="room-no">${room.number}</span><h1><a href="${roomLink(room)}">${escapeHtml(room.topic.title)}</a></h1></div>
+    <div class="hang">
+      <div class="frame big"><video src="/pieces/${room.piece}.mp4" poster="/pieces/${room.piece}.jpg" ${motion} playsinline aria-label="${escapeHtml(room.topic.title)}"></video></div>
+      ${cartel(room, `<p class="enter">La pieza de hoy. <a href="${roomLink(room)}">Entrar a la sala</a></p>`)}
     </div>`;
 }
 
-function card(room) {
-  return `<li class="card"><a href="${roomLink(room)}">
+function frame(room) {
+  return `<a class="frame" href="${roomLink(room)}" data-topic="${room.topic.id}" aria-label="Sala ${room.number}: ${escapeHtml(room.topic.title)}">
     <img src="/pieces/${room.piece}.jpg" alt="" loading="lazy">
-    <span class="tag">Sala ${room.number} · Ala ${room.course.code}</span>
-    <h3>${escapeHtml(room.topic.title)}</h3>
-    <div class="blurb">${renderLatex(firstSentence(room.exhibit.text))}</div>
-  </a></li>`;
+  </a>`;
 }
 
-function wingCard(key, course, rooms) {
+function salon(rooms, offset) {
+  const groups = [];
+  let next = 0;
+  for (let turn = offset; next < rooms.length; turn += 1) {
+    const kind = PATTERN[turn % PATTERN.length];
+    const count = kind === "pair" ? Math.min(2, rooms.length - next) : 1;
+    const size = kind === "pair" && count === 1 ? "medium" : kind;
+    groups.push(`<li class="group ${size}">${rooms.slice(next, next + count).map(frame).join("")}</li>`);
+    next += count;
+  }
+  return `<ul class="salon">${groups.join("")}</ul>`;
+}
+
+function wall(key, course, rooms, pick, index) {
   const own = rooms.filter((room) => room.key === key);
-  const open = own.filter((room) => room.piece).length;
-  const weeks = own.map((room) => room.topic.week).filter(Boolean);
-  const books = Object.keys(course.books).join(", ");
-  return `<article class="wing-card">
-    <span class="kicker">Ala ${course.code}</span>
-    <h3>${escapeHtml(course.name)}</h3>
-    <p class="facts">${own.length} salas, ${open} con pieza · semanas ${Math.min(...weeks)} a ${Math.max(...weeks)} · ${escapeHtml(books)}</p>
-    <a class="arrow-link" href="/plan#ala-${key}">Recorrer el ala</a>
-  </article>`;
+  const hung = withoutRepeats(own).filter((room) => room !== pick);
+  return `<section class="wall" data-wing="${key}">
+    ${pick ? todaysPiece(pick) : ""}
+    <header class="wall-head">
+      <h2>${escapeHtml(course.name)}</h2>
+      <a href="/plan#ala-${key}">${own.length} salas en el plano</a>
+    </header>
+    ${salon(hung, index * 6)}
+    <p class="hover-label" aria-hidden="true"></p>
+  </section>`;
+}
+
+function followPointer(section, rooms) {
+  const label = section.querySelector(".hover-label");
+  const show = (event) => {
+    const link = event.target.closest("a[data-topic]");
+    label.classList.toggle("visible", Boolean(link));
+    if (!link) return;
+    const room = rooms.find((r) => r.key === section.dataset.wing && r.topic.id === link.dataset.topic);
+    label.textContent = `${room.number}. ${room.topic.title}`;
+  };
+  section.addEventListener("pointerover", show);
+  section.addEventListener("focusin", show);
+  section.addEventListener("pointerleave", () => label.classList.remove("visible"));
 }
 
 async function load() {
   const data = await fetchJson("/api/museum");
   const rooms = museumRooms(data);
-  const pieces = featured(rooms);
-  const day = Math.floor(Date.now() / 86400000);
-  if (pieces.length) drawHero(pieces[day % pieces.length], rooms, data.entries);
-  else hero.hidden = true;
-  const count = Math.max(0, Math.min(6, pieces.length - 1));
-  const shown = Array.from({ length: count }, (_, i) => pieces[(day + 1 + i) % pieces.length]);
-  document.getElementById("featured").innerHTML = shown.map(card).join("");
-  document.getElementById("wings").innerHTML = Object.entries(data.courses)
-    .map(([key, course]) => wingCard(key, course, rooms))
+  const pieces = withoutRepeats(rooms);
+  const pick = pieces[Math.floor(Date.now() / 86400000) % pieces.length];
+  const keys = Object.keys(data.courses).sort((a, b) => (b === pick?.key) - (a === pick?.key));
+  walls.innerHTML = keys
+    .map((key, index) => wall(key, data.courses[key], rooms, key === pick?.key ? pick : null, index))
     .join("");
+  walls.querySelectorAll(".wall").forEach((section) => followPointer(section, rooms));
+  const video = walls.querySelector("video");
+  if (video) {
+    showDuration(video);
+    if (!wantsStillness()) {
+      video.addEventListener("loadedmetadata", () => (video.currentTime = video.duration * 0.4), { once: true });
+    }
+  }
   const recent = [...data.entries].sort((a, b) => b.created.localeCompare(a.created)).slice(0, 4);
   if (recent.length) {
     document.getElementById("recent").innerHTML = recent
@@ -79,5 +91,5 @@ async function load() {
 }
 
 load().catch((error) => {
-  hero.outerHTML = `<div class="page"><p class="message error">${escapeHtml(error.message)}</p></div>`;
+  walls.innerHTML = `<div class="page"><p class="message error">${escapeHtml(error.message)}</p></div>`;
 });

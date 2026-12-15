@@ -1,12 +1,18 @@
 import base64
 import json
+import os
 from pathlib import Path
 
 import anthropic
+import httpx
 
 from .courses import COURSES
 
-MODEL = "claude-opus-5-5"
+CLAUDE_MODEL = "claude-opus-5-5"
+GEMINI_MODEL = "gemini-4-hydrogen"
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
+GEMINI_LIMIT = 19_000_000
+KEY_NAMES = {"claude": "ANTHROPIC_API_KEY", "gemini": "GEMINI_API_KEY"}
 
 SYSTEM_PROMPT = r"""Transcribes a LaTeX tareas de matemáticas escritas a mano. Recibes las fotos de las páginas en orden.
 
@@ -58,33 +64,45 @@ def output_schema(course: str) -> dict:
     }
 
 
-def user_content(pages: list[Path], course: str, title: str) -> list[dict]:
+def provider() -> str:
+    return os.environ.get("TRANSCRIBER", "").strip().lower() or "claude"
+
+
+def encode(path: Path) -> str:
+    return base64.standard_b64encode(path.read_bytes()).decode()
+
+
+def course_note(course: str, title: str) -> str:
     info = COURSES[course]
+    topics = "\n".join(f"- {t['id']}: {t['title']}" for t in info["topics"])
+    given = f'La persona la tituló "{title}".' if title else "No le puso título."
+    return f"Curso: {info['name']} ({info['code']}). {given}\n\nTemas del curso:\n{topics}"
+
+
+def claude_content(pages: list[Path], note: str) -> list[dict]:
     blocks: list[dict] = []
     for i, path in enumerate(pages, start=1):
         blocks.append({"type": "text", "text": f"Página {i}"})
         blocks.append({
             "type": "image",
-            "source": {
-                "type": "base64",
-                "media_type": "image/jpeg",
-                "data": base64.standard_b64encode(path.read_bytes()).decode(),
-            },
+            "source": {"type": "base64", "media_type": "image/jpeg", "data": encode(path)},
         })
-    topics = "\n".join(f"- {t['id']}: {t['title']}" for t in info["topics"])
-    given = f'La persona la tituló "{title}".' if title else "No le puso título."
-    blocks.append({
-        "type": "text",
-        "text": f"Curso: {info['name']} ({info['code']}). {given}\n\nTemas del curso:\n{topics}",
-    })
-    return blocks
+    return [*blocks, {"type": "text", "text": note}]
 
 
-def transcribe(pages: list[Path], course: str, title: str) -> dict:
+def gemini_content(pages: list[Path], note: str) -> list[dict]:
+    parts: list[dict] = []
+    for i, path in enumerate(pages, start=1):
+        parts.append({"type": "text", "text": f"Página {i}"})
+        parts.append({"type": "image", "data": encode(path), "mime_type": "image/jpeg"})
+    return [*parts, {"type": "text", "text": note}]
+
+
+def ask_claude(pages: list[Path], course: str, title: str) -> dict:
     client = anthropic.Anthropic()
     try:
         with client.beta.messages.stream(
-            model=MODEL,
+            model=CLAUDE_MODEL,
             max_tokens=32000,
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
@@ -93,7 +111,7 @@ def transcribe(pages: list[Path], course: str, title: str) -> dict:
                 "format": {"type": "json_schema", "schema": output_schema(course)},
             },
             system=SYSTEM_PROMPT,
-            messages=[{"role": "user", "content": user_content(pages, course, title)}],
+            messages=[{"role": "user", "content": claude_content(pages, course_note(course, title))}],
         ) as stream:
             response = stream.get_final_message()
     except anthropic.AuthenticationError:
@@ -110,25 +128,113 @@ def transcribe(pages: list[Path], course: str, title: str) -> dict:
         raise TranscriptionError(f"La API respondió {e.status_code}: {e.message}")
     except anthropic.APIConnectionError:
         raise TranscriptionError("No hay conexión con la API.")
-    except TypeError as e:
-        if "authentication" not in str(e):
-            raise
-        raise TranscriptionError("Falta la API key. Ponla en ANTHROPIC_API_KEY dentro de .env y reinicia.")
 
     if response.stop_reason == "refusal":
         raise TranscriptionError("El modelo se negó a transcribir estas páginas.")
     if response.stop_reason == "max_tokens":
         raise TranscriptionError("La transcripción quedó cortada. Prueba subiendo menos páginas a la vez.")
+    return {
+        "text": "".join(b.text for b in response.content if b.type == "text"),
+        "model": response.model,
+        "usage": {
+            "input_tokens": response.usage.input_tokens,
+            "output_tokens": response.usage.output_tokens,
+        },
+    }
 
-    text = "".join(b.text for b in response.content if b.type == "text")
+
+def gemini_error(response: httpx.Response) -> TranscriptionError:
     try:
-        result = json.loads(text)
+        message = response.json()["error"]["message"]
+    except (ValueError, KeyError, TypeError):
+        message = response.text[:300]
+    if response.status_code in (401, 403) or "API key" in message:
+        return TranscriptionError("Gemini no aceptó la API key. Revisa GEMINI_API_KEY en .env.")
+    if response.status_code == 402:
+        return TranscriptionError(
+            "El proyecto de Google de esta clave tiene la facturación activada y está sin saldo. "
+            "Quítale la facturación para usar el nivel gratis, o recárgalo en aistudio.google.com."
+        )
+    if response.status_code == 429:
+        return TranscriptionError("Se alcanzó el límite gratis de Gemini. Intenta de nuevo en un rato.")
+    if response.status_code >= 500:
+        return TranscriptionError("Gemini está saturado en este momento. Intenta de nuevo en un rato.")
+    return TranscriptionError(f"Gemini respondió {response.status_code}: {message}")
+
+
+def ask_gemini(pages: list[Path], course: str, title: str) -> dict:
+    content = gemini_content(pages, course_note(course, title))
+    if sum(len(part.get("data", "")) for part in content) > GEMINI_LIMIT:
+        raise TranscriptionError("Las fotos pesan demasiado para una sola petición. Sube menos páginas a la vez.")
+    model = os.environ.get("GEMINI_MODEL", "").strip() or GEMINI_MODEL
+    try:
+        response = httpx.post(
+            GEMINI_URL,
+            headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"].strip(), "Api-Revision": "2026-05-20"},
+            json={
+                "model": model,
+                "store": False,
+                "system_instruction": SYSTEM_PROMPT,
+                "input": content,
+                "generation_config": {"thinking_level": "high"},
+                "response_format": {
+                    "type": "text",
+                    "mime_type": "application/json",
+                    "schema": output_schema(course),
+                },
+            },
+            timeout=httpx.Timeout(600, connect=15),
+        )
+    except httpx.TimeoutException:
+        raise TranscriptionError("Gemini tardó demasiado en responder. Intenta de nuevo.")
+    except httpx.HTTPError:
+        raise TranscriptionError("No hay conexión con Gemini.")
+    if response.status_code != 200:
+        raise gemini_error(response)
+
+    body = response.json()
+    if body.get("status") == "incomplete":
+        raise TranscriptionError("La transcripción quedó cortada. Prueba subiendo menos páginas a la vez.")
+    text = "".join(
+        part.get("text", "")
+        for step in body.get("steps") or []
+        if step.get("type") == "model_output"
+        for part in step.get("content") or []
+        if part.get("type") == "text"
+    )
+    if not text:
+        raise TranscriptionError("Gemini no devolvió ninguna transcripción para estas páginas.")
+    usage = body.get("usage") or {}
+    return {
+        "text": text,
+        "model": body.get("model") or model,
+        "usage": {
+            "input_tokens": usage.get("total_input_tokens", 0),
+            "output_tokens": usage.get("total_output_tokens", 0),
+        },
+    }
+
+
+PROVIDERS = {"claude": ask_claude, "gemini": ask_gemini}
+
+
+def setup_problem() -> str | None:
+    name = provider()
+    if name not in PROVIDERS:
+        return f"TRANSCRIBER dice {name}, y solo puede ser claude o gemini. Corrígelo en .env y reinicia."
+    key = KEY_NAMES[name]
+    if not os.environ.get(key, "").strip():
+        return f"Falta la API key. Ponla en {key} dentro de .env y reinicia."
+    return None
+
+
+def transcribe(pages: list[Path], course: str, title: str) -> dict:
+    problem = setup_problem()
+    if problem:
+        raise TranscriptionError(problem)
+    answer = PROVIDERS[provider()](pages, course, title)
+    try:
+        result = json.loads(answer["text"])
     except json.JSONDecodeError:
         raise TranscriptionError("La respuesta del modelo no se pudo leer.")
-
-    result["model"] = response.model
-    result["usage"] = {
-        "input_tokens": response.usage.input_tokens,
-        "output_tokens": response.usage.output_tokens,
-    }
-    return result
+    return {**result, "model": answer["model"], "usage": answer["usage"]}

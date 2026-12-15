@@ -10,7 +10,7 @@ secciones de los libros salen de los programas de cada curso (`src/math_museum/c
 ## Uso
 
 ```sh
-cp .env.example .env    # y poner ANTHROPIC_API_KEY
+cp .env.example .env    # y poner GEMINI_API_KEY o ANTHROPIC_API_KEY
 uv run math-museum
 ```
 
@@ -19,6 +19,15 @@ guardado el acceso en ese navegador. Desde el computador basta `http://localhost
 
 Para compilar el PDF hace falta `latexmk` (MacTeX o BasicTeX).
 
+## Quién transcribe
+
+Se escoge con `TRANSCRIBER` en `.env`, y hay que reiniciar después de cambiarlo:
+
+- `gemini`: `gemini-4-hydrogen`, con `GEMINI_API_KEY`. Tiene un nivel gratis, con límite de uso;
+  ahí Google puede usar las fotos para mejorar sus productos. `GEMINI_MODEL` cambia el modelo.
+  El nivel gratis solo funciona si el proyecto de Google no tiene facturación activada.
+- vacío o `claude`: Claude Opus 5.5, con los créditos de `ANTHROPIC_API_KEY`.
+
 ## Dónde quedan las tareas
 
 `archive/<curso>-<número>/`: las páginas en `pages/`, la transcripción en
@@ -26,7 +35,7 @@ Para compilar el PDF hace falta `latexmk` (MacTeX o BasicTeX).
 
 ## El museo
 
-`/` es el plano: una sala por tema, en el orden del semestre. Las cédulas (origen, fecha y
+`/plan` es el plano: una sala por tema, en el orden del semestre. Las cédulas (origen, fecha y
 texto de cada sala) están en `src/math_museum/museum.json`; ahí también se dice qué animación
 va en cada sala. Las salas sin animación aparecen "en montaje".
 

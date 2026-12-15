@@ -76,15 +76,13 @@ function room(topic, index, spot, key) {
   const hatch = piece
     ? ""
     : `<rect x="${spot.x + 2}" y="${spot.y + 2}" width="${ROOM_W - 4}" height="${layout.height - 4}" fill="url(#hatch-${key})" opacity="0.22"/>`;
-  const projector = piece ? `<path class="projector" d="M${spot.x + 44} ${spot.y + 17} l12 7 l-12 7 z"/>` : "";
   return `<a href="/room/${key}/${topic.id}" aria-label="Sala ${index + 1}: ${escapeHtml(topic.title)}${piece ? "" : ", en montaje"}">
     ${hatch}
     <rect class="room-hit" x="${spot.x}" y="${spot.y}" width="${ROOM_W}" height="${layout.height}"/>
-    <circle cx="${spot.x + 24}" cy="${spot.y + 24}" r="12" fill="#fff" stroke="#141414" stroke-width="0.8"/>
+    <circle cx="${spot.x + 24}" cy="${spot.y + 24}" r="12" class="room-badge"/>
     <text class="room-number" x="${spot.x + 24}" y="${spot.y + 28}" text-anchor="middle">${index + 1}</text>
-    ${projector}
     <text class="room-title" x="${spot.x + 16}" y="${spot.y + 60}" font-size="${layout.size}">${lines}</text>
-    <text class="room-foot" x="${spot.x + 16}" y="${spot.y + layout.height - 12}">${week}${week && worksText ? " · " : ""}${worksText}</text>
+    <text class="room-foot" x="${spot.x + 16}" y="${spot.y + layout.height - 12}">${week}${week && worksText ? ", " : ""}${worksText}</text>
   </a>`;
 }
 
@@ -115,7 +113,7 @@ function plan(key, course) {
       </pattern>
     </defs>
     <text class="entrance" x="${first.x + 46}" y="${first.y - 12}">entrada</text>
-    <g class="wall" stroke-width="3">${walls}</g>
+    <g class="partition" stroke-width="3">${walls}</g>
     ${opening(first.x + 4, first.y)}
     ${doors.map((d) => d.svg).join("")}
     <path class="route" d="${route}"/>
@@ -148,14 +146,17 @@ function draw(force = false) {
   const next = layoutFor(wings.clientWidth);
   if (next === layout && !force) return;
   layout = next;
+  const unfinished = Object.values(data.courses).some((course) =>
+    course.topics.some((t) => !data.pieces.includes(data.exhibits[t.id]?.piece)),
+  );
+  document.getElementById("legend-unfinished").hidden = !unfinished;
   wings.innerHTML = Object.entries(data.courses)
     .map(([key, course]) => {
       const open = course.topics.filter((t) => data.pieces.includes(data.exhibits[t.id]?.piece)).length;
-      return `<section class="wing" id="ala-${key}">
+      return `<section class="wing" id="ala-${key}" data-wing="${key}">
         <header class="wing-head">
-          <span class="kicker">Ala ${course.code}</span>
           <h2>${escapeHtml(course.name)}</h2>
-          <span class="count">${course.topics.length} salas, ${open} con pieza</span>
+          <span class="count">${course.code}, ${course.topics.length} salas${open < course.topics.length ? `, ${open} con pieza` : ""}</span>
         </header>
         ${view === "plan" ? plan(key, course) : table(key, course)}
       </section>`;

@@ -1,5 +1,4 @@
-import { escapeHtml, fetchJson, pad, workCard } from "./common.js";
-import { renderLatex } from "./render.js";
+import { cartel, escapeHtml, fetchJson, museumRooms, roomLink, showDuration, wantsStillness, workCard } from "./common.js";
 
 const main = document.getElementById("room");
 const [, , key, topicId] = location.pathname.split("/");
@@ -11,25 +10,22 @@ const LESSONS = {
   4: "La φ de Euler y RSA",
 };
 
-function row(label, value) {
-  return `<div class="field-row"><dt>${label}</dt><dd>${value}</dd></div>`;
-}
-
 function books(topic, course) {
   return topic.refs
     .map((ref) => {
-      const sections = ref.sections ? `, secciones ${escapeHtml(ref.sections)}` : "";
-      return `<span class="book">${escapeHtml(course.books[ref.book] ?? ref.book)}${sections}</span>`;
+      const plural = /[,–-]/.test(ref.sections) ? "secciones" : "sección";
+      const sections = ref.sections ? `, ${plural} ${escapeHtml(ref.sections)}` : "";
+      return `<li>${escapeHtml(course.books[ref.book] ?? ref.book)}${sections}</li>`;
     })
     .join("");
 }
 
-function neighbor(topic, number, side) {
-  if (!topic) return "";
-  const label = side === "prev" ? `← Sala ${number}` : `Sala ${number} →`;
-  return `<a class="${side}" href="/room/${key}/${topic.id}">
-    <span class="section-label">${label}</span>
-    <span class="title">${escapeHtml(topic.title)}</span>
+function doorway(room, side) {
+  if (!room) return "";
+  const view = room.piece ? `<img src="/pieces/${room.piece}.jpg" alt="" loading="lazy">` : "";
+  return `<a class="doorway ${side}" href="${roomLink(room)}">
+    <span class="frame">${view}</span>
+    <span class="doorway-text"><span>Sala ${room.number}</span> ${escapeHtml(room.topic.title)}</span>
   </a>`;
 }
 
@@ -59,7 +55,7 @@ function drawWorkshop(status) {
       <div class="workshop-actions"><button class="button primary-action" type="button" data-action="build">Montar sala</button></div>`,
     building: `<div>
         <p class="workshop-title"><span class="status status-transcribing">Montando la sala</span></p>
-        <p>Intento ${status.attempt} de ${status.attempts} · ${escapeHtml(status.step || "")}… · ${escapeHtml(status.model || "")}</p>
+        <p>Intento ${status.attempt} de ${status.attempts}: ${escapeHtml(status.step || "")}… (${escapeHtml(status.model || "")})</p>
         ${lastProblem(status)}
       </div>`,
     ready: `<div>
@@ -117,61 +113,47 @@ main.addEventListener("click", (event) => {
 
 async function load() {
   const data = await fetchJson("/api/museum");
-  const course = data.courses[key];
-  const index = course.topics.findIndex((t) => t.id === topicId);
-  const topic = course.topics[index];
-  const number = index + 1;
-  const exhibit = data.exhibits[topicId] ?? {};
-  const piece = exhibit.piece && data.pieces.includes(exhibit.piece) ? exhibit.piece : null;
+  const rooms = museumRooms(data).filter((r) => r.key === key);
+  const room = rooms.find((r) => r.topic.id === topicId);
+  const { course, topic, number, exhibit, piece } = room;
   const works = data.entries.filter((e) => e.course === key && e.topics.includes(topicId));
-  const inventory = `${key}.${pad(number)}`;
   document.title = `${topic.title} · Museo de matemáticas`;
 
+  const motion = wantsStillness() ? "" : "autoplay muted loop";
   const screen = piece
-    ? `<video src="/pieces/${piece}.mp4" poster="/pieces/${piece}.jpg" autoplay muted loop playsinline controls aria-label="${escapeHtml(topic.title)}"></video>`
+    ? `<video src="/pieces/${piece}.mp4" poster="/pieces/${piece}.jpg" ${motion} playsinline controls aria-label="${escapeHtml(topic.title)}"></video>`
     : `<div class="unfinished">Sala en montaje</div>`;
-  const banner = piece ? "" : `<section class="workshop" id="workshop" aria-live="polite"></section>`;
   const lesson = exhibit.lesson
-    ? row("Lección completa", `<a href="${RELEASE}" target="_blank" rel="noopener">Módulo ${exhibit.lesson}: ${escapeHtml(LESSONS[exhibit.lesson])}</a>`)
+    ? `<p>La lección completa en video: <a href="${RELEASE}" target="_blank" rel="noopener">${escapeHtml(LESSONS[exhibit.lesson])}</a>.</p>`
     : "";
   const week = topic.week ? `, semana ${topic.week}` : "";
 
   main.innerHTML = `
-    <section class="viewer" aria-label="Pieza"><div class="viewer-inner" id="screen">${screen}</div></section>
-    ${banner}
-    <div class="page">
-      <div class="record">
-        <div>
-          <span class="kicker">Ala ${course.code} · ${escapeHtml(course.name)}</span>
-          <h1>${escapeHtml(topic.title)}</h1>
-          <p class="byline">${escapeHtml(exhibit.origin ?? "Sin atribución")}</p>
-          ${exhibit.date ? `<p class="byline">${escapeHtml(exhibit.date)}</p>` : ""}
-          <span class="number">Inv. ${inventory}</span>
-        </div>
-        <aside class="location">
-          <p class="section-label">${piece ? "Expuesta en el museo" : "En montaje"}</p>
-          <strong>Sala ${number}</strong>
-          <p>Ala ${course.code}${week}</p>
-          <a class="arrow-link" href="/plan#ala-${key}">Ver en el plano</a>
-        </aside>
+    <section class="wall" data-wing="${key}">
+      <div class="wall-title"><span class="room-no">${number}</span><h1>${escapeHtml(topic.title)}</h1></div>
+      <div class="hang">
+        <div class="frame big" id="screen">${screen}</div>
+        ${cartel(room)}
       </div>
-      <dl class="fields">
-        ${row("Descripción", renderLatex(exhibit.text ?? ""))}
-        ${row("Técnica", piece ? `Animación hecha con Manim<span id="duration"></span>` : "Pieza en preparación")}
-        ${row("Bibliografía", books(topic, course))}
+      <nav class="enfilade" aria-label="Salas vecinas">
+        ${doorway(rooms[number - 2], "previous")}
+        ${doorway(rooms[number], "following")}
+      </nav>
+    </section>
+    ${piece ? "" : `<section class="workshop" id="workshop" aria-live="polite"></section>`}
+    <div class="page room-notes">
+      <section class="reading">
+        <h2>Dónde leerlo</h2>
+        <ul>${books(topic, course)}</ul>
         ${lesson}
-        ${row("Número de inventario", `<span class="number">${inventory}</span>`)}
-      </dl>
+        <p><a href="/plan#ala-${key}">${escapeHtml(course.name)}${week}</a></p>
+      </section>
       <section>
-        <div class="band-head"><h2>Tareas en esta sala</h2></div>
+        <h2>Tareas en esta sala</h2>
         ${works.length
           ? `<ul class="works-grid">${works.map((work) => workCard(work)).join("")}</ul>`
-          : `<p class="empty">Todavía no hay tareas colgadas aquí. Se cuelgan solas cuando una transcripción queda con este tema.</p>`}
+          : `<p class="empty">Ninguna todavía. <a href="/upload?course=${key}">Sube una tarea</a> de este tema y queda colgada aquí.</p>`}
       </section>
-      <nav class="neighbors" aria-label="Salas vecinas">
-        ${neighbor(course.topics[index - 1], number - 1, "prev")}
-        ${neighbor(course.topics[index + 1], number + 1, "next")}
-      </nav>
     </div>`;
 
   if (!piece) {
@@ -179,13 +161,7 @@ async function load() {
     refreshDraft();
   }
   const video = main.querySelector("video");
-  if (video) {
-    const show = () => {
-      document.getElementById("duration").textContent = `, ${Math.round(video.duration)} s`;
-    };
-    if (video.readyState >= 1) show();
-    else video.addEventListener("loadedmetadata", show, { once: true });
-  }
+  if (video) showDuration(video);
 }
 
 load().catch((error) => {

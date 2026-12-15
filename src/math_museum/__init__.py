@@ -7,6 +7,8 @@ import qrcode
 import uvicorn
 from dotenv import load_dotenv
 
+from .transcribe import setup_problem
+
 ROOT = Path(__file__).resolve().parents[2]
 PORT = int(os.environ.get("MATH_MUSEUM_PORT", "8000"))
 
@@ -33,8 +35,9 @@ def local_ip() -> str:
 
 def main() -> None:
     key = load_access_key()
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("Falta ANTHROPIC_API_KEY en .env: las transcripciones van a fallar.\n")
+    problem = setup_problem()
+    if problem:
+        print(f"{problem} Mientras tanto, las transcripciones van a fallar.\n")
 
     link = f"http://{local_ip()}:{PORT}/?key={key}"
     qr = qrcode.QRCode(border=1)

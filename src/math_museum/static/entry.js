@@ -32,7 +32,7 @@ function selectedTopics() {
 
 function drawFacts() {
   el.number.textContent = `Nº ${entry.id}`;
-  el.facts.innerHTML = `${escapeHtml(course.name)} · ${formatDate(entry.created)} ·
+  el.facts.innerHTML = `${escapeHtml(course.name)}, ${formatDate(entry.created)}.
     <span class="status status-${entry.status}">${STATUS_LABELS[entry.status]}</span>`;
   document.title = `${entry.title || entry.id} · Museo de matemáticas`;
 }
