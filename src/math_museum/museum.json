@@ -1045,5 +1045,185 @@
     "origin": "David Warren, Generating Conditional Plans and Programs",
     "date": "1976",
     "text": "Si no se sabe qué va a pasar, el plan incluye observar y decidir en el camino. Y si algo sale mal, el agente vuelve a planear desde donde quedó."
+  },
+  "growth-orders": {
+    "origin": "Paul Bachmann, con la notación O",
+    "date": "1894",
+    "text": "Se cuentan los pasos de un programa según el tamaño de la entrada y se mira solo lo que manda cuando crece: $3n^2 + 10n$ es $O(n^2)$."
+  },
+  "memory-growth": {
+    "origin": "Richard Stearns, Juris Hartmanis y Philip Lewis, Hierarchies of Memory Limited Computations",
+    "date": "1965",
+    "text": "También se cuenta la memoria. Dar la vuelta a una lista en otra nueva pide $O(n)$ espacios más; intercambiar los extremos pide $O(1)$."
+  },
+  "recursive-functions": {
+    "origin": "John McCarthy, con el lenguaje LISP",
+    "date": "1960",
+    "text": "Una función que se llama a sí misma con un problema más pequeño, hasta un caso base que ya se sabe responder. Cada llamada espera a la siguiente."
+  },
+  "recursion-growth": {
+    "origin": "Jon Bentley, Dorothea Haken y James Saxe",
+    "date": "1980",
+    "text": "El costo de una función recursiva cumple una ecuación del mismo estilo, como $T(n) = 2T(n/2) + n$. Al sumar los niveles del árbol de llamadas sale $O(n \\log n)$."
+  },
+  "abstract-types": {
+    "origin": "Barbara Liskov y Stephen Zilles, Programming with Abstract Data Types",
+    "date": "1974",
+    "text": "Un tipo abstracto dice qué operaciones hay y qué prometen. La estructura que hay debajo se puede cambiar sin tocar el programa que la usa."
+  },
+  "dynamic-arrays": {
+    "origin": "Robert Tarjan, Amortized Computational Complexity",
+    "date": "1985",
+    "text": "Cuando el arreglo se llena, se copia a uno del doble. Esa copia es cara pero rara: repartida entre todas las inserciones, cada una cuesta $O(1)$."
+  },
+  "linked-lists": {
+    "origin": "Allen Newell, Cliff Shaw y Herbert Simon, para la Logic Theory Machine",
+    "date": "1957",
+    "text": "Cada nodo guarda un dato y la dirección del siguiente. Insertar al comienzo cuesta $O(1)$; llegar al elemento $i$ pide pasar por todos los anteriores."
+  },
+  "list-algorithms": {
+    "origin": "Joseph Weizenbaum, Symmetric List Processor",
+    "date": "1963",
+    "text": "Con un enlace hacia atrás, un nodo se puede quitar en $O(1)$ si ya se está parado en él. Los centinelas de los extremos evitan los casos especiales."
+  },
+  "stacks": {
+    "origin": "Alan Turing, que en el informe del ACE «enterraba» y «desenterraba» direcciones",
+    "date": "1946",
+    "text": "El último que entra es el primero que sale. Sirve para deshacer, para volver de una llamada y para saber si los paréntesis cierran bien."
+  },
+  "queues": {
+    "origin": "Donald Knuth, en el primer volumen de The Art of Computer Programming",
+    "date": "1968",
+    "text": "El primero que entra es el primero que sale. Sobre un arreglo circular, el frente y el final avanzan módulo el tamaño y nadie tiene que correrse."
+  },
+  "selection-sort": {
+    "origin": "Howard Demuth, en su tesis Electronic Data Sorting",
+    "date": "1956",
+    "text": "Se busca el menor de los que faltan y se pone en su lugar. Siempre hace $\\frac{n(n-1)}{2}$ comparaciones, pero nunca más de $n - 1$ intercambios."
+  },
+  "insertion-sort": {
+    "origin": "John Mauchly, en las clases de la Moore School",
+    "date": "1946",
+    "text": "Cada elemento se corre hacia la izquierda hasta encontrar su puesto. Si la lista ya está casi ordenada, termina en tiempo casi lineal."
+  },
+  "shell-sort": {
+    "origin": "Donald Shell, A High-Speed Sorting Procedure",
+    "date": "1959",
+    "text": "Inserción a saltos: primero se ordenan elementos lejanos y luego se achica el salto hasta $1$. Lo que estaba muy lejos de su puesto llega en pocos pasos."
+  },
+  "merge-sort": {
+    "origin": "John von Neumann, para la computadora EDVAC",
+    "date": "1945",
+    "text": "Se parte la lista por la mitad hasta que no haya nada que ordenar, y se mezclan las mitades. Son $\\log_2 n$ niveles y en cada uno se mueven $n$ elementos."
+  },
+  "quick-sort": {
+    "origin": "Tony Hoare, Algorithm 64",
+    "date": "1961",
+    "text": "Se escoge un pivote: los menores a un lado y los mayores al otro. El pivote queda en su puesto definitivo, y se repite con cada lado."
+  },
+  "symbol-tables": {
+    "origin": "Wesley Peterson, Addressing for Random-Access Storage",
+    "date": "1957",
+    "text": "Se guarda un valor bajo una llave y después se pide por esa llave. No importa el orden ni la posición, solo que cada llave esté una vez."
+  },
+  "sorted-maps": {
+    "origin": "John Mauchly, con la búsqueda binaria",
+    "date": "1946",
+    "text": "Si las llaves están en orden, cada comparación descarta la mitad. También se puede preguntar por la menor, la mayor o las que están en un rango."
+  },
+  "hash-functions": {
+    "origin": "Arnold Dumey, que tomó el residuo al dividir por un primo",
+    "date": "1956",
+    "text": "La llave se vuelve un número, y la compresión lo lleva a una casilla de la tabla: $h(k) = ((ak + b) \\bmod p) \\bmod N$."
+  },
+  "hash-collisions": {
+    "origin": "Hans Peter Luhn, en un memorando interno de IBM",
+    "date": "1953",
+    "text": "Dos llaves distintas pueden caer en la misma casilla. O se cuelga una lista en esa casilla, o se busca la siguiente que esté libre."
+  },
+  "hash-growth": {
+    "origin": "Per-Åke Larson, Dynamic Hash Tables",
+    "date": "1988",
+    "text": "El factor de carga $\\alpha = n/N$ dice qué tan llena está la tabla. Si pasa de un límite, se hace una más grande y todas las llaves se vuelven a ubicar."
+  },
+  "binary-trees": {
+    "origin": "Arthur Cayley, que les puso el nombre de árboles",
+    "date": "1857",
+    "text": "Cada nodo tiene a lo sumo dos hijos, uno izquierdo y uno derecho. Con altura $h$ caben como mucho $2^{h+1} - 1$ nodos."
+  },
+  "binary-search-trees": {
+    "origin": "P. F. Windley, Andrew Booth, Andrew Colin y Thomas Hibbard",
+    "date": "1960",
+    "text": "A la izquierda de cada nodo están las llaves menores y a la derecha las mayores. Buscar es bajar por un solo camino, tan largo como la altura."
+  },
+  "tree-traversals": {
+    "origin": "Alan Perlis y Charles Thornton, Symbol Manipulation by Threaded Lists",
+    "date": "1960",
+    "text": "Preorden, inorden y posorden visitan los mismos nodos y solo cambia cuándo se anota la raíz. En un árbol de búsqueda, el inorden sale ordenado."
+  },
+  "avl-trees": {
+    "origin": "Gueorgui Adelson-Velski y Evgueni Landis",
+    "date": "1962",
+    "text": "Las alturas de los dos hijos de un nodo difieren a lo sumo en $1$. Si una inserción lo rompe, una o dos rotaciones lo arreglan."
+  },
+  "red-black-trees": {
+    "origin": "Leonidas Guibas y Robert Sedgewick, A Dichromatic Framework for Balanced Trees",
+    "date": "1978",
+    "text": "Ningún nodo rojo tiene padre rojo y todos los caminos bajan por la misma cantidad de negros. Con eso la altura nunca pasa de $2\\log_2(n+1)$."
+  },
+  "priority-queues": {
+    "origin": "Clark Crane, Linear Lists and Priority Queues as Balanced Binary Trees",
+    "date": "1972",
+    "text": "Sale primero el más urgente, sin importar cuándo llegó. Con una lista, o es barato insertar o es barato sacar, pero no las dos cosas."
+  },
+  "heaps": {
+    "origin": "J. W. J. Williams",
+    "date": "1964",
+    "text": "Un árbol completo donde cada padre es menor que sus hijos, guardado en un arreglo: los hijos de $j$ están en $2j+1$ y $2j+2$."
+  },
+  "heap-sort": {
+    "origin": "Robert Floyd, que armó el montículo de abajo hacia arriba",
+    "date": "1964",
+    "text": "Se arma un montículo en $O(n)$ y se saca la raíz $n$ veces. Ordena en $O(n \\log n)$ dentro del mismo arreglo."
+  },
+  "graphs": {
+    "origin": "James Joseph Sylvester, que usó por primera vez la palabra grafo",
+    "date": "1878",
+    "text": "Vértices y arcos entre ellos, con dirección o sin ella. Al sumar los grados de todos los vértices, cada arco se cuenta dos veces: $\\sum \\deg(v) = 2m$."
+  },
+  "graph-representations": {
+    "origin": "John Hopcroft y Robert Tarjan, Algorithm 447",
+    "date": "1973",
+    "text": "La matriz responde de una si hay arco, pero ocupa $n^2$. La lista de adyacencia ocupa $n + m$ y da directamente los vecinos."
+  },
+  "breadth-first": {
+    "origin": "Konrad Zuse, en el Plankalkül",
+    "date": "1945",
+    "text": "Una cola guarda los vértices por visitar y el grafo se recorre por capas. La capa de un vértice es su distancia en arcos desde el origen."
+  },
+  "depth-first": {
+    "origin": "Robert Tarjan, Depth-First Search and Linear Graph Algorithms",
+    "date": "1972",
+    "text": "Se sigue por un vecino sin marcar hasta que no haya más, y se devuelve por donde vino. Cada vértice y cada arco se miran un número fijo de veces."
+  },
+  "topological-order": {
+    "origin": "Arthur Kahn, Topological Sorting of Large Networks",
+    "date": "1962",
+    "text": "Una fila de vértices donde todos los arcos van hacia adelante. Existe justo cuando no hay ciclos, y es el posorden del recorrido en profundidad al revés."
+  },
+  "spanning-trees": {
+    "origin": "Otakar Borůvka, para la red eléctrica de Moravia",
+    "date": "1926",
+    "text": "Conectar todos los vértices con el menor costo total. Si se parte el grafo en dos, el arco más barato que cruza siempre sirve."
+  },
+  "prim": {
+    "origin": "Robert Prim; antes, Vojtěch Jarník en 1930",
+    "date": "1957",
+    "text": "El árbol crece desde un vértice, siempre por el arco más barato que sale de él. La versión perezosa deja arcos viejos en la cola; la otra los actualiza."
+  },
+  "dijkstra": {
+    "origin": "Edsger Dijkstra, A Note on Two Problems in Connexion with Graphs",
+    "date": "1959",
+    "text": "Se toma el vértice más cercano que falta y se mira si por él se llega más barato a sus vecinos. Necesita que ningún arco tenga peso negativo."
   }
 }

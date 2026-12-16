@@ -2579,6 +2579,412 @@
       }
     ]
   },
+  "1225": {
+    "code": "ISIS-1225",
+    "name": "Estructuras de Datos y Algoritmos",
+    "source": "Cronograma ISIS-1225, 2024-20",
+    "books": {
+      "Goodrich": "M. Goodrich, Data Structures and Algorithms in Python, con R. Tamassia y M. Goldwasser, Wiley, 2013"
+    },
+    "topics": [
+      {
+        "id": "growth-orders",
+        "title": "Orden de crecimiento temporal",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "3.1–3.3"
+          }
+        ]
+      },
+      {
+        "id": "memory-growth",
+        "title": "Orden de crecimiento en memoria",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "3.1–3.3"
+          }
+        ]
+      },
+      {
+        "id": "recursive-functions",
+        "title": "Funciones recursivas",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "4.1, 4.4"
+          }
+        ]
+      },
+      {
+        "id": "recursion-growth",
+        "title": "Crecimiento de funciones recursivas",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "4.2"
+          }
+        ]
+      },
+      {
+        "id": "abstract-types",
+        "title": "Tipos abstractos de datos",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "5.1–5.3, 7.1"
+          }
+        ]
+      },
+      {
+        "id": "dynamic-arrays",
+        "title": "Arreglos dinámicos",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "5.1–5.3"
+          }
+        ]
+      },
+      {
+        "id": "linked-lists",
+        "title": "Listas encadenadas",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "7.1"
+          }
+        ]
+      },
+      {
+        "id": "list-algorithms",
+        "title": "Listas dobles y circulares",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "7.2–7.4, 7.7"
+          }
+        ]
+      },
+      {
+        "id": "stacks",
+        "title": "Pilas",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "6.1"
+          }
+        ]
+      },
+      {
+        "id": "queues",
+        "title": "Colas",
+        "week": 5,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "6.2"
+          }
+        ]
+      },
+      {
+        "id": "selection-sort",
+        "title": "Ordenamiento por selección",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "12.5"
+          }
+        ]
+      },
+      {
+        "id": "insertion-sort",
+        "title": "Ordenamiento por inserción",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "12.5"
+          }
+        ]
+      },
+      {
+        "id": "shell-sort",
+        "title": "Shell sort",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "12.5"
+          }
+        ]
+      },
+      {
+        "id": "merge-sort",
+        "title": "Merge sort",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "12.2"
+          }
+        ]
+      },
+      {
+        "id": "quick-sort",
+        "title": "Quicksort",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "12.2, 12.3"
+          }
+        ]
+      },
+      {
+        "id": "symbol-tables",
+        "title": "Tablas de símbolos",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "10.1"
+          }
+        ]
+      },
+      {
+        "id": "sorted-maps",
+        "title": "Mapas ordenados",
+        "week": 8,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "10.1, 10.3"
+          }
+        ]
+      },
+      {
+        "id": "hash-functions",
+        "title": "Funciones de hash",
+        "week": 8,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "10.2"
+          }
+        ]
+      },
+      {
+        "id": "hash-collisions",
+        "title": "Manejo de colisiones",
+        "week": 9,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "10.2"
+          }
+        ]
+      },
+      {
+        "id": "hash-growth",
+        "title": "Factor de carga y rehash",
+        "week": 9,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "10.2"
+          }
+        ]
+      },
+      {
+        "id": "binary-trees",
+        "title": "Árboles binarios",
+        "week": 10,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "8.1, 8.2"
+          }
+        ]
+      },
+      {
+        "id": "binary-search-trees",
+        "title": "Árboles binarios de búsqueda",
+        "week": 10,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "11.1"
+          }
+        ]
+      },
+      {
+        "id": "tree-traversals",
+        "title": "Recorridos de árboles",
+        "week": 11,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "8.4"
+          }
+        ]
+      },
+      {
+        "id": "avl-trees",
+        "title": "Árboles AVL",
+        "week": 11,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "11.2"
+          }
+        ]
+      },
+      {
+        "id": "red-black-trees",
+        "title": "Árboles rojo-negro",
+        "week": 11,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "11.2, 11.6"
+          }
+        ]
+      },
+      {
+        "id": "priority-queues",
+        "title": "Colas de prioridad",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "9.1, 9.2"
+          }
+        ]
+      },
+      {
+        "id": "heaps",
+        "title": "Montículos",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "9.3"
+          }
+        ]
+      },
+      {
+        "id": "heap-sort",
+        "title": "Heapsort",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "9.4"
+          }
+        ]
+      },
+      {
+        "id": "graphs",
+        "title": "Grafos",
+        "week": 13,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "14.1"
+          }
+        ]
+      },
+      {
+        "id": "graph-representations",
+        "title": "Representación de grafos",
+        "week": 13,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "14.2"
+          }
+        ]
+      },
+      {
+        "id": "breadth-first",
+        "title": "Recorrido en anchura",
+        "week": 14,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "14.3"
+          }
+        ]
+      },
+      {
+        "id": "depth-first",
+        "title": "Recorrido en profundidad",
+        "week": 14,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "14.3"
+          }
+        ]
+      },
+      {
+        "id": "topological-order",
+        "title": "Orden topológico",
+        "week": 15,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "14.5"
+          }
+        ]
+      },
+      {
+        "id": "spanning-trees",
+        "title": "Árbol de recubrimiento mínimo",
+        "week": 15,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "14.7"
+          }
+        ]
+      },
+      {
+        "id": "prim",
+        "title": "Algoritmo de Prim",
+        "week": 15,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "14.7.1"
+          }
+        ]
+      },
+      {
+        "id": "dijkstra",
+        "title": "Algoritmo de Dijkstra",
+        "week": 16,
+        "refs": [
+          {
+            "book": "Goodrich",
+            "sections": "14.6"
+          }
+        ]
+      }
+    ]
+  },
   "1611": {
     "code": "ISIS-1611",
     "name": "Inteligencia Artificial",

@@ -97,6 +97,7 @@
   --umber-wall: #4d3728;
   --olive-wall: #45482a;
   --petrol-wall: #0c4f58;
+  --indigo-wall: #302c5a;
   --gold: #a07a2c;
   --red: #b5372a;
   --green: #2f6b4a;
@@ -138,6 +139,10 @@
 
 [data-wing="1214"] {
   --ground: var(--slate-wall);
+}
+
+[data-wing="1225"] {
+  --ground: var(--indigo-wall);
 }
 
 [data-wing="1611"] {
