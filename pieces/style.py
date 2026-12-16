@@ -54,3 +54,23 @@ class Plane:
             lines.add(m.Line(moved(k, -reach), moved(k, reach), color=shade, stroke_width=width))
             lines.add(m.Line(moved(-reach, k), moved(reach, k), color=shade, stroke_width=width))
         return lines
+
+
+def matrix(rows, colors=None, size=48, gap=1.0):
+    line = size / 66
+    across = len(rows[0])
+    cells = m.VGroup()
+    for i, row in enumerate(rows):
+        for j, value in enumerate(row):
+            shade = colors[j] if colors else INK
+            spot = [(j - (across - 1) / 2) * gap, ((len(rows) - 1) / 2 - i) * line, 0]
+            cells.add(tex(str(value), size=size, color=shade).move_to(spot))
+    tall = len(rows) * line + 0.15
+    side = across * gap / 2 + 0.05
+    edges = m.VGroup()
+    for sign in (-1, 1):
+        edges.add(m.VMobject(color=INK, stroke_width=3).set_points_as_corners([
+            [sign * (side - 0.13), tall / 2, 0], [sign * side, tall / 2, 0],
+            [sign * side, -tall / 2, 0], [sign * (side - 0.13), -tall / 2, 0],
+        ]))
+    return m.VGroup(cells, edges)
