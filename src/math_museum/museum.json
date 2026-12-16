@@ -449,5 +449,121 @@
   "gauss-theorem": {
     "origin": "Mijaíl Ostrogradski", "date": "1826",
     "text": "Lo que sale por la superficie cerrada es lo que se produce adentro: el flujo es la integral triple de la divergencia."
+  },
+  "integration-by-parts": {
+    "origin": "Brook Taylor, Methodus incrementorum", "date": "1715",
+    "text": "Es la regla del producto leída al revés: $\\int u \\, dv = uv - \\int v \\, du$. Sirve cuando la segunda integral es más fácil que la primera."
+  },
+  "trigonometric-integrals": {
+    "origin": "James Gregory, Exercitationes geometricae", "date": "1668",
+    "text": "Con potencias de seno y coseno se separa un factor para sustituir, o se usan los ángulos dobles. La integral de la secante nació de hacer mapas."
+  },
+  "trigonometric-substitution": {
+    "origin": "Johann Bernoulli, en sus lecciones al marqués de L'Hôpital", "date": "1692",
+    "text": "Una raíz como $\\sqrt{a^2 - x^2}$ es el cateto de un triángulo rectángulo. Con $x = a \\sin \\theta$ la raíz desaparece."
+  },
+  "partial-fractions": {
+    "origin": "Johann Bernoulli y Gottfried Wilhelm Leibniz, cada uno por su lado", "date": "1702",
+    "text": "Un cociente de polinomios se parte en fracciones sencillas, una por cada factor del denominador. Cada una se integra sola."
+  },
+  "curve-length": {
+    "origin": "William Neile, al medir la parábola semicúbica", "date": "1657",
+    "text": "La curva se aproxima con segmentos cada vez más cortos. En el límite, su longitud es $\\int_a^b \\sqrt{1 + f'(x)^2} \\, dx$."
+  },
+  "improper-integrals": {
+    "origin": "Evangelista Torricelli, De solido hyperbolico acuto", "date": "1643",
+    "text": "Se integra hasta $b$ y después se toma el límite. Una región infinita puede tener área finita: $1/x^2$ converge, pero $1/x$ no."
+  },
+  "complex-numbers": {
+    "origin": "Rafael Bombelli, L'Algebra", "date": "1572",
+    "text": "Se suman como vectores del plano. Para multiplicarlos basta recordar que $i^2 = -1$."
+  },
+  "euler-formula": {
+    "origin": "Leonhard Euler, Introductio in analysin infinitorum", "date": "1748",
+    "text": "$e^{i\\theta} = \\cos\\theta + i \\sin\\theta$. Multiplicar es sumar ángulos, por eso las raíces de 1 forman un polígono regular."
+  },
+  "differential-models": {
+    "origin": "Isaac Newton, Scala graduum caloris", "date": "1701",
+    "text": "La ecuación dice cómo cambia algo según cuánto hay. Resolverla es encontrar la función; la condición inicial escoge una entre todas."
+  },
+  "separable-equations": {
+    "origin": "Johann Bernoulli, en una carta a Leibniz", "date": "1694",
+    "text": "Si $y' = g(x) h(y)$, se pasa cada variable a un lado y se integra: $\\int \\frac{dy}{h(y)} = \\int g(x) \\, dx$."
+  },
+  "population-growth": {
+    "origin": "Pierre-François Verhulst", "date": "1838",
+    "text": "Sin límites, una población crece de forma exponencial. Si el ambiente solo sostiene $K$ individuos, el crecimiento se frena al acercarse a $K$."
+  },
+  "linear-equations": {
+    "origin": "Gottfried Wilhelm Leibniz", "date": "1694",
+    "text": "En $y' + P(x) y = Q(x)$ se multiplica por $e^{\\int P \\, dx}$, y el lado izquierdo se vuelve la derivada de un producto."
+  },
+  "bernoulli-equations": {
+    "origin": "Jakob Bernoulli", "date": "1695",
+    "text": "$y' + P y = Q y^n$ no es lineal, pero el cambio $u = y^{1 - n}$ la convierte en una que sí lo es."
+  },
+  "second-order-equations": {
+    "origin": "Leonhard Euler, en una carta a Johann Bernoulli", "date": "1739",
+    "text": "Se prueba con $e^{rx}$ y queda una ecuación cuadrática. Sus raíces dicen si la solución decae, crece u oscila."
+  },
+  "undetermined-coefficients": {
+    "origin": "Leonhard Euler, al estudiar el movimiento de la Luna", "date": "1753",
+    "text": "La solución general es la de la homogénea más una particular, que se busca con la misma forma del lado derecho."
+  },
+  "sequences": {
+    "origin": "Augustin-Louis Cauchy, Cours d'analyse", "date": "1821",
+    "text": "Una lista infinita de números converge si sus términos se acercan tanto como se quiera a uno solo. Si es creciente y acotada, siempre converge."
+  },
+  "infinite-series": {
+    "origin": "Arquímedes, La cuadratura de la parábola", "date": "s. III a. C.",
+    "text": "Sumar infinitos términos es tomar el límite de las sumas parciales. Si los términos no tienden a cero, la serie diverge."
+  },
+  "integral-test": {
+    "origin": "Colin Maclaurin, A Treatise of Fluxions", "date": "1742",
+    "text": "Si $f$ es positiva y decreciente, la serie $\\sum f(n)$ y la integral $\\int_1^\\infty f(x) \\, dx$ convergen las dos o divergen las dos."
+  },
+  "sum-estimates": {
+    "origin": "Leonhard Euler, al calcular la suma de los inversos de los cuadrados", "date": "1735",
+    "text": "Con una suma parcial y dos integrales se encierra el valor de la serie, y se sabe cuántos términos hacen falta."
+  },
+  "comparison-tests": {
+    "origin": "Nicole Oresme, sobre la serie armónica", "date": "c. 1350",
+    "text": "Una serie positiva menor que una convergente converge, y una mayor que una divergente diverge. También basta comparar el cociente de sus términos."
+  },
+  "alternating-series": {
+    "origin": "Gottfried Wilhelm Leibniz, en una carta a Johann Bernoulli", "date": "1714",
+    "text": "Si los términos cambian de signo y su tamaño baja hasta cero, la serie converge. El error es menor que el primer término que se deja por fuera."
+  },
+  "ratio-root-tests": {
+    "origin": "Augustin-Louis Cauchy, Cours d'analyse", "date": "1821",
+    "text": "Se compara la serie con una geométrica. Si la razón límite es menor que 1 converge, si es mayor diverge, y si es 1 no se sabe."
+  },
+  "power-series": {
+    "origin": "Niels Henrik Abel, sobre la serie del binomio", "date": "1826",
+    "text": "Un polinomio que no termina. Converge en un intervalo centrado en $a$; en los extremos hay que revisar cada caso."
+  },
+  "functions-as-series": {
+    "origin": "Nicolaus Mercator, Logarithmotechnia", "date": "1668",
+    "text": "Dentro del intervalo de convergencia la serie se deriva y se integra término a término. De $\\frac{1}{1 + x}$ sale la serie de $\\ln(1 + x)$."
+  },
+  "taylor-series": {
+    "origin": "Madhava de Sangamagrama, la serie del seno", "date": "c. 1400",
+    "text": "Las derivadas en un punto determinan los coeficientes: $\\frac{f^{(n)}(a)}{n!}$. Cada término nuevo acerca más el polinomio a la función."
+  },
+  "parametric-curves": {
+    "origin": "Christiaan Huygens, Horologium oscillatorium", "date": "1673",
+    "text": "El punto $(x(t), y(t))$ dibuja la curva a medida que pasa el tiempo. La cicloide es la huella de un punto de una rueda que gira."
+  },
+  "parametric-calculus": {
+    "origin": "Gilles de Roberval, al medir el área de la cicloide", "date": "1634",
+    "text": "La pendiente es $\\frac{dy/dt}{dx/dt}$, y el área se calcula con $\\int y \\, dx$. Un arco de cicloide encierra tres veces el círculo que lo genera."
+  },
+  "polar-coordinates": {
+    "origin": "Jakob Bernoulli, en las Acta Eruditorum", "date": "1691",
+    "text": "Un punto se da con una distancia y un ángulo. Curvas difíciles en $x, y$, como las rosas y las espirales, quedan en una línea."
+  },
+  "polar-area": {
+    "origin": "Arquímedes, Sobre las espirales", "date": "s. III a. C.",
+    "text": "El área se barre con sectores delgados en vez de rectángulos: $\\frac{1}{2} \\int_\\alpha^\\beta r^2 \\, d\\theta$."
   }
 }

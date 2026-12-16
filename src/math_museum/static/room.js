@@ -15,14 +15,15 @@ function book(ref, course) {
   const citation = course.books[ref.book] ?? ref.book;
   const [author, title, ...edition] = citation.split(", ");
   const cloth = Object.keys(course.books).indexOf(ref.book) % 3;
-  const plural = /[,–-]/.test(ref.sections) ? "Secciones" : "Sección";
+  const numbered = /^\d/.test(ref.sections);
+  const plural = /[,–-]/.test(ref.sections) ? "Secciones " : "Sección ";
   const cover = title
     ? `<span class="book-author">${escapeHtml(author)}</span><span class="book-title">${escapeHtml(title)}</span>`
     : `<span class="book-title">${escapeHtml(author)}</span>`;
   return `<li class="kept">
     <span class="standing"><span class="book cloth-${cloth}">${cover}</span></span>
     <span class="kept-label">
-      ${ref.sections ? `<span class="kept-title">${plural} ${escapeHtml(ref.sections)}</span>` : ""}
+      ${ref.sections ? `<span class="kept-title">${numbered ? plural : ""}${escapeHtml(ref.sections)}</span>` : ""}
       <span>${escapeHtml(edition.join(", "))}</span>
     </span>
   </li>`;

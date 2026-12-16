@@ -1407,5 +1407,334 @@
         ]
       }
     ]
+  },
+  "1214": {
+    "code": "MATE-1214",
+    "name": "Cálculo Integral con Ecuaciones Diferenciales",
+    "source": "Programa MATE-1214, primer semestre de 2025",
+    "books": {
+      "Stewart": "J. Stewart, Calculus: Early Transcen­dentals, 6.ª ed., Cengage, 2008"
+    },
+    "topics": [
+      {
+        "id": "integration-by-parts",
+        "title": "Integración por partes",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "7.1"
+          }
+        ]
+      },
+      {
+        "id": "trigonometric-integrals",
+        "title": "Integrales trigonométricas",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "7.2"
+          }
+        ]
+      },
+      {
+        "id": "trigonometric-substitution",
+        "title": "Sustitución trigonométrica",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "7.3"
+          }
+        ]
+      },
+      {
+        "id": "partial-fractions",
+        "title": "Fracciones parciales",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "7.4"
+          }
+        ]
+      },
+      {
+        "id": "curve-length",
+        "title": "Longitud de arco",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "8.1"
+          }
+        ]
+      },
+      {
+        "id": "improper-integrals",
+        "title": "Integrales impropias",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "7.8"
+          }
+        ]
+      },
+      {
+        "id": "complex-numbers",
+        "title": "Números complejos",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "Apéndice H"
+          }
+        ]
+      },
+      {
+        "id": "euler-formula",
+        "title": "Forma polar, potencias y raíces",
+        "week": 5,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "Apéndice H"
+          }
+        ]
+      },
+      {
+        "id": "differential-models",
+        "title": "Modelos con ecuaciones diferenciales",
+        "week": 5,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "9.1"
+          }
+        ]
+      },
+      {
+        "id": "separable-equations",
+        "title": "Ecuaciones separables",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "9.3"
+          }
+        ]
+      },
+      {
+        "id": "population-growth",
+        "title": "Crecimiento de poblaciones",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "9.4"
+          }
+        ]
+      },
+      {
+        "id": "linear-equations",
+        "title": "Ecuaciones lineales de primer orden",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "9.5"
+          }
+        ]
+      },
+      {
+        "id": "bernoulli-equations",
+        "title": "Ecuaciones de Bernoulli",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "9.5"
+          }
+        ]
+      },
+      {
+        "id": "second-order-equations",
+        "title": "Ecuaciones lineales de segundo orden",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "17.1"
+          }
+        ]
+      },
+      {
+        "id": "undetermined-coefficients",
+        "title": "Ecuaciones no homogéneas y coeficientes indeterminados",
+        "week": 8,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "17.2"
+          }
+        ]
+      },
+      {
+        "id": "sequences",
+        "title": "Sucesiones",
+        "week": 9,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "11.1"
+          }
+        ]
+      },
+      {
+        "id": "infinite-series",
+        "title": "Series y criterio del término general",
+        "week": 9,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "11.2"
+          }
+        ]
+      },
+      {
+        "id": "integral-test",
+        "title": "Criterio de la integral",
+        "week": 10,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "11.3"
+          }
+        ]
+      },
+      {
+        "id": "sum-estimates",
+        "title": "Estimación de sumas",
+        "week": 10,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "11.3"
+          }
+        ]
+      },
+      {
+        "id": "comparison-tests",
+        "title": "Criterios de comparación",
+        "week": 11,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "11.4"
+          }
+        ]
+      },
+      {
+        "id": "alternating-series",
+        "title": "Series alternantes",
+        "week": 11,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "11.5"
+          }
+        ]
+      },
+      {
+        "id": "ratio-root-tests",
+        "title": "Criterios del cociente y de la raíz",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "11.6"
+          }
+        ]
+      },
+      {
+        "id": "power-series",
+        "title": "Series de potencias",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "11.8"
+          }
+        ]
+      },
+      {
+        "id": "functions-as-series",
+        "title": "Funciones como series de potencias",
+        "week": 13,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "11.9"
+          }
+        ]
+      },
+      {
+        "id": "taylor-series",
+        "title": "Series de Taylor",
+        "week": 14,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "11.10"
+          }
+        ]
+      },
+      {
+        "id": "parametric-curves",
+        "title": "Curvas paramétricas",
+        "week": 15,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "10.1"
+          }
+        ]
+      },
+      {
+        "id": "parametric-calculus",
+        "title": "Cálculo con curvas paramétricas",
+        "week": 15,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "10.2"
+          }
+        ]
+      },
+      {
+        "id": "polar-coordinates",
+        "title": "Coordenadas polares",
+        "week": 15,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "10.3"
+          }
+        ]
+      },
+      {
+        "id": "polar-area",
+        "title": "Área y longitud en coordenadas polares",
+        "week": 16,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "10.4"
+          }
+        ]
+      }
+    ]
   }
 }
