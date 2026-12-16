@@ -74,6 +74,27 @@ class Plane:
         return arrows
 
 
+class Net:
+    def __init__(self, spots, arcs, directed=True, radius=0.36):
+        self.spots = spots
+        self.directed = directed
+        self.radius = radius
+        self.arcs = {pair: self.arc(*pair) for pair in arcs}
+        self.balls = {name: m.Circle(radius=radius, color=MUTED, fill_color=BG, fill_opacity=1, stroke_width=4)
+                      .move_to([*spot, 0]).set_z_index(2) for name, spot in spots.items()}
+        self.letters = {name: tex(name, size=38).move_to([*spot, 0]).set_z_index(4) for name, spot in spots.items()}
+
+    def arc(self, a, b, color=MUTED, width=4):
+        start, end = [*self.spots[a], 0], [*self.spots[b], 0]
+        if not self.directed:
+            return m.Line(start, end, color=color, stroke_width=width)
+        return m.Arrow(start, end, buff=self.radius + 0.03, color=color, stroke_width=width, tip_length=0.2,
+                       max_tip_length_to_length_ratio=0.25)
+
+    def parts(self):
+        return [*self.arcs.values(), *self.balls.values(), *self.letters.values()]
+
+
 def matrix(rows, colors=None, size=48, gap=1.0):
     line = size / 66
     across = len(rows[0])
