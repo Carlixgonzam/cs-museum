@@ -11,6 +11,10 @@ export const RED = "#e06c5e";
 const PIECES = {
   "a-star": () => import("./a-star.js"),
   eigenvalues: () => import("./eigenvalues.js"),
+  "derivative-definition": () => import("./derivative.js"),
+  "binary-search-trees": () => import("./search-tree.js"),
+  "finite-automata": () => import("./automaton.js"),
+  "taylor-series": () => import("./taylor.js"),
 };
 
 export function canTouch(piece) {
@@ -18,11 +22,79 @@ export function canTouch(piece) {
 }
 
 export function write(pen, text, x, y, size, color = INK, { italic = false, align = "left" } = {}) {
-  pen.font = `${italic ? "italic " : ""}${size}px "LM Roman", serif`;
+  pen.font = `${italic ? "italic " : ""}${size}px "LM Roman", KaTeX_Main, KaTeX_Math, serif`;
   pen.textAlign = align;
   pen.textBaseline = "middle";
   pen.fillStyle = color;
   pen.fillText(text, x, y);
+}
+
+export function formula(pen, text, x, y, size, color = INK, align = "left") {
+  const parts = text.replaceAll("-", "−").match(/sin|cos|\^.|[a-zλπ]|′|[^a-zλπ^′]+/gi).map((piece) => {
+    const raised = piece[0] === "^";
+    const part = raised ? piece[1] : piece;
+    const tall = raised ? size * 0.7 : size;
+    const italic = part.length === 1 && /[a-zλπ]/i.test(part);
+    pen.font = `${italic ? "italic " : ""}${tall}px "LM Roman", KaTeX_Main, KaTeX_Math, serif`;
+    return { part, italic, tall, lift: raised ? size * 0.35 : 0, wide: pen.measureText(part).width + (part === "f" ? size * 0.1 : 0) };
+  });
+  const total = parts.reduce((sum, { wide }) => sum + wide, 0);
+  let at = x - (align === "center" ? total / 2 : align === "right" ? total : 0);
+  for (const { part, italic, tall, lift, wide } of parts) {
+    write(pen, part, at, y - lift, tall, color, { italic });
+    at += wide;
+  }
+  return total;
+}
+
+export function disk(pen, [x, y], radius, fill, edge = null, thick = 2) {
+  pen.beginPath();
+  pen.arc(x, y, radius, 0, 7);
+  pen.fillStyle = fill;
+  pen.fill();
+  if (!edge) return;
+  pen.strokeStyle = edge;
+  pen.lineWidth = thick;
+  pen.stroke();
+}
+
+export function segment(pen, from, to, color, thick, dashes = []) {
+  pen.strokeStyle = color;
+  pen.lineWidth = thick;
+  pen.setLineDash(dashes);
+  pen.beginPath();
+  pen.moveTo(...from);
+  pen.lineTo(...to);
+  pen.stroke();
+  pen.setLineDash([]);
+}
+
+export function arrowHead(pen, [x, y], [ux, uy], size, color) {
+  pen.fillStyle = color;
+  pen.beginPath();
+  pen.moveTo(x, y);
+  pen.lineTo(x - ux * size - uy * size * 0.45, y - uy * size + ux * size * 0.45);
+  pen.lineTo(x - ux * size + uy * size * 0.45, y - uy * size - ux * size * 0.45);
+  pen.fill();
+}
+
+export function graph(pen, rule, low, high, place, color, thick, steps = 400) {
+  pen.strokeStyle = color;
+  pen.lineWidth = thick;
+  pen.lineJoin = "round";
+  pen.beginPath();
+  for (let k = 0; k <= steps; k += 1) {
+    const x = low + ((high - low) * k) / steps;
+    const [px, py] = place(x, rule(x));
+    const inside = Math.max(-4000, Math.min(4000, py));
+    if (k) pen.lineTo(px, inside);
+    else pen.moveTo(px, inside);
+  }
+  pen.stroke();
+}
+
+export function near(a, b) {
+  return Math.hypot(a[0] - b[0], a[1] - b[1]);
 }
 
 export async function openBoard(piece, frame, note, buttons) {
@@ -30,6 +102,8 @@ export async function openBoard(piece, frame, note, buttons) {
     PIECES[piece](),
     document.fonts.load('20px "LM Roman"'),
     document.fonts.load('italic 20px "LM Roman"'),
+    document.fonts.load("italic 20px KaTeX_Math", "λπ"),
+    document.fonts.load("20px KaTeX_Main", "′"),
   ]);
   const canvas = document.createElement("canvas");
   canvas.className = "touch-board";
@@ -93,12 +167,13 @@ export async function openBoard(piece, frame, note, buttons) {
   }
   canvas.addEventListener("keydown", (event) => {
     const steps = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-    if (!steps[event.key]) return;
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (steps[event.key]) game.step(...steps[event.key]);
+    else if (!game.type?.(event.key)) return;
     event.preventDefault();
-    game.step(...steps[event.key]);
     redraw();
   });
-  for (const [name, run] of game.actions) {
+  for (const [name, run] of [...game.actions].reverse()) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = name;

@@ -1,4 +1,4 @@
-import { AMBER, BLUE, DIM, INK, MUTED, TEAL, write } from "./board.js";
+import { AMBER, arrowHead, BLUE, DIM, formula, INK, MUTED, segment, TEAL, write } from "./board.js";
 
 const MATRICES = [
   [[2, 1], [1, 2]],
@@ -100,19 +100,9 @@ export function start({ say }) {
     const long = Math.hypot(x1 - x0, y1 - y0);
     if (long < 1) return;
     const head = Math.min(thick * 3.6, long * 0.5);
-    const [ux, uy] = [(x1 - x0) / long, (y1 - y0) / long];
-    pen.strokeStyle = color;
-    pen.fillStyle = color;
-    pen.lineWidth = thick;
-    pen.beginPath();
-    pen.moveTo(x0, y0);
-    pen.lineTo(x1 - ux * head * 0.9, y1 - uy * head * 0.9);
-    pen.stroke();
-    pen.beginPath();
-    pen.moveTo(x1, y1);
-    pen.lineTo(x1 - ux * head - uy * head * 0.45, y1 - uy * head + ux * head * 0.45);
-    pen.lineTo(x1 - ux * head + uy * head * 0.45, y1 - uy * head - ux * head * 0.45);
-    pen.fill();
+    const way = [(x1 - x0) / long, (y1 - y0) / long];
+    segment(pen, center, [x1 - way[0] * head * 0.9, y1 - way[1] * head * 0.9], color, thick);
+    arrowHead(pen, [x1, y1], way, head, color);
   }
 
   function tag(pen, text, tip, color, far) {
@@ -144,8 +134,7 @@ export function start({ say }) {
     let at = 0;
     lines.forEach((line, k) => {
       if (!found.has(k)) return;
-      const text = `λ = ${String(line.value).replace("-", "−")}`;
-      write(pen, text, across ? x + at * letter * 3.9 : x, across ? y : y + at * letter * 1.7, letter, COLORS[k]);
+      formula(pen, `λ = ${line.value}`, across ? x + at * letter * 3.9 : x, across ? y : y + at * letter * 1.7, letter, COLORS[k]);
       at += 1;
     });
   }

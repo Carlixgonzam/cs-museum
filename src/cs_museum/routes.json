@@ -1,4 +1,16 @@
 {
+  "tocar": {
+    "title": "Prohibido no tocar",
+    "text": "Salas en las que la pieza se mueve con la mano.",
+    "stops": [
+      ["1203", "derivative-definition", "Arrastra un punto y la derivada se dibuja sola."],
+      ["1214", "taylor-series", "Alarga el tramo en el que dos curvas van juntas."],
+      ["1105", "eigenvalues", "Busca las rectas de las que no se sale un vector."],
+      ["1106", "finite-automata", "Cambia las flechas y arma tu propia máquina."],
+      ["1225", "binary-search-trees", "Mete llaves y mira qué tan alto queda el árbol."],
+      ["1611", "a-star", "Dibuja paredes y ponle difícil la búsqueda."]
+    ]
+  },
   "camino": {
     "title": "Buscar un camino",
     "text": "De unos puntos unidos por líneas a un programa que sabe hacia dónde mirar.",

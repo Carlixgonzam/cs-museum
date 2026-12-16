@@ -4,6 +4,9 @@ Nine math and computer science courses, set up as a museum. Each topic is a room
 Manim animation and a label saying where the idea comes from. Homework hangs there too: take a
 photo, get plain LaTeX back, and check it against the original.
 
+Some pieces can be touched: you can draw walls for A*, rewire an automaton, or drag a point and watch
+the derivative draw itself.
+
 The site itself is in Spanish.
 
 ## Running it
@@ -31,6 +34,7 @@ languages, data structures, and artificial intelligence.
 
 The animations are in `pieces/`, one file per topic. `pieces/render.sh graphs` renders one of them,
 and without a name it renders all of them. It needs `manimgx` and `ffmpeg`.
+The ones you can touch are in `src/cs_museum/static/touch/`.
 
 In `src/cs_museum/`, `courses.json` has the topics and readings, `museum.json` the labels, and
 `routes.json` the walks that go from one course to another.

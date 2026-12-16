@@ -2681,7 +2681,8 @@ a.kept:hover .kept-title {
 .touch-actions {
   display: flex;
   flex: none;
-  gap: 1.4rem;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
 }
 
 .touch-actions button {

@@ -135,7 +135,7 @@ function offerTouch(piece, video) {
     row.hidden = true;
     video.play();
   });
-  if (location.hash === "#tocar") open();
+  if (location.hash === "#tocar" || new URLSearchParams(location.search).get("route") === "tocar") open();
 }
 
 let sceneModel = "";
