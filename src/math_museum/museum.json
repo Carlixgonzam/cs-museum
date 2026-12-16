@@ -1092,8 +1092,8 @@
     "text": "El último que entra es el primero que sale. Sirve para deshacer, para volver de una llamada y para saber si los paréntesis cierran bien."
   },
   "queues": {
-    "origin": "Donald Knuth, en el primer volumen de The Art of Computer Programming",
-    "date": "1968",
+    "origin": "Agner Krarup Erlang, que estudió las filas de espera de las llamadas telefónicas",
+    "date": "1909",
     "text": "El primero que entra es el primero que sale. Sobre un arreglo circular, el frente y el final avanzan módulo el tamaño y nadie tiene que correrse."
   },
   "selection-sort": {
