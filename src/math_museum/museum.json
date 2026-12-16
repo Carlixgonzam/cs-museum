@@ -339,7 +339,7 @@
     "text": "Un punto se puede dar con un radio y dos ángulos en vez de tres distancias. Una esfera, que en $x, y, z$ pide una ecuación, aquí es solo $\\rho = a$."
   },
   "scalar-fields": {
-    "origin": "Charles Hutton, al calcular la masa del monte Schiehallion", "date": "1778",
+    "origin": "Charles Hutton, al calcular la densidad de la Tierra con el monte Schiehallion", "date": "1778",
     "text": "La gráfica de $f(x, y)$ es una superficie. Sus cortes a altura constante, vistos desde arriba, son las curvas de nivel: el mapa de la montaña."
   },
   "quadric-surfaces": {
@@ -355,7 +355,7 @@
     "text": "Con $y$ fija, $f$ es una función de una sola variable y se deriva como siempre. Las dos pendientes juntas determinan el plano tangente."
   },
   "paths-velocity": {
-    "origin": "Isaac Newton, Methodus fluxionum", "date": "1671",
+    "origin": "Isaac Newton, De methodis serierum et fluxionum", "date": "1671",
     "text": "Una trayectoria $c(t)$ dice dónde está el punto en cada instante. Su derivada $c'(t)$ es tangente a la curva, y su norma es la rapidez."
   },
   "chain-rule": {
@@ -427,7 +427,7 @@
     "text": "Cada cuadrito de $u, v$ se convierte en un paralelogramo de área $\\lVert T_u \\times T_v \\rVert \\, du \\, dv$. La esfera tiene la misma área que el cilindro que la envuelve, sin tapas."
   },
   "scalar-surface-integrals": {
-    "origin": "Siméon Denis Poisson, sobre la electricidad en la superficie de los conductores", "date": "1811",
+    "origin": "Siméon Denis Poisson, sobre la electricidad en la superficie de los conductores", "date": "1812",
     "text": "Se suma $f$ sobre una superficie, pesada por pedacitos de área: así se calcula la masa o la carga de una lámina curva."
   },
   "flux": {
@@ -435,7 +435,7 @@
     "text": "El flujo mide cuánto campo atraviesa la superficie. Solo cuenta la componente en la dirección de la normal."
   },
   "green-theorem": {
-    "origin": "George Green, An Essay on the Application of Mathematical Analysis", "date": "1828",
+    "origin": "Augustin-Louis Cauchy, que lo enunció sin demostrarlo", "date": "1846",
     "text": "Los giros de los pedacitos de una región se cancelan por dentro y solo queda el borde: $\\oint P \\, dx + Q \\, dy = \\iint (Q_x - P_y) \\, dA$."
   },
   "stokes-theorem": {
