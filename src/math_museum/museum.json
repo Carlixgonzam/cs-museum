@@ -1022,7 +1022,7 @@
     "text": "Busca la sustitución que vuelve iguales dos expresiones: $Conoce(Juan, x)$ y $Conoce(y, Ana)$ coinciden con $\\{y/Juan, x/Ana\\}$."
   },
   "first-order-inference": {
-    "origin": "Alain Colmerauer y Robert Kowalski, con Prolog",
+    "origin": "Alain Colmerauer, Philippe Roussel y Robert Kowalski, con Prolog",
     "date": "1972",
     "text": "Las reglas con variables se aplican a los hechos por unificación, hacia adelante o hacia atrás. Un programa en Prolog es una base de conocimiento a la que se le pregunta."
   },
