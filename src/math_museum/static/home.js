@@ -1,4 +1,4 @@
-import { cartel, escapeHtml, fetchJson, museumRooms, roomLink, showDuration, wantsStillness, workCard } from "./common.js";
+import { cartel, escapeHtml, fetchJson, museumRooms, openDoors, roomLink, showDuration, wantsStillness, workCard } from "./common.js";
 
 const walls = document.getElementById("walls");
 const PATTERN = ["large", "pair", "medium", "pair", "wide", "pair", "large", "pair", "medium", "medium", "pair", "wide", "large", "pair", "medium"];
@@ -23,10 +23,10 @@ function frame(room) {
   </a>`;
 }
 
-function salon(rooms, offset) {
+function salon(rooms) {
   const groups = [];
   let next = 0;
-  for (let turn = offset; next < rooms.length; turn += 1) {
+  for (let turn = 0; next < rooms.length; turn += 1) {
     const kind = PATTERN[turn % PATTERN.length];
     const count = kind === "pair" ? Math.min(2, rooms.length - next) : 1;
     const size = kind === "pair" && count === 1 ? "medium" : kind;
@@ -36,7 +36,7 @@ function salon(rooms, offset) {
   return `<ul class="salon">${groups.join("")}</ul>`;
 }
 
-function wall(key, course, rooms, pick, index) {
+function wall(key, course, rooms, pick) {
   const own = rooms.filter((room) => room.key === key);
   const hung = withoutRepeats(own).filter((room) => room !== pick);
   return `<section class="wall" data-wing="${key}">
@@ -45,7 +45,7 @@ function wall(key, course, rooms, pick, index) {
       <h2>${escapeHtml(course.name)}</h2>
       <a href="/plan#ala-${key}">${own.length} salas en el plano</a>
     </header>
-    ${salon(hung, index * 6)}
+    ${salon(hung)}
     <p class="hover-label" aria-hidden="true"></p>
   </section>`;
 }
@@ -64,23 +64,25 @@ function followPointer(section, rooms) {
   section.addEventListener("pointerleave", () => label.classList.remove("visible"));
 }
 
+function pieceOfTheDay(rooms) {
+  const pieces = withoutRepeats(rooms);
+  return pieces[Math.floor(Date.now() / 86400000) % pieces.length] ?? null;
+}
+
 async function load() {
   const data = await fetchJson("/api/museum");
   const rooms = museumRooms(data);
-  const pieces = withoutRepeats(rooms);
-  const pick = pieces[Math.floor(Date.now() / 86400000) % pieces.length];
-  const keys = Object.keys(data.courses).sort((a, b) => (b === pick?.key) - (a === pick?.key));
-  walls.innerHTML = keys
-    .map((key, index) => wall(key, data.courses[key], rooms, key === pick?.key ? pick : null, index))
-    .join("");
-  walls.querySelectorAll(".wall").forEach((section) => followPointer(section, rooms));
-  const video = walls.querySelector("video");
-  if (video) {
+  openDoors(data.courses, pieceOfTheDay(rooms)?.key, (key) => {
+    const pick = pieceOfTheDay(rooms.filter((room) => room.key === key));
+    walls.innerHTML = wall(key, data.courses[key], rooms, pick);
+    followPointer(walls.querySelector(".wall"), rooms);
+    const video = walls.querySelector("video");
+    if (!video) return;
     showDuration(video);
     if (!wantsStillness()) {
       video.addEventListener("loadedmetadata", () => (video.currentTime = video.duration * 0.4), { once: true });
     }
-  }
+  });
   const recent = [...data.entries].sort((a, b) => b.created.localeCompare(a.created)).slice(0, 4);
   if (recent.length) {
     document.getElementById("recent").innerHTML = recent

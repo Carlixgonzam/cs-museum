@@ -106,3 +106,81 @@ export function keptWork(entry) {
     </span>
   </a></li>`;
 }
+
+function wingInAddress(keys) {
+  const asked = location.hash.replace("#ala-", "");
+  return keys.includes(asked) ? asked : null;
+}
+
+export function lastWing() {
+  return localStorage.getItem("lastWing");
+}
+
+export function openDoors(courses, start, show, note = () => "") {
+  const doors = document.getElementById("doors");
+  const keys = Object.keys(courses);
+  const first = wingInAddress(keys) ?? (keys.includes(start) ? start : keys[0]);
+  let current = null;
+
+  doors.innerHTML = keys
+    .map((key) => `<a href="#ala-${key}" data-wing="${key}"><span>${escapeHtml(courses[key].name)}</span></a>`)
+    .join("");
+
+  const writeNotes = () => {
+    for (const door of doors.children) {
+      const text = note(door.dataset.wing);
+      door.querySelector("small")?.remove();
+      if (text) door.insertAdjacentHTML("beforeend", `<small>${escapeHtml(text)}</small>`);
+    }
+  };
+
+  const enter = (key) => {
+    current = key;
+    localStorage.setItem("lastWing", key);
+    doors.dataset.wing = key;
+    for (const door of doors.children) {
+      if (door.dataset.wing === key) door.setAttribute("aria-current", "true");
+      else door.removeAttribute("aria-current");
+    }
+    const open = doors.querySelector("[aria-current]");
+    doors.scrollLeft = open.offsetLeft - (doors.clientWidth - open.offsetWidth) / 2;
+    const top = doors.nextElementSibling.offsetTop - doors.offsetHeight;
+    if (scrollY > top) scrollTo({ top, behavior: "instant" });
+    show(key);
+  };
+
+  const walk = () => {
+    const next = wingInAddress(keys) ?? first;
+    if (next === current) return;
+    if (wantsStillness()) {
+      enter(next);
+      return;
+    }
+    const side = keys.indexOf(next) > keys.indexOf(current) ? 1 : -1;
+    const wing = doors.nextElementSibling;
+    const behind = wing.cloneNode(true);
+    behind.removeAttribute("id");
+    behind.className = "left-behind";
+    behind.setAttribute("aria-hidden", "true");
+    behind.inert = true;
+    behind.style.top = `${wing.offsetTop}px`;
+    enter(next);
+    document.querySelectorAll(".left-behind").forEach((old) => old.remove());
+    document.body.append(behind);
+    const pace = { duration: 520, easing: "cubic-bezier(0.5, 0, 0.2, 1)" };
+    const arriving = wing.animate([{ transform: `translateX(${side * 100}%)` }, { transform: "none" }], pace);
+    const leaving = behind.animate([{ transform: "none" }, { transform: `translateX(${side * -100}%)` }], pace);
+    arriving.startTime = leaving.startTime = document.timeline.currentTime;
+    leaving.onfinish = () => behind.remove();
+  };
+
+  addEventListener("hashchange", walk);
+  writeNotes();
+  enter(first);
+  return {
+    refresh: () => {
+      writeNotes();
+      show(current);
+    },
+  };
+}

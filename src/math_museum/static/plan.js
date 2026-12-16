@@ -1,4 +1,4 @@
-import { escapeHtml, fetchJson, museumRooms, roomLink } from "./common.js";
+import { escapeHtml, fetchJson, lastWing, museumRooms, openDoors, roomLink } from "./common.js";
 
 const wings = document.getElementById("wings");
 const OUTER = 12;
@@ -8,6 +8,7 @@ const SIDE = 248;
 const EDGE = OUTER - INNER / 2;
 let data = null;
 let rooms = [];
+let current = null;
 let drawnWidth = 0;
 
 const sum = (numbers) => numbers.reduce((a, b) => a + b, 0);
@@ -125,7 +126,7 @@ function shown(room) {
     <p><strong>${room.number}. ${escapeHtml(room.topic.title)}</strong>${maker}</p>`;
 }
 
-function wing(key, course, width, first) {
+function wing(key, course, width) {
   const own = rooms.filter((room) => room.key === key);
   const open = width >= 960;
   const { cells, height, court, courtDoor } = open ? aroundCourt(own, width) : inRows(own, width);
@@ -134,8 +135,8 @@ function wing(key, course, width, first) {
   const withPiece = own.filter((room) => room.piece);
   const featured = withPiece[Math.floor(Date.now() / 86400000) % withPiece.length] ?? own[0];
   const heading = `<h2>${escapeHtml(course.name)}</h2><p class="wing-code">${course.code}, ${own.length} salas</p>`;
-  return `<section class="wall" data-wing="${key}" id="ala-${key}">
-    ${first ? `<div class="wall-title"><h1>Plano del museo</h1></div>` : ""}
+  return `<section class="wall" data-wing="${key}">
+    <div class="wall-title"><h1>Plano del museo</h1></div>
     ${open ? "" : `<header class="plan-head">${heading}</header>`}
     <p class="entrance">Entrada</p>
     <div class="building" style="height:${height}px">
@@ -152,9 +153,7 @@ function draw() {
   const width = Math.min(wings.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight), 1360);
   if (Math.abs(width - drawnWidth) < 1) return;
   drawnWidth = width;
-  wings.innerHTML = Object.entries(data.courses)
-    .map(([key, course], i) => wing(key, course, width, i === 0))
-    .join("");
+  wings.innerHTML = wing(current, data.courses[current], width);
 }
 
 function showInCourt(event) {
@@ -174,8 +173,11 @@ fetchJson("/api/museum")
     data = museum;
     rooms = museumRooms(museum);
     wings.innerHTML = `<section class="wall"></section>`;
-    draw();
-    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    openDoors(data.courses, lastWing(), (key) => {
+      current = key;
+      drawnWidth = 0;
+      draw();
+    });
     new ResizeObserver(() => requestAnimationFrame(draw)).observe(wings);
   })
   .catch((error) => {
