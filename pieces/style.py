@@ -57,6 +57,22 @@ class Plane:
             lines.add(m.Line(moved(-reach, k), moved(reach, k), color=shade, stroke_width=width))
         return lines
 
+    def field(self, flow, across, tall, step=0.5, stretch=0.3, colors=(DEEP, TEAL, GREEN, AMBER)):
+        spots = [(-across + step * i, -tall + step * j) for i in range(round(2 * across / step) + 1)
+                 for j in range(round(2 * tall / step) + 1)]
+        sizes = {spot: math.hypot(*flow(*spot)) for spot in spots}
+        top = max(sizes.values())
+        arrows = m.VGroup()
+        for (x, y), size in sizes.items():
+            if size < 1e-6:
+                continue
+            u, v = flow(x, y)
+            reach = stretch * (0.45 + 0.55 * size / top) / size
+            arrows.add(m.Arrow(self.at(x - reach * u / 2, y - reach * v / 2), self.at(x + reach * u / 2, y + reach * v / 2),
+                               buff=0, color=blend(colors, size / top), stroke_width=3, tip_length=0.11,
+                               max_tip_length_to_length_ratio=0.4))
+        return arrows
+
 
 def matrix(rows, colors=None, size=48, gap=1.0):
     line = size / 66
