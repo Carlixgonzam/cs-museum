@@ -880,5 +880,170 @@
     "origin": "Tadao Murata, Petri Nets: Properties, Analysis and Applications",
     "date": "1989",
     "text": "¿Se puede llegar a esta marca? ¿Se acumulan fichas sin límite? ¿Puede bloquearse la red? Un invariante a veces responde sin recorrer todas las marcas."
+  },
+  "intelligent-agents": {
+    "origin": "Stuart Russell y Peter Norvig, en la primera edición del libro del curso",
+    "date": "1995",
+    "text": "Un agente percibe su ambiente y actúa sobre él. Es racional si, con lo que ha percibido, escoge la acción de la que espera el mejor desempeño."
+  },
+  "search-problems": {
+    "origin": "Allen Newell, Cliff Shaw y Herbert Simon, General Problem Solver",
+    "date": "1959",
+    "text": "Un estado inicial, unas acciones, lo que cuesta cada una y una meta. Con eso, resolver un problema es encontrar un camino en un grafo."
+  },
+  "depth-breadth": {
+    "origin": "Edward Moore, para salir de un laberinto",
+    "date": "1959",
+    "text": "La búsqueda en anchura avanza por niveles y encuentra el camino con menos pasos. La de profundidad baja por una rama hasta el fondo y gasta mucha menos memoria."
+  },
+  "iterative-deepening": {
+    "origin": "Richard Korf",
+    "date": "1985",
+    "text": "Se busca hasta profundidad 1, después hasta 2, después hasta 3. Repetir sale barato, porque casi todos los nodos de un árbol están en el último nivel."
+  },
+  "uniform-cost": {
+    "origin": "Edsger Dijkstra, A Note on Two Problems in Connexion with Graphs",
+    "date": "1959",
+    "text": "Siempre se abre el nodo más barato de alcanzar. Cuando le toca el turno a la meta, ya no puede existir un camino más corto."
+  },
+  "a-star": {
+    "origin": "Peter Hart, Nils Nilsson y Bertram Raphael",
+    "date": "1968",
+    "text": "Ordena los nodos por $f(n) = g(n) + h(n)$: lo recorrido más lo que se estima que falta. Si $h$ nunca exagera, el camino que encuentra es óptimo."
+  },
+  "heuristics": {
+    "origin": "Judea Pearl, Heuristics",
+    "date": "1984",
+    "text": "Una buena estimación sale de un problema más fácil: se quitan reglas y se cuenta cuánto costaría así. En el 8-puzzle, si las fichas se atravesaran, bastaría sumar distancias."
+  },
+  "hill-climbing": {
+    "origin": "Augustin-Louis Cauchy, para calcular órbitas",
+    "date": "1847",
+    "text": "Se da un paso hacia donde más mejora y se repite. Es rápido y casi no usa memoria, pero se queda en el primer pico, aunque haya otro más alto."
+  },
+  "simulated-annealing": {
+    "origin": "Scott Kirkpatrick, Daniel Gelatt y Mario Vecchi",
+    "date": "1983",
+    "text": "A veces acepta un paso peor, con probabilidad $e^{\\Delta E / T}$. La temperatura $T$ baja despacio: al comienzo explora y al final solo sube."
+  },
+  "genetic-algorithms": {
+    "origin": "John Holland, Adaptation in Natural and Artificial Systems",
+    "date": "1975",
+    "text": "Las mejores soluciones de una población se cruzan y a veces mutan. Con las ocho reinas, dos tableros regulares pueden dar uno mejor que ambos."
+  },
+  "and-or-search": {
+    "origin": "James Slagle, con un programa que resolvía integrales",
+    "date": "1963",
+    "text": "El agente escoge la acción y el ambiente, el resultado. La solución ya no es una lista de pasos sino un árbol, con un plan para cada cosa que pueda pasar."
+  },
+  "minimax": {
+    "origin": "Claude Shannon, Programming a Computer for Playing Chess",
+    "date": "1950",
+    "text": "MAX escoge el valor más alto y supone que MIN le va a responder con el más bajo. Los valores suben desde el final del juego hasta la jugada de hoy."
+  },
+  "alpha-beta": {
+    "origin": "Donald Knuth y Ronald Moore, An Analysis of Alpha-Beta Pruning",
+    "date": "1975",
+    "text": "Si una rama ya es peor que otra conocida, no hace falta terminar de mirarla. El resultado es el de minimax y, con buen orden, alcanza para el doble de profundidad."
+  },
+  "monte-carlo-search": {
+    "origin": "Rémi Coulom, con el programa de go Crazy Stone",
+    "date": "2006",
+    "text": "Para saber si una jugada es buena, se juegan muchas partidas al azar desde ahí. Las jugadas prometedoras reciben más partidas, y las poco exploradas también."
+  },
+  "expectimax": {
+    "origin": "Donald Michie",
+    "date": "1966",
+    "text": "Cuando el otro no es un rival sino el azar, en vez del mínimo se toma el promedio, $\\sum_i p_i v_i$. Se juega para el caso promedio, no para el peor."
+  },
+  "inference-enumeration": {
+    "origin": "Andréi Kolmogórov, con los axiomas de la probabilidad",
+    "date": "1933",
+    "text": "Con la tabla conjunta se responde cualquier pregunta: se dejan las filas que cumplen lo observado, se suman las demás variables y se normaliza."
+  },
+  "bayes-rule": {
+    "origin": "Thomas Bayes, en un ensayo póstumo",
+    "date": "1763",
+    "text": "$P(C \\mid E)$ se obtiene de $P(E \\mid C)$. Aunque un examen acierte casi siempre, si la enfermedad es rara, la mayoría de los positivos son sanos."
+  },
+  "bayesian-networks": {
+    "origin": "Judea Pearl",
+    "date": "1985",
+    "text": "Cada variable depende solo de sus padres. La tabla conjunta de cinco variables pide 31 números, y la red de la alarma la reconstruye con 10."
+  },
+  "markov-decisions": {
+    "origin": "Richard Bellman, A Markovian Decision Process",
+    "date": "1957",
+    "text": "Las acciones pueden fallar, así que un plan fijo no sirve. Hace falta una política $\\pi(s)$, que dice qué hacer en cada estado al que se pueda llegar."
+  },
+  "value-iteration": {
+    "origin": "Lloyd Shapley, Stochastic Games",
+    "date": "1953",
+    "text": "El valor de un estado sale del valor de sus vecinos. Se empieza con ceros y se repite: en cada vuelta la información de la meta llega un paso más lejos."
+  },
+  "backtracking-search": {
+    "origin": "Solomon Golomb y Leonard Baumert, Backtrack Programming",
+    "date": "1965",
+    "text": "Se asigna una variable a la vez y, al primer choque, se devuelve. Conviene empezar por la variable con menos opciones y por el valor que menos estorba."
+  },
+  "arc-consistency": {
+    "origin": "Alan Mackworth, Consistency in Networks of Relations",
+    "date": "1977",
+    "text": "A cada valor de $X$ le debe quedar al menos un valor posible en $Y$. El que no lo tiene se tacha, y los vecinos de $X$ se revisan otra vez."
+  },
+  "tree-constraints": {
+    "origin": "Eugene Freuder",
+    "date": "1982",
+    "text": "Si el grafo de restricciones no tiene ciclos, se resuelve sin devolverse nunca: una pasada de las hojas a la raíz y otra de vuelta."
+  },
+  "logical-entailment": {
+    "origin": "Gregory Yob, con el juego Hunt the Wumpus",
+    "date": "1973",
+    "text": "$KB \\models \\alpha$ si $\\alpha$ es verdadera en todos los mundos donde lo que sabe el agente es verdadero. Con una brisa y un olor, el agente deduce dónde no pisar."
+  },
+  "resolution": {
+    "origin": "John Alan Robinson",
+    "date": "1965",
+    "text": "De $A \\lor B$ y $\\neg B \\lor C$ sale $A \\lor C$. Para probar algo se supone lo contrario y se busca la cláusula vacía."
+  },
+  "horn-chaining": {
+    "origin": "Alfred Horn",
+    "date": "1951",
+    "text": "Cuando todas las reglas son de la forma $P \\land Q \\Rightarrow R$, la deducción va en tiempo lineal: hacia adelante desde los hechos o hacia atrás desde la pregunta."
+  },
+  "first-order-logic": {
+    "origin": "Gottlob Frege, Begriffsschrift",
+    "date": "1879",
+    "text": "Habla de objetos y relaciones, no solo de frases. Con $\\forall$ y $\\exists$, una sola regla describe todas las casillas del mundo del Wumpus."
+  },
+  "unification": {
+    "origin": "Jacques Herbrand, en su tesis",
+    "date": "1930",
+    "text": "Busca la sustitución que vuelve iguales dos expresiones: $Conoce(Juan, x)$ y $Conoce(y, Ana)$ coinciden con $\\{y/Juan, x/Ana\\}$."
+  },
+  "first-order-inference": {
+    "origin": "Alain Colmerauer y Robert Kowalski, con Prolog",
+    "date": "1972",
+    "text": "Las reglas con variables se aplican a los hechos por unificación, hacia adelante o hacia atrás. Un programa en Prolog es una base de conocimiento a la que se le pregunta."
+  },
+  "classical-planning": {
+    "origin": "Richard Fikes y Nils Nilsson, STRIPS",
+    "date": "1971",
+    "text": "Un estado es una lista de hechos. Cada acción pide unas precondiciones, borra unos hechos y agrega otros; un plan es la secuencia que llega al objetivo."
+  },
+  "planning-heuristics": {
+    "origin": "Blai Bonet y Héctor Geffner, Planning as Heuristic Search",
+    "date": "2001",
+    "text": "La estimación sale de las mismas acciones: se ignora lo que borran, o lo que piden, y se resuelve ese problema más fácil."
+  },
+  "hierarchical-planning": {
+    "origin": "Earl Sacerdoti, Planning in a Hierarchy of Abstraction Spaces",
+    "date": "1974",
+    "text": "Primero se planea a grandes rasgos y después se refina cada paso. Ir al aeropuerto es una sola acción hasta que toca decidir si es en bus o en taxi."
+  },
+  "uncertain-planning": {
+    "origin": "David Warren, Generating Conditional Plans and Programs",
+    "date": "1976",
+    "text": "Si no se sabe qué va a pasar, el plan incluye observar y decidir en el camino. Y si algo sale mal, el agente vuelve a planear desde donde quedó."
   }
 }

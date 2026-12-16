@@ -2578,5 +2578,378 @@
         ]
       }
     ]
+  },
+  "1611": {
+    "code": "ISIS-1611",
+    "name": "Inteligencia Artificial",
+    "source": "Programa ISIS-1611, 2026-19",
+    "books": {
+      "Russell": "S. Russell, Artificial Intelligence: A Modern Approach, con P. Norvig, 4.ª ed., edición global, Pearson, 2021"
+    },
+    "topics": [
+      {
+        "id": "intelligent-agents",
+        "title": "Agentes inteligentes",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulos 1 y 2"
+          }
+        ]
+      },
+      {
+        "id": "search-problems",
+        "title": "Problemas de búsqueda",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "3.1–3.3"
+          }
+        ]
+      },
+      {
+        "id": "depth-breadth",
+        "title": "Búsqueda en profundidad y en anchura",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "3.4"
+          }
+        ]
+      },
+      {
+        "id": "iterative-deepening",
+        "title": "Búsqueda en profundidad iterativa",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "3.4"
+          }
+        ]
+      },
+      {
+        "id": "uniform-cost",
+        "title": "Búsqueda de costo uniforme",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "3.4"
+          }
+        ]
+      },
+      {
+        "id": "a-star",
+        "title": "Búsqueda A*",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "3.5"
+          }
+        ]
+      },
+      {
+        "id": "heuristics",
+        "title": "Funciones heurísticas",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "3.6"
+          }
+        ]
+      },
+      {
+        "id": "hill-climbing",
+        "title": "Ascenso de colinas",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 4"
+          }
+        ]
+      },
+      {
+        "id": "simulated-annealing",
+        "title": "Recocido simulado",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 4"
+          }
+        ]
+      },
+      {
+        "id": "genetic-algorithms",
+        "title": "Algoritmos genéticos",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 4"
+          }
+        ]
+      },
+      {
+        "id": "and-or-search",
+        "title": "Búsqueda con acciones no deterministas",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 4"
+          }
+        ]
+      },
+      {
+        "id": "minimax",
+        "title": "Minimax",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 6"
+          }
+        ]
+      },
+      {
+        "id": "alpha-beta",
+        "title": "Poda alfa-beta",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 6"
+          }
+        ]
+      },
+      {
+        "id": "monte-carlo-search",
+        "title": "Árboles de búsqueda Monte Carlo",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 6"
+          }
+        ]
+      },
+      {
+        "id": "expectimax",
+        "title": "Expectimax",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 6"
+          }
+        ]
+      },
+      {
+        "id": "inference-enumeration",
+        "title": "Inferencia por enumeración",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 12"
+          }
+        ]
+      },
+      {
+        "id": "bayes-rule",
+        "title": "Regla de Bayes",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 12"
+          }
+        ]
+      },
+      {
+        "id": "bayesian-networks",
+        "title": "Redes bayesianas",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 13"
+          }
+        ]
+      },
+      {
+        "id": "markov-decisions",
+        "title": "Procesos de decisión de Markov",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 16"
+          }
+        ]
+      },
+      {
+        "id": "value-iteration",
+        "title": "Iteración de valores",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 16"
+          }
+        ]
+      },
+      {
+        "id": "backtracking-search",
+        "title": "Satisfacción de restricciones y backtracking",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 5"
+          }
+        ]
+      },
+      {
+        "id": "arc-consistency",
+        "title": "Consistencia de arcos",
+        "week": 5,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 5"
+          }
+        ]
+      },
+      {
+        "id": "tree-constraints",
+        "title": "Restricciones en forma de árbol",
+        "week": 5,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 5"
+          }
+        ]
+      },
+      {
+        "id": "logical-entailment",
+        "title": "Lógica proposicional y mundo del Wumpus",
+        "week": 5,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 7"
+          }
+        ]
+      },
+      {
+        "id": "resolution",
+        "title": "Resolución",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 7"
+          }
+        ]
+      },
+      {
+        "id": "horn-chaining",
+        "title": "Encadenamiento con cláusulas de Horn",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 7"
+          }
+        ]
+      },
+      {
+        "id": "first-order-logic",
+        "title": "Lógica de primer orden",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 8"
+          }
+        ]
+      },
+      {
+        "id": "unification",
+        "title": "Unificación",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 9"
+          }
+        ]
+      },
+      {
+        "id": "first-order-inference",
+        "title": "Inferencia en lógica de primer orden",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "Capítulo 9"
+          }
+        ]
+      },
+      {
+        "id": "classical-planning",
+        "title": "Planeación clásica",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "11.1–11.2"
+          }
+        ]
+      },
+      {
+        "id": "planning-heuristics",
+        "title": "Heurísticas para planear",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "11.3–11.4"
+          }
+        ]
+      },
+      {
+        "id": "hierarchical-planning",
+        "title": "Planeación jerárquica",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "11.3–11.4"
+          }
+        ]
+      },
+      {
+        "id": "uncertain-planning",
+        "title": "Planeación en ambientes no deterministas",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Russell",
+            "sections": "11.5–11.7"
+          }
+        ]
+      }
+    ]
   }
 }

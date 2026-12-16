@@ -96,6 +96,7 @@
   --slate-wall: #3a4249;
   --umber-wall: #4d3728;
   --olive-wall: #45482a;
+  --petrol-wall: #0c4f58;
   --gold: #a07a2c;
   --red: #b5372a;
   --green: #2f6b4a;
@@ -137,6 +138,10 @@
 
 [data-wing="1214"] {
   --ground: var(--slate-wall);
+}
+
+[data-wing="1611"] {
+  --ground: var(--petrol-wall);
 }
 
 [hidden] {
