@@ -565,5 +565,170 @@
   "polar-area": {
     "origin": "Arquímedes, Sobre las espirales", "date": "s. III a. C.",
     "text": "El área se barre con sectores delgados en vez de rectángulos: $\\frac{1}{2} \\int_\\alpha^\\beta r^2 \\, d\\theta$."
+  },
+  "real-functions": {
+    "origin": "Leonhard Euler, que escribió por primera vez f(x)",
+    "date": "1734",
+    "text": "A cada $x$ del dominio le corresponde un solo valor $f(x)$. Por eso una recta vertical corta la gráfica a lo más una vez."
+  },
+  "function-catalog": {
+    "origin": "René Descartes, La Géométrie",
+    "date": "1637",
+    "text": "Rectas, potencias, polinomios, raíces, senos y cosenos: cada fórmula tiene su curva. Reconocer la forma es el primer paso para escoger un modelo."
+  },
+  "function-algebra": {
+    "origin": "Johann Bernoulli, en su definición de función",
+    "date": "1718",
+    "text": "Las funciones se suman, se multiplican y se componen. Cambiar $x$ por $x - c$ corre la gráfica, y multiplicar por $c$ la estira."
+  },
+  "exponential-function": {
+    "origin": "Jakob Bernoulli, al estudiar el interés compuesto",
+    "date": "1683",
+    "text": "En pasos iguales se multiplica siempre por lo mismo. Entre todas las bases, $e$ es la que cruza el eje $y$ con pendiente 1."
+  },
+  "inverse-logarithm": {
+    "origin": "John Napier, Mirifici logarithmorum canonis descriptio",
+    "date": "1614",
+    "text": "La inversa deshace lo que hizo la función, y su gráfica es el reflejo en la recta $y = x$. El logaritmo deshace la exponencial."
+  },
+  "limits": {
+    "origin": "Jean le Rond d'Alembert, artículo «Limite» de la Encyclopédie",
+    "date": "1765",
+    "text": "Importa a qué valor se acerca $f(x)$ cuando $x$ se acerca a $a$, no lo que pasa en $a$. Por los dos lados tiene que dar lo mismo."
+  },
+  "limit-laws": {
+    "origin": "Simon L'Huilier, uno de los primeros en escribir «lim»",
+    "date": "1786",
+    "text": "El límite de una suma o de un producto se calcula por partes. Si queda $\\frac{0}{0}$, hay que simplificar antes o encerrar la función entre otras dos."
+  },
+  "continuity": {
+    "origin": "Bernard Bolzano, Rein analytischer Beweis",
+    "date": "1817",
+    "text": "Es continua en $a$ si $\\lim_{x \\to a} f(x) = f(a)$. Una función continua no puede pasar de negativa a positiva sin valer cero en algún punto."
+  },
+  "limits-at-infinity": {
+    "origin": "John Wallis, que introdujo el signo del infinito",
+    "date": "1655",
+    "text": "Cuando $x$ crece sin parar, la curva puede acercarse a una recta horizontal. En un cociente de polinomios mandan las potencias más altas."
+  },
+  "derivative-definition": {
+    "origin": "Isaac Newton, en un manuscrito sobre el movimiento",
+    "date": "1666",
+    "text": "La recta secante gira hasta volverse tangente. Su pendiente es $f'(a) = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}$, la velocidad en ese instante."
+  },
+  "derivative-function": {
+    "origin": "Joseph-Louis Lagrange, Théorie des fonctions analytiques",
+    "date": "1797",
+    "text": "La pendiente en cada punto forma una función nueva, $f'$. En una esquina o en un salto no hay derivada."
+  },
+  "derivative-rules": {
+    "origin": "Gottfried Wilhelm Leibniz, Nova methodus",
+    "date": "1684",
+    "text": "La derivada de $x^n$ es $n x^{n - 1}$, y la de $e^x$ es ella misma. Las sumas se derivan término a término."
+  },
+  "product-quotient": {
+    "origin": "Gottfried Wilhelm Leibniz, en un manuscrito",
+    "date": "1675",
+    "text": "Si crecen los dos lados de un rectángulo, el área gana dos franjas: $(fg)' = f'g + fg'$. La esquina es tan pequeña que no cuenta."
+  },
+  "trigonometric-derivatives": {
+    "origin": "Roger Cotes, Harmonia mensurarum",
+    "date": "1722",
+    "text": "La derivada del seno es el coseno, y la del coseno es menos el seno. Todo sale de que $\\frac{\\sin x}{x}$ tiende a 1 cuando $x$ tiende a 0."
+  },
+  "composite-derivatives": {
+    "origin": "Gottfried Wilhelm Leibniz",
+    "date": "1676",
+    "text": "Si $y$ cambia tres veces más rápido que $u$, y $u$ dos veces más rápido que $x$, las razones se multiplican: $\\frac{dy}{dx} = \\frac{dy}{du} \\frac{du}{dx}$."
+  },
+  "implicit-derivatives": {
+    "origin": "René Descartes, con su folium, un reto para Fermat",
+    "date": "1638",
+    "text": "No hace falta despejar $y$ para hallar la tangente. Se derivan los dos lados y cada $y$ deja un factor $\\frac{dy}{dx}$."
+  },
+  "logarithmic-derivatives": {
+    "origin": "Johann Bernoulli, Principia calculi exponentialium",
+    "date": "1697",
+    "text": "La derivada de $\\ln x$ es $\\frac{1}{x}$. Tomar logaritmos antes de derivar vuelve sumas los productos y resuelve casos como $x^x$."
+  },
+  "related-rates": {
+    "origin": "William Ritchie, Principles of the Differential and Integral Calculus",
+    "date": "1836",
+    "text": "Dos cantidades unidas por una ecuación cambian a la vez. Al derivar respecto al tiempo, la velocidad de una da la de la otra."
+  },
+  "maxima-minima": {
+    "origin": "Pierre de Fermat, Methodus ad disquirendam maximam et minimam",
+    "date": "1637",
+    "text": "En un extremo interior la derivada es cero o no existe. En un intervalo cerrado hay que revisar también las dos puntas."
+  },
+  "mean-value-theorem": {
+    "origin": "Augustin-Louis Cauchy, Résumé des leçons",
+    "date": "1823",
+    "text": "En algún instante la velocidad es igual a la velocidad promedio: hay una tangente paralela a la secante, con $f'(c) = \\frac{f(b) - f(a)}{b - a}$."
+  },
+  "second-derivative": {
+    "origin": "Colin Maclaurin, A Treatise of Fluxions",
+    "date": "1742",
+    "text": "El signo de $f'$ dice si la curva sube o baja; el de $f''$, hacia dónde se dobla. Donde cambia la concavidad hay un punto de inflexión."
+  },
+  "lhopital-rule": {
+    "origin": "Johann Bernoulli, publicada por el marqués de L'Hôpital",
+    "date": "1696",
+    "text": "Cuando un cociente queda $\\frac{0}{0}$ o $\\frac{\\infty}{\\infty}$, se comparan las velocidades: el límite de $\\frac{f}{g}$ es el de $\\frac{f'}{g'}$, si este existe."
+  },
+  "curve-sketching": {
+    "origin": "Maria Gaetana Agnesi, Instituzioni analitiche",
+    "date": "1748",
+    "text": "Dominio, cortes, asíntotas, crecimiento y concavidad. Con esos datos la curva se dibuja sin calcular muchos puntos."
+  },
+  "optimization": {
+    "origin": "Johannes Kepler, Nova stereometria doliorum vinariorum",
+    "date": "1615",
+    "text": "Kepler quería saber qué barril guarda más vino. Se escribe la cantidad como función de una variable y se busca dónde su derivada es cero."
+  },
+  "antiderivatives": {
+    "origin": "Isaac Newton, De methodis serierum et fluxionum",
+    "date": "1671",
+    "text": "Se conoce la velocidad y se busca la posición. Todas las respuestas difieren en una constante, y un dato inicial escoge una."
+  },
+  "sigma-notation": {
+    "origin": "Leonhard Euler, Institutiones calculi differentialis",
+    "date": "1755",
+    "text": "La letra $\\Sigma$ abrevia una suma larga. Los impares se acomodan en escuadras y por eso $\\sum_{k=1}^{n} (2k - 1) = n^2$."
+  },
+  "area-sums": {
+    "origin": "Arquímedes, Sobre la cuadratura de la parábola",
+    "date": "s. III a. C.",
+    "text": "El área bajo una curva se encierra entre rectángulos que se quedan cortos y rectángulos que se pasan. Al adelgazarlos, las dos sumas se juntan."
+  },
+  "definite-integral": {
+    "origin": "Bernhard Riemann, en su tesis de habilitación",
+    "date": "1854",
+    "text": "Es el límite de las sumas $\\sum f(x_i^*) \\, \\Delta x$. Lo que queda debajo del eje cuenta como negativo."
+  },
+  "fundamental-calculus": {
+    "origin": "Isaac Barrow, Lectiones geometricae",
+    "date": "1670",
+    "text": "El área acumulada crece tan rápido como alta es la curva. Por eso $\\int_a^b f(x) \\, dx = F(b) - F(a)$, con $F' = f$."
+  },
+  "indefinite-integral": {
+    "origin": "Gottfried Wilhelm Leibniz, que inventó el signo de la integral",
+    "date": "1675",
+    "text": "La integral definida es un número y la indefinida, una familia de funciones. La integral de una razón de cambio es el cambio total."
+  },
+  "substitution": {
+    "origin": "Leonhard Euler, Institutiones calculi integralis",
+    "date": "1768",
+    "text": "Es la regla de la cadena al revés. Con $u = g(x)$, el ancho de cada rectángulo cambia en $du = g'(x) \\, dx$ y el área se conserva."
+  },
+  "area-between-curves": {
+    "origin": "Hipócrates de Quíos, al cuadrar una lúnula",
+    "date": "s. V a. C.",
+    "text": "Cada tira va de una curva a la otra, así que su altura es una resta: $\\int_a^b (f(x) - g(x)) \\, dx$."
+  },
+  "solids-of-revolution": {
+    "origin": "Arquímedes, Sobre conoides y esferoides",
+    "date": "s. III a. C.",
+    "text": "Una región que gira deja un sólido. Se corta en discos delgados y se suman: $\\int_a^b \\pi \\, r(x)^2 \\, dx$. Si hay un hueco, se resta."
   }
 }

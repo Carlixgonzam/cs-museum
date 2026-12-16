@@ -94,6 +94,7 @@
   --blue-wall: #1f3f5c;
   --plum-wall: #47293f;
   --slate-wall: #3a4249;
+  --umber-wall: #4d3728;
   --gold: #a07a2c;
   --red: #b5372a;
   --green: #2f6b4a;
@@ -119,6 +120,10 @@
 
 [data-wing="1105"] {
   --ground: var(--blue-wall);
+}
+
+[data-wing="1203"] {
+  --ground: var(--umber-wall);
 }
 
 [data-wing="1207"] {

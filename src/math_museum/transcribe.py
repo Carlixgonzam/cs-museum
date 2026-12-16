@@ -29,7 +29,7 @@ Formato de `latex`
 - Las tablas (por ejemplo tablas de verdad) van como \begin{array} dentro de \[...\], con \hline si hace falta.
 - Las matrices van con \begin{pmatrix} o \begin{bmatrix}, y los determinantes con \begin{vmatrix}, según los escriba. Una matriz aumentada va como \left(\begin{array}{cc|c}...\end{array}\right), con una c por columna. Las operaciones entre filas van sobre la flecha: \xrightarrow{F_2 - 2F_1}.
 - Los vectores van como estén escritos: \vec{v}, \mathbf{v} o \langle 1, 2, 3 \rangle. Las integrales múltiples y sobre curvas cerradas van con \iint, \iiint y \oint; el gradiente, la divergencia y el rotacional con \nabla.
-- Las series van con \sum_{n=1}^{\infty} y los límites con \lim_{n \to \infty}. La evaluación de una antiderivada va con \Big|_{a}^{b}, o con corchetes si así la escribe. Las derivadas como estén escritas: y', \dot{y} o \frac{dy}{dx}.
+- Las series van con \sum_{n=1}^{\infty} y los límites con \lim_{n \to \infty}. Los límites laterales van con \lim_{x \to a^-} y \lim_{x \to a^+}, y las funciones a trozos con \begin{cases}. La evaluación de una antiderivada va con \Big|_{a}^{b}, o con corchetes si así la escribe. Las derivadas como estén escritas: y', \dot{y} o \frac{dy}{dx}.
 - Nada de colores, cajas, tamaños de letra, \newcommand ni paquetes extra.
 - Conjuntos numéricos con \mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}. Máximo común divisor con \operatorname{mcd}. Congruencias como estén escritas: a \equiv b \pmod{n}, o a \equiv_n b si así lo escribe.
 - Si la hoja numera ejercicios o puntos, usa \section*{Ejercicio 3} o \section*{Punto 3}, siguiendo la numeración de la hoja. El enunciado, si está copiado, va como un párrafo normal antes de la solución.

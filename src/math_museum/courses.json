@@ -955,6 +955,379 @@
       }
     ]
   },
+  "1203": {
+    "code": "MATE-1203",
+    "name": "Cálculo Diferencial",
+    "source": "Programa MATE-1203, segundo semestre de 2024",
+    "books": {
+      "Stewart": "J. Stewart, Cálculo de una variable: trascendentes tempranas, 7.ª ed., Cengage, 2012"
+    },
+    "topics": [
+      {
+        "id": "real-functions",
+        "title": "Funciones",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "1.1"
+          }
+        ]
+      },
+      {
+        "id": "function-catalog",
+        "title": "Catálogo de funciones",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "1.2"
+          }
+        ]
+      },
+      {
+        "id": "function-algebra",
+        "title": "Álgebra de funciones",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "1.3"
+          }
+        ]
+      },
+      {
+        "id": "exponential-function",
+        "title": "Función exponencial",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "1.5"
+          }
+        ]
+      },
+      {
+        "id": "inverse-logarithm",
+        "title": "Función inversa y logaritmos",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "1.6"
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "Límite de una función",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "2.2"
+          }
+        ]
+      },
+      {
+        "id": "limit-laws",
+        "title": "Cálculo de límites",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "2.3"
+          }
+        ]
+      },
+      {
+        "id": "continuity",
+        "title": "Continuidad",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "2.5"
+          }
+        ]
+      },
+      {
+        "id": "limits-at-infinity",
+        "title": "Límites al infinito",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "2.6"
+          }
+        ]
+      },
+      {
+        "id": "derivative-definition",
+        "title": "Derivadas",
+        "week": 5,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "2.7"
+          }
+        ]
+      },
+      {
+        "id": "derivative-function",
+        "title": "Función derivada",
+        "week": 5,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "2.8"
+          }
+        ]
+      },
+      {
+        "id": "derivative-rules",
+        "title": "Reglas de derivación I",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "3.1"
+          }
+        ]
+      },
+      {
+        "id": "product-quotient",
+        "title": "Reglas de derivación II",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "3.2"
+          }
+        ]
+      },
+      {
+        "id": "trigonometric-derivatives",
+        "title": "Derivadas de funciones trigonométricas",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "3.3"
+          }
+        ]
+      },
+      {
+        "id": "composite-derivatives",
+        "title": "Regla de la cadena",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "3.4"
+          }
+        ]
+      },
+      {
+        "id": "implicit-derivatives",
+        "title": "Derivación implícita",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "3.5"
+          }
+        ]
+      },
+      {
+        "id": "logarithmic-derivatives",
+        "title": "Derivada del logaritmo",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "3.6"
+          }
+        ]
+      },
+      {
+        "id": "related-rates",
+        "title": "Razones de cambio relacionadas",
+        "week": 8,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "3.9"
+          }
+        ]
+      },
+      {
+        "id": "maxima-minima",
+        "title": "Máximos y mínimos",
+        "week": 9,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "4.1"
+          }
+        ]
+      },
+      {
+        "id": "mean-value-theorem",
+        "title": "Teorema del valor medio",
+        "week": 9,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "4.2"
+          }
+        ]
+      },
+      {
+        "id": "second-derivative",
+        "title": "Derivadas de orden superior",
+        "week": 10,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "4.3"
+          }
+        ]
+      },
+      {
+        "id": "lhopital-rule",
+        "title": "Regla de L'Hôpital",
+        "week": 10,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "4.4"
+          }
+        ]
+      },
+      {
+        "id": "curve-sketching",
+        "title": "Trazado de curvas",
+        "week": 11,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "4.5"
+          }
+        ]
+      },
+      {
+        "id": "optimization",
+        "title": "Optimización",
+        "week": 11,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "4.7"
+          }
+        ]
+      },
+      {
+        "id": "antiderivatives",
+        "title": "Antiderivadas",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "4.9"
+          }
+        ]
+      },
+      {
+        "id": "sigma-notation",
+        "title": "Notación sigma",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "Apéndice E"
+          }
+        ]
+      },
+      {
+        "id": "area-sums",
+        "title": "Área",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "5.1"
+          }
+        ]
+      },
+      {
+        "id": "definite-integral",
+        "title": "Integral definida",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "5.2"
+          }
+        ]
+      },
+      {
+        "id": "fundamental-calculus",
+        "title": "Teorema fundamental del cálculo",
+        "week": 13,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "5.3"
+          }
+        ]
+      },
+      {
+        "id": "indefinite-integral",
+        "title": "Integral indefinida",
+        "week": 14,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "5.4"
+          }
+        ]
+      },
+      {
+        "id": "substitution",
+        "title": "Sustitución",
+        "week": 14,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "5.5"
+          }
+        ]
+      },
+      {
+        "id": "area-between-curves",
+        "title": "Área entre curvas",
+        "week": 15,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "6.1"
+          }
+        ]
+      },
+      {
+        "id": "solids-of-revolution",
+        "title": "Volúmenes: discos y arandelas",
+        "week": 15,
+        "refs": [
+          {
+            "book": "Stewart",
+            "sections": "6.2"
+          }
+        ]
+      }
+    ]
+  },
   "1207": {
     "code": "MATE-1207",
     "name": "Cálculo Vectorial",
