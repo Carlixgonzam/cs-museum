@@ -63,7 +63,7 @@ class Room(Piece):
                     cost[b], parent[b] = new, a
                     write(b, BLUE)
                     if past < math.inf:
-                        drop = tex(rf"{past} \to {new}", size=34, color=BLUE).move_to([*SPOTS[b], 0]).shift([0, 0.68 if SPOTS[b][1] >= 0 else -0.68, 0])
+                        drop = tex(rf"{past} \to {new}", size=34, color=BLUE).move_to([*SPOTS[b], 0]).shift([1.2, 0, 0] if b == "F" else [0, 0.68 if SPOTS[b][1] >= 0 else -0.68, 0])
                         self.play(m.FadeIn(drop), run_time=0.25)
                         self.wait(0.55)
                         self.play(m.FadeOut(drop), run_time=0.25)

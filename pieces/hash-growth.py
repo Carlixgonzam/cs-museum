@@ -26,7 +26,7 @@ class Room(Piece):
 
         def row(size, y):
             cells = m.VGroup(*[m.Square(side_length=side(size), color=MUTED, stroke_width=2.5).move_to(place(k, size, y)) for k in range(size)])
-            marks = m.VGroup(*[tex(str(k), size=20, color=MUTED).move_to(place(k, size, y + side(size) / 2 + 0.16)) for k in range(size)])
+            marks = m.VGroup(*[tex(str(k), size=24, color=MUTED).move_to(place(k, size, y + side(size) / 2 + 0.16)) for k in range(size)])
             return m.VGroup(cells, marks)
 
         def digit(key, size, k, y):

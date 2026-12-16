@@ -30,7 +30,7 @@ class Room(Piece):
 
         def stamp(name):
             x, y = SPOTS[name]
-            return tex(str(layer[name]), size=30, color=SHADES[layer[name]]).move_to([x - 0.5 if name in "sad" else x + 0.5, y + 0.28, 0])
+            return tex(str(layer[name]), size=30, color=SHADES[layer[name]]).move_to([x - 0.5 if name in "sad" else x + 0.5, y + (-0.28 if name == "d" else 0.28), 0])
 
         queue, order, layer, parent, looked = [], [], {"s": 0}, {}, 0
         queue.append(("s", ticket("s", 0)))
