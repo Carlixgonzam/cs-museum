@@ -66,7 +66,7 @@ export function museumRooms(data) {
 export function paintingImage(room) {
   const folder = room.painting ? "/pieces/wall" : "/pieces";
   const [width, height] = room.painting ?? [16, 9];
-  return `<img src="${folder}/${room.piece}.jpg" width="${width}" height="${height}" alt="" loading="lazy">`;
+  return `<img src="${folder}/${room.piece}.jpg" width="${width}" height="${height}" style="--shape: ${width} / ${height}" alt="" loading="lazy">`;
 }
 
 export function routeStops(route, rooms) {

@@ -1,5 +1,4 @@
-import { escapeHtml, fetchJson, museumRooms, roomLink } from "./common.js";
-import { salon } from "./salon.js";
+import { escapeHtml, fetchJson, museumRooms, paintingImage, roomLink } from "./common.js";
 
 const form = document.getElementById("finder");
 const input = document.getElementById("query");
@@ -24,6 +23,13 @@ function roomSign(room) {
 
 function line(room) {
   return `<li><a href="${roomLink(room)}" aria-label="${escapeHtml(`${room.topic.title}. ${room.course.name}, sala ${room.number}`)}">${roomSign(room)}<span>${escapeHtml(room.topic.title)}</span></a></li>`;
+}
+
+function finding(room) {
+  return `<li><a class="finding" href="${roomLink(room)}">
+    <span class="frame">${paintingImage(room)}</span>
+    <span class="finding-text"><b>${escapeHtml(room.topic.title)}</b>${room.note ? `<span>${escapeHtml(room.note)}</span>` : ""}</span>
+  </a></li>`;
 }
 
 function drawList(rooms, courses) {
@@ -75,7 +81,7 @@ function drawResults(rooms, courses, query) {
   const walls = wings
     .map((key) => `<section class="wall found-wall" data-wing="${key}">
       <h2>${escapeHtml(courses[key].name)}</h2>
-      <div class="salon">${salon(shown.filter((room) => room.key === key))}</div>
+      <ul class="findings">${shown.filter((room) => room.key === key).map(finding).join("")}</ul>
     </section>`)
     .join("");
   const others = mentioned.length

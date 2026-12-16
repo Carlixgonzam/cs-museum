@@ -2,11 +2,10 @@ import { escapeHtml, fetchJson, museumRooms, paintingImage, roomLink, routeStops
 
 const main = document.getElementById("routes");
 
-function stop(room, place, id) {
-  return `<li data-wing="${room.key}"><a class="painting" href="${roomLink(room)}?route=${id}">
-    <span class="stop-view"><span class="frame" style="--ratio: ${(room.painting ?? [16, 9]).reduce((a, b) => a / b).toFixed(3)}">${paintingImage(room)}</span></span>
-    <span class="painting-name">${escapeHtml(room.topic.title)}</span>
-    <span class="stop-line">${escapeHtml(place.line)}</span>
+function stop(room, id) {
+  return `<li data-wing="${room.key}"><a class="stop" href="${roomLink(room)}?route=${id}">
+    <span class="frame">${paintingImage(room)}</span>
+    <span class="stop-name">${escapeHtml(room.topic.title)}</span>
   </a></li>`;
 }
 
@@ -19,7 +18,7 @@ function corridor(id, route, rooms) {
       <p>${escapeHtml(route.text)}</p>
       <p class="route-wings">${stops.length} salas de ${escapeHtml(new Intl.ListFormat("es").format(wings))}. <a href="${roomLink(stops[0].room)}?route=${id}">Empezar</a></p>
     </header>
-    <ol class="corridor">${stops.map((place) => stop(place.room, place, id)).join("")}</ol>
+    <ol class="corridor">${stops.map((place) => stop(place.room, id)).join("")}</ol>
   </section>`;
 }
 
