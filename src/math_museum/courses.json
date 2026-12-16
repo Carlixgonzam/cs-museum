@@ -954,5 +954,458 @@
         ]
       }
     ]
+  },
+  "1207": {
+    "code": "MATE-1207",
+    "name": "Cálculo Vectorial",
+    "source": "Programa MATE-1207, primer semestre de 2026",
+    "books": {
+      "Marsden": "J. Marsden y A. Tromba, Cálculo Vectorial, 6.ª ed., Pearson",
+      "Stewart": "J. Stewart, Calculus: Early Transcen\u00addentals, 6.ª ed., Cengage, 2008"
+    },
+    "topics": [
+      {
+        "id": "planes-distances",
+        "title": "Vectores, rectas y planos en el espacio",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "1.1–1.3"
+          },
+          {
+            "book": "Stewart",
+            "sections": "12.3, 12.4"
+          }
+        ]
+      },
+      {
+        "id": "cylindrical-spherical",
+        "title": "Coordenadas cilíndricas y esféricas",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "1.4, 1.5"
+          },
+          {
+            "book": "Stewart",
+            "sections": "15.7, 15.8"
+          }
+        ]
+      },
+      {
+        "id": "scalar-fields",
+        "title": "Funciones de varias variables y curvas de nivel",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "2.1"
+          },
+          {
+            "book": "Stewart",
+            "sections": "14.1"
+          }
+        ]
+      },
+      {
+        "id": "quadric-surfaces",
+        "title": "Superficies cilíndricas y cuádricas",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "2.1"
+          },
+          {
+            "book": "Stewart",
+            "sections": "12.6"
+          }
+        ]
+      },
+      {
+        "id": "limits-continuity",
+        "title": "Límites y continuidad",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "2.2"
+          },
+          {
+            "book": "Stewart",
+            "sections": "14.2"
+          }
+        ]
+      },
+      {
+        "id": "partial-derivatives",
+        "title": "Derivadas parciales y plano tangente",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "2.3"
+          },
+          {
+            "book": "Stewart",
+            "sections": "14.3, 14.4"
+          }
+        ]
+      },
+      {
+        "id": "paths-velocity",
+        "title": "Trayectorias y vector velocidad",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "2.4"
+          },
+          {
+            "book": "Stewart",
+            "sections": "13.1, 13.2"
+          }
+        ]
+      },
+      {
+        "id": "chain-rule",
+        "title": "Propiedades de la derivada y regla de la cadena",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "2.5"
+          },
+          {
+            "book": "Stewart",
+            "sections": "14.5"
+          }
+        ]
+      },
+      {
+        "id": "gradient",
+        "title": "Gradientes y derivadas direccionales",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "2.6"
+          },
+          {
+            "book": "Stewart",
+            "sections": "14.6"
+          }
+        ]
+      },
+      {
+        "id": "taylor-approximation",
+        "title": "Derivadas iteradas y teorema de Taylor",
+        "week": 5,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "3.1, 3.2"
+          }
+        ]
+      },
+      {
+        "id": "extrema",
+        "title": "Extremos de funciones con valores reales",
+        "week": 5,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "3.3"
+          },
+          {
+            "book": "Stewart",
+            "sections": "14.7"
+          }
+        ]
+      },
+      {
+        "id": "lagrange-multipliers",
+        "title": "Extremos restringidos y multiplicadores de Lagrange",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "3.4"
+          },
+          {
+            "book": "Stewart",
+            "sections": "14.8"
+          }
+        ]
+      },
+      {
+        "id": "arc-length",
+        "title": "Aceleración y longitud de arco",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "4.1, 4.2"
+          },
+          {
+            "book": "Stewart",
+            "sections": "13.3"
+          }
+        ]
+      },
+      {
+        "id": "vector-fields",
+        "title": "Campos vectoriales y líneas de flujo",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "4.3"
+          },
+          {
+            "book": "Stewart",
+            "sections": "16.1"
+          }
+        ]
+      },
+      {
+        "id": "divergence-curl",
+        "title": "Divergencia y rotacional",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "4.4"
+          },
+          {
+            "book": "Stewart",
+            "sections": "16.5"
+          }
+        ]
+      },
+      {
+        "id": "double-integrals",
+        "title": "Integrales dobles sobre rectángulos",
+        "week": 8,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "5.1, 5.2"
+          },
+          {
+            "book": "Stewart",
+            "sections": "15.1, 15.2"
+          }
+        ]
+      },
+      {
+        "id": "general-regions",
+        "title": "Integrales dobles sobre regiones generales",
+        "week": 8,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "5.3, 5.4"
+          },
+          {
+            "book": "Stewart",
+            "sections": "15.3"
+          }
+        ]
+      },
+      {
+        "id": "triple-integrals",
+        "title": "Integrales triples",
+        "week": 9,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "5.5"
+          },
+          {
+            "book": "Stewart",
+            "sections": "15.6"
+          }
+        ]
+      },
+      {
+        "id": "change-of-variables",
+        "title": "Cambio de variables en integrales dobles y triples",
+        "week": 9,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "6.1, 6.2"
+          },
+          {
+            "book": "Stewart",
+            "sections": "15.4, 15.7–15.9"
+          }
+        ]
+      },
+      {
+        "id": "centers-of-mass",
+        "title": "Masas, centros de masa y centroides",
+        "week": 10,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "6.3"
+          }
+        ]
+      },
+      {
+        "id": "path-integrals",
+        "title": "Integrales de funciones escalares sobre trayectorias",
+        "week": 10,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "7.1"
+          },
+          {
+            "book": "Stewart",
+            "sections": "16.2"
+          }
+        ]
+      },
+      {
+        "id": "line-integrals",
+        "title": "Integrales de línea",
+        "week": 11,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "7.2"
+          },
+          {
+            "book": "Stewart",
+            "sections": "16.2"
+          }
+        ]
+      },
+      {
+        "id": "parametric-surfaces",
+        "title": "Superficies paramétricas",
+        "week": 11,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "7.3"
+          },
+          {
+            "book": "Stewart",
+            "sections": "16.6"
+          }
+        ]
+      },
+      {
+        "id": "surface-area",
+        "title": "Área superficial",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "7.4"
+          },
+          {
+            "book": "Stewart",
+            "sections": "16.6"
+          }
+        ]
+      },
+      {
+        "id": "scalar-surface-integrals",
+        "title": "Integrales de funciones escalares sobre superficies",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "7.5"
+          },
+          {
+            "book": "Stewart",
+            "sections": "16.7"
+          }
+        ]
+      },
+      {
+        "id": "flux",
+        "title": "Integrales de campos vectoriales sobre superficies",
+        "week": 13,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "7.6"
+          },
+          {
+            "book": "Stewart",
+            "sections": "16.7"
+          }
+        ]
+      },
+      {
+        "id": "green-theorem",
+        "title": "Teorema de Green",
+        "week": 14,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "8.1"
+          },
+          {
+            "book": "Stewart",
+            "sections": "16.4"
+          }
+        ]
+      },
+      {
+        "id": "stokes-theorem",
+        "title": "Teorema de Stokes",
+        "week": 15,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "8.2"
+          },
+          {
+            "book": "Stewart",
+            "sections": "16.7"
+          }
+        ]
+      },
+      {
+        "id": "conservative-fields",
+        "title": "Campos conservativos",
+        "week": 15,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "8.3"
+          },
+          {
+            "book": "Stewart",
+            "sections": "16.3"
+          }
+        ]
+      },
+      {
+        "id": "gauss-theorem",
+        "title": "Teorema de Gauss",
+        "week": 15,
+        "refs": [
+          {
+            "book": "Marsden",
+            "sections": "8.4"
+          },
+          {
+            "book": "Stewart",
+            "sections": "16.9"
+          }
+        ]
+      }
+    ]
   }
 }

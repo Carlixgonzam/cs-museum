@@ -92,6 +92,7 @@
   --green-wall: #1f4239;
   --red-wall: #6b1f1c;
   --blue-wall: #1f3f5c;
+  --plum-wall: #47293f;
   --gold: #a07a2c;
   --red: #b5372a;
   --green: #2f6b4a;
@@ -117,6 +118,10 @@
 
 [data-wing="1105"] {
   --ground: var(--blue-wall);
+}
+
+[data-wing="1207"] {
+  --ground: var(--plum-wall);
 }
 
 [hidden] {

@@ -28,6 +28,7 @@ Formato de `latex`
 - Usa únicamente: párrafos separados por una línea en blanco; $...$ para matemáticas en línea; \[...\] o \begin{align*}...\end{align*} para matemáticas en bloque; \section*{...} y \subsection*{...}; \begin{enumerate} y \begin{itemize} con \item o \item[(a)]; \begin{proof}...\end{proof}; \textbf, \emph y \\.
 - Las tablas (por ejemplo tablas de verdad) van como \begin{array} dentro de \[...\], con \hline si hace falta.
 - Las matrices van con \begin{pmatrix} o \begin{bmatrix}, y los determinantes con \begin{vmatrix}, según los escriba. Una matriz aumentada va como \left(\begin{array}{cc|c}...\end{array}\right), con una c por columna. Las operaciones entre filas van sobre la flecha: \xrightarrow{F_2 - 2F_1}.
+- Los vectores van como estén escritos: \vec{v}, \mathbf{v} o \langle 1, 2, 3 \rangle. Las integrales múltiples y sobre curvas cerradas van con \iint, \iiint y \oint; el gradiente, la divergencia y el rotacional con \nabla.
 - Nada de colores, cajas, tamaños de letra, \newcommand ni paquetes extra.
 - Conjuntos numéricos con \mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}. Máximo común divisor con \operatorname{mcd}. Congruencias como estén escritas: a \equiv b \pmod{n}, o a \equiv_n b si así lo escribe.
 - Si la hoja numera ejercicios o puntos, usa \section*{Ejercicio 3} o \section*{Punto 3}, siguiendo la numeración de la hoja. El enunciado, si está copiado, va como un párrafo normal antes de la solución.

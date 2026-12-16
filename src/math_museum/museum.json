@@ -329,5 +329,125 @@
     "origin": "Apolonio de Perga, Cónicas",
     "date": "c. 200 a. C.",
     "text": "Al girar los ejes desaparece el término $xy$. Los signos de los valores propios dicen si la curva es una elipse o una hipérbola."
+  },
+  "planes-distances": {
+    "origin": "Josiah Willard Gibbs y Edwin Wilson, Vector Analysis", "date": "1901",
+    "text": "El producto punto mide ángulos y el producto cruz da una normal. Con los dos se escribe la ecuación de un plano y la distancia de un punto hasta él."
+  },
+  "cylindrical-spherical": {
+    "origin": "Joseph-Louis Lagrange, Sur l'attraction des sphéroïdes elliptiques", "date": "1773",
+    "text": "Un punto se puede dar con un radio y dos ángulos en vez de tres distancias. Una esfera, que en $x, y, z$ pide una ecuación, aquí es solo $\\rho = a$."
+  },
+  "scalar-fields": {
+    "origin": "Charles Hutton, al calcular la masa del monte Schiehallion", "date": "1778",
+    "text": "La gráfica de $f(x, y)$ es una superficie. Sus cortes a altura constante, vistos desde arriba, son las curvas de nivel: el mapa de la montaña."
+  },
+  "quadric-surfaces": {
+    "origin": "Leonhard Euler, Introductio in analysin infinitorum", "date": "1748",
+    "text": "Las ecuaciones de segundo grado en $x, y, z$ dan pocas formas: elipsoides, paraboloides, hiperboloides, conos y cilindros. Se reconocen por sus cortes."
+  },
+  "limits-continuity": {
+    "origin": "Angelo Genocchi y Giuseppe Peano, Calcolo differenziale", "date": "1884",
+    "text": "A un punto del plano se llega por infinitos caminos. Si dos de ellos dan valores distintos, el límite no existe; que coincidan todas las rectas todavía no basta."
+  },
+  "partial-derivatives": {
+    "origin": "Adrien-Marie Legendre, que les dio su símbolo", "date": "1786",
+    "text": "Con $y$ fija, $f$ es una función de una sola variable y se deriva como siempre. Las dos pendientes juntas determinan el plano tangente."
+  },
+  "paths-velocity": {
+    "origin": "Isaac Newton, Methodus fluxionum", "date": "1671",
+    "text": "Una trayectoria $c(t)$ dice dónde está el punto en cada instante. Su derivada $c'(t)$ es tangente a la curva, y su norma es la rapidez."
+  },
+  "chain-rule": {
+    "origin": "Gottfried Wilhelm Leibniz", "date": "1676",
+    "text": "La derivada de una composición es el producto de las matrices derivadas: $D(f \\circ g) = Df \\, Dg$, con $Df$ evaluada en $g(x)$."
+  },
+  "gradient": {
+    "origin": "Gabriel Lamé, Leçons sur les coordonnées curvilignes", "date": "1859",
+    "text": "$\\nabla f$ apunta hacia donde $f$ crece más rápido y es perpendicular a las curvas de nivel. En la dirección unitaria $u$, la pendiente es $\\nabla f \\cdot u$."
+  },
+  "taylor-approximation": {
+    "origin": "Joseph-Louis Lagrange, Théorie des fonctions analytiques", "date": "1797",
+    "text": "Cerca de un punto, $f$ se parece a su plano tangente; con las segundas derivadas, a un paraboloide. Si son continuas, $f_{xy} = f_{yx}$."
+  },
+  "extrema": {
+    "origin": "Joseph-Louis Lagrange, Recherches sur la méthode de maximis et minimis", "date": "1759",
+    "text": "En un extremo interior el gradiente es cero, pero también lo es en una silla. La matriz hessiana distingue entre máximo, mínimo y silla."
+  },
+  "lagrange-multipliers": {
+    "origin": "Joseph-Louis Lagrange, Mécanique analytique", "date": "1788",
+    "text": "Al moverse sobre $g = c$, el valor de $f$ deja de crecer donde su curva de nivel es tangente a la restricción: ahí $\\nabla f = \\lambda \\nabla g$."
+  },
+  "arc-length": {
+    "origin": "Hendrik van Heuraet, sobre la rectificación de curvas", "date": "1659",
+    "text": "El largo de una curva es la integral de la rapidez: $\\int_a^b \\lVert c'(t) \\rVert \\, dt$. No depende de qué tan rápido se recorra."
+  },
+  "vector-fields": {
+    "origin": "Michael Faraday, sobre las líneas de fuerza magnética", "date": "1852",
+    "text": "Un campo pone una flecha en cada punto. Una línea de flujo es una trayectoria que siempre sigue esas flechas: $c'(t) = F(c(t))$."
+  },
+  "divergence-curl": {
+    "origin": "James Clerk Maxwell, On the Mathematical Classification of Physical Quantities", "date": "1871",
+    "text": "La divergencia mide cuánto sale el campo de un punto, y el rotacional cuánto gira a su alrededor. El rotacional de un gradiente siempre es cero."
+  },
+  "double-integrals": {
+    "origin": "Leonhard Euler, De formulis integralibus duplicatis", "date": "1769",
+    "text": "El volumen bajo una superficie se aproxima con columnas cada vez más delgadas. También se puede cortar en tajadas e integrar sus áreas."
+  },
+  "general-regions": {
+    "origin": "Guido Fubini, Sugli integrali multipli", "date": "1907",
+    "text": "Si la región no es un rectángulo, los límites de adentro dependen de la variable de afuera. Al cambiar el orden hay que volver a describir la región."
+  },
+  "triple-integrals": {
+    "origin": "Bonaventura Cavalieri, Geometria indivisibilibus", "date": "1635",
+    "text": "La misma suma, ahora con cubitos. Si se integra 1 se obtiene el volumen del sólido; si se integra la densidad, su masa."
+  },
+  "change-of-variables": {
+    "origin": "Carl Gustav Jacobi, De determinantibus functionalibus", "date": "1841",
+    "text": "Un cambio de coordenadas estira cada pedacito de área. El jacobiano dice cuánto: en polares, $dx \\, dy = r \\, dr \\, d\\theta$."
+  },
+  "centers-of-mass": {
+    "origin": "Arquímedes, Sobre el equilibrio de los planos", "date": "s. III a. C.",
+    "text": "El centro de masa es el promedio de la posición, pesado por la densidad. Desde ese punto la placa queda en equilibrio."
+  },
+  "path-integrals": {
+    "origin": "Huygens, Leibniz y Johann Bernoulli, la catenaria", "date": "1691",
+    "text": "Se suma $f$ a lo largo de una curva, multiplicada por pedacitos de longitud: el área de una cortina que cuelga sobre la curva, o la masa de un alambre."
+  },
+  "line-integrals": {
+    "origin": "Gaspard-Gustave Coriolis, Du calcul de l'effet des machines", "date": "1829",
+    "text": "El trabajo de un campo a lo largo de un camino: en cada paso solo cuenta la parte del campo que va en la dirección del movimiento."
+  },
+  "parametric-surfaces": {
+    "origin": "Carl Friedrich Gauss, Disquisitiones generales circa superficies curvas", "date": "1827",
+    "text": "Una hoja plana de coordenadas $u, v$ se dobla hasta formar la superficie. El producto cruz de las dos tangentes da la normal."
+  },
+  "surface-area": {
+    "origin": "Arquímedes, Sobre la esfera y el cilindro", "date": "s. III a. C.",
+    "text": "Cada cuadrito de $u, v$ se convierte en un paralelogramo de área $\\lVert T_u \\times T_v \\rVert \\, du \\, dv$. La esfera tiene la misma área que el cilindro que la envuelve, sin tapas."
+  },
+  "scalar-surface-integrals": {
+    "origin": "Siméon Denis Poisson, sobre la electricidad en la superficie de los conductores", "date": "1811",
+    "text": "Se suma $f$ sobre una superficie, pesada por pedacitos de área: así se calcula la masa o la carga de una lámina curva."
+  },
+  "flux": {
+    "origin": "Joseph Fourier, Théorie analytique de la chaleur", "date": "1822",
+    "text": "El flujo mide cuánto campo atraviesa la superficie. Solo cuenta la componente en la dirección de la normal."
+  },
+  "green-theorem": {
+    "origin": "George Green, An Essay on the Application of Mathematical Analysis", "date": "1828",
+    "text": "Los giros de los pedacitos de una región se cancelan por dentro y solo queda el borde: $\\oint P \\, dx + Q \\, dy = \\iint (Q_x - P_y) \\, dA$."
+  },
+  "stokes-theorem": {
+    "origin": "Lord Kelvin, en una carta a George Stokes", "date": "1850",
+    "text": "Es el teorema de Green sobre una superficie curva: la circulación por el borde es el flujo del rotacional, sin importar cuál superficie tenga ese borde."
+  },
+  "conservative-fields": {
+    "origin": "Alexis Clairaut, Théorie de la figure de la Terre", "date": "1743",
+    "text": "Si $F = \\nabla f$, el trabajo solo depende de dónde se empieza y dónde se termina. En un camino cerrado es cero."
+  },
+  "gauss-theorem": {
+    "origin": "Mijaíl Ostrogradski", "date": "1826",
+    "text": "Lo que sale por la superficie cerrada es lo que se produce adentro: el flujo es la integral triple de la divergencia."
   }
 }
