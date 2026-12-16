@@ -324,3 +324,19 @@ def tape(symbols, left, level, side=0.62, size=38, color=INK):
         box = m.Square(side_length=side, color=MUTED, stroke_width=2).move_to(spot)
         cells.add(m.VGroup(box, tex(symbol, size=size, color=color).move_to(spot) if symbol.strip() else m.VGroup()))
     return cells
+
+
+class Tree:
+    def __init__(self, left, spots, links, colors):
+        self.nodes = {name: tex(text, size=40, color=colors.get(text, INK)).move_to([left + x, y, 0]) for name, (text, x, y) in spots.items()}
+        self.lines = []
+        for a, b in links:
+            p, q = self.nodes[a].get_center(), self.nodes[b].get_center()
+            reach = ((q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2) ** 0.5
+            ux, uy = (q[0] - p[0]) / reach, (q[1] - p[1]) / reach
+            self.lines.append(m.Line([p[0] + 0.27 * ux, p[1] + 0.27 * uy, 0], [q[0] - 0.27 * ux, q[1] - 0.27 * uy, 0], color=MUTED, stroke_width=3))
+        self.all = m.VGroup(*self.lines, *self.nodes.values())
+
+    def value(self, name, number, color, side=0.42):
+        x, y, _ = self.nodes[name].get_center()
+        return tex(str(number), size=34, color=color).move_to([x + side, y + 0.2, 0])
