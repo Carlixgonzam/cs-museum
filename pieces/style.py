@@ -243,3 +243,84 @@ class Space:
 def grow(scene, *arrows, run_time=1.0):
     scene.add(*arrows)
     scene.play(*[a.grown.animate.set_value(1) for a in arrows], run_time=run_time)
+
+
+def bow(a, b, bend=0.0, start=0.0, end=0.0, steps=60):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    middle = [(a[0] + b[0]) / 2 - bend * dy, (a[1] + b[1]) / 2 + bend * dx]
+    points = []
+    for k in range(steps + 1):
+        t = k / steps
+        x, y = [(1 - t) ** 2 * p + 2 * t * (1 - t) * q + t * t * r for p, q, r in zip(a, middle, b)]
+        if math.dist((x, y), a[:2]) >= start and math.dist((x, y), b[:2]) >= end:
+            points.append([x, y, 0])
+    return points
+
+
+def flight(points, color=MUTED, width=4, tip=0.2):
+    last = points[-1]
+    back = next((p for p in reversed(points) if math.dist(p, last) >= tip), points[0])
+    reach = math.dist(back, last) or 1
+    ux, uy = (last[0] - back[0]) / reach, (last[1] - back[1]) / reach
+    body = [p for p in points if math.dist(p, last) >= tip * 0.8] or [points[0]]
+    base = [last[0] - tip * ux, last[1] - tip * uy, 0]
+    wing = tip * 0.42
+    return m.VGroup(
+        m.VMobject(color=color, stroke_width=width).set_points_as_corners([*body, base]),
+        m.Polygon(last, [base[0] - wing * uy, base[1] + wing * ux, 0], [base[0] + wing * uy, base[1] - wing * ux, 0],
+                  color=color, fill_color=color, fill_opacity=1, stroke_width=0),
+    )
+
+
+class Machine:
+    def __init__(self, spots, radius=0.42):
+        self.spots = spots
+        self.radius = radius
+
+    def at(self, name):
+        return [*self.spots[name], 0]
+
+    def state(self, name, text=None, final=False, size=38, color=INK):
+        rings = [m.Circle(radius=self.radius, color=color, stroke_width=4).move_to(self.at(name))]
+        if final:
+            rings.append(m.Circle(radius=self.radius - 0.09, color=color, stroke_width=3).move_to(self.at(name)))
+        return m.VGroup(*rings, tex(text or name, size=size, color=color).move_to(self.at(name))).set_z_index(3)
+
+    def glow(self, name, color=AMBER):
+        return m.Circle(radius=self.radius, color=color, fill_color=color, fill_opacity=0.4, stroke_width=7).move_to(self.at(name)).set_z_index(2)
+
+    def edge(self, start, end, text="", bend=0.0, color=MUTED, size=34, gap=0.3):
+        a, b = self.at(start), self.at(end)
+        points = bow(a, b, bend, self.radius + 0.04, self.radius + 0.06)
+        length = math.dist(a, b)
+        side = -1 if bend < 0 else 1
+        nx, ny = -(b[1] - a[1]) / length * side, (b[0] - a[0]) / length * side
+        top = points[len(points) // 2]
+        label = tex(text, size=size, color=color).move_to([top[0] + gap * nx, top[1] + gap * ny, 0]) if text else m.VGroup()
+        return m.VGroup(flight(points, color), label)
+
+    def loop(self, name, text="", angle=90, color=MUTED, size=34, gap=0.3):
+        x, y, _ = self.at(name)
+        turn = math.radians(angle)
+        reach, ring = self.radius + 0.24, 0.3
+        cx, cy = x + reach * math.cos(turn), y + reach * math.sin(turn)
+        around = [[cx + ring * math.cos(turn + math.pi - k * math.pi / 40), cy + ring * math.sin(turn + math.pi - k * math.pi / 40), 0] for k in range(81)]
+        points = [p for p in around if math.dist(p[:2], (x, y)) >= self.radius + 0.05]
+        far = reach + ring + gap
+        label = tex(text, size=size, color=color).move_to([x + far * math.cos(turn), y + far * math.sin(turn), 0]) if text else m.VGroup()
+        return m.VGroup(flight(points, color, tip=0.17), label)
+
+    def entry(self, name, angle=180, color=MUTED):
+        x, y, _ = self.at(name)
+        turn = math.radians(angle)
+        far, near = self.radius + 0.65, self.radius + 0.06
+        return flight([[x + r * math.cos(turn), y + r * math.sin(turn), 0] for r in [far + (near - far) * k / 20 for k in range(21)]], color)
+
+
+def tape(symbols, left, level, side=0.62, size=38, color=INK):
+    cells = m.VGroup()
+    for k, symbol in enumerate(symbols):
+        spot = [left + side * (k + 0.5), level, 0]
+        box = m.Square(side_length=side, color=MUTED, stroke_width=2).move_to(spot)
+        cells.add(m.VGroup(box, tex(symbol, size=size, color=color).move_to(spot) if symbol.strip() else m.VGroup()))
+    return cells

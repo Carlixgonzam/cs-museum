@@ -5,9 +5,9 @@ Cada tema del programa es una sala de un museo, con una animación hecha en Mani
 de ese tema colgadas en la pared.
 
 Cursos: MATE-1102 Matemática Estructural, MATE-1103 Teoría de Números, MATE-1105 Álgebra Lineal,
-MATE-1203 Cálculo Diferencial, MATE-1207 Cálculo Vectorial y MATE-1214 Cálculo Integral con
-Ecuaciones Diferenciales. Los temas y las secciones de los libros salen de los programas de cada
-curso (`src/math_museum/courses.json`).
+ISIS-1106 Lenguajes y Máquinas, MATE-1203 Cálculo Diferencial, MATE-1207 Cálculo Vectorial y
+MATE-1214 Cálculo Integral con Ecuaciones Diferenciales. Los temas y las secciones de los libros
+salen de los programas de cada curso (`src/math_museum/courses.json`).
 
 ## Uso
 

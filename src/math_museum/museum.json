@@ -730,5 +730,155 @@
     "origin": "Arquímedes, Sobre conoides y esferoides",
     "date": "s. III a. C.",
     "text": "Una región que gira deja un sólido. Se corta en discos delgados y se suman: $\\int_a^b \\pi \\, r(x)^2 \\, dx$. Si hay un hueco, se resta."
+  },
+  "words-alphabets": {
+    "origin": "Axel Thue, sobre sucesiones infinitas de signos",
+    "date": "1906",
+    "text": "Una palabra es una fila finita de símbolos. Con un alfabeto de dos letras hay $2^n$ palabras de largo $n$, y una sola de largo cero: la vacía, $\\lambda$."
+  },
+  "formal-languages": {
+    "origin": "Noam Chomsky, Syntactic Structures",
+    "date": "1957",
+    "text": "Un lenguaje es un conjunto de palabras, finito o infinito. Dos lenguajes se unen, se intersecan y se concatenan; la estrella $L^*$ reúne todas las repeticiones."
+  },
+  "grammars": {
+    "origin": "Emil Post, con sus sistemas de producciones",
+    "date": "1943",
+    "text": "Unas pocas reglas de reemplazo generan un lenguaje entero. Se empieza en $S$ y se reescribe hasta que solo quedan terminales."
+  },
+  "regular-grammars": {
+    "origin": "Noam Chomsky y George Miller, Finite State Languages",
+    "date": "1958",
+    "text": "A la derecha de cada regla hay a lo sumo un no terminal, y siempre en el mismo extremo: $A \\to aB$ o $A \\to a$. La palabra se escribe letra por letra."
+  },
+  "regular-expressions": {
+    "origin": "Stephen Kleene, al estudiar redes de neuronas",
+    "date": "1951",
+    "text": "Unión, concatenación y estrella bastan para describir cualquier lenguaje regular. Por ejemplo, $(a \\mid b)^* abb$ son las palabras que terminan en $abb$."
+  },
+  "regular-pumping": {
+    "origin": "Michael Rabin y Dana Scott",
+    "date": "1959",
+    "text": "Una palabra con tantas letras como estados obliga a repetir alguno. Ese ciclo se puede dar otra vez, y por eso $a^n b^n$ no es regular."
+  },
+  "context-free-grammars": {
+    "origin": "Noam Chomsky, Three Models for the Description of Language",
+    "date": "1956",
+    "text": "A la izquierda de cada regla hay un solo no terminal, y cada derivación dibuja un árbol. Si una palabra tiene dos árboles distintos, la gramática es ambigua."
+  },
+  "chomsky-normal-form": {
+    "origin": "Noam Chomsky, On Certain Formal Properties of Grammars",
+    "date": "1959",
+    "text": "Cada regla produce dos no terminales o un solo terminal. Los árboles quedan binarios, y derivar una palabra de largo $n$ toma exactamente $2n - 1$ pasos."
+  },
+  "context-free-pumping": {
+    "origin": "Yehoshua Bar-Hillel, Micha Perles y Eli Shamir",
+    "date": "1961",
+    "text": "En un árbol muy alto, algún no terminal se repite en el mismo camino. Se bombean dos trozos a la vez, pero no tres: $a^n b^n c^n$ queda por fuera."
+  },
+  "backus-naur": {
+    "origin": "John Backus y Peter Naur, informe de Algol 60",
+    "date": "1960",
+    "text": "Una notación para escribir la gramática de un lenguaje de programación. La versión extendida agrega repeticiones y partes opcionales, que acortan las reglas sin generar lenguajes nuevos."
+  },
+  "semantics": {
+    "origin": "Gordon Plotkin, A Structural Approach to Operational Semantics",
+    "date": "1981",
+    "text": "La sintaxis dice qué está bien escrito y la semántica, qué significa. El significado de una expresión se arma con el de sus partes, subiendo por el árbol."
+  },
+  "parser-generators": {
+    "origin": "Sreeni Viswanadha y Sriram Sankar, en Sun Microsystems",
+    "date": "1996",
+    "text": "Se le da una gramática y escribe el analizador en Java. Primero agrupa las letras en tokens y después reconoce la estructura, de izquierda a derecha."
+  },
+  "finite-automata": {
+    "origin": "Warren McCulloch y Walter Pitts, con redes de neuronas",
+    "date": "1943",
+    "text": "Una máquina que solo recuerda en qué estado está. Lee un símbolo, cambia de estado y, cuando se acaba la palabra, acepta o rechaza."
+  },
+  "deterministic-automata": {
+    "origin": "David Huffman, al diseñar circuitos secuenciales",
+    "date": "1954",
+    "text": "Desde cada estado sale exactamente una flecha por cada símbolo. Por eso cada palabra recorre un solo camino y termina en $\\hat{\\delta}(q_0, w)$."
+  },
+  "moore-machines": {
+    "origin": "Edward Moore, Gedanken-experiments on Sequential Machines",
+    "date": "1956",
+    "text": "La respuesta depende solo del estado. Una palabra de largo $n$ produce $n + 1$ símbolos, porque el estado inicial también responde."
+  },
+  "mealy-machines": {
+    "origin": "George Mealy, A Method for Synthesizing Sequential Circuits",
+    "date": "1955",
+    "text": "La respuesta va en la flecha: depende del estado y del símbolo que se lee. Para la misma tarea suele necesitar menos estados que un autómata de Moore."
+  },
+  "nondeterministic-automata": {
+    "origin": "Michael Rabin y Dana Scott",
+    "date": "1959",
+    "text": "Con el mismo símbolo puede haber varias flechas, o ninguna. La palabra se acepta si al menos uno de los caminos termina en un estado final."
+  },
+  "subset-construction": {
+    "origin": "Michael Rabin y Dana Scott",
+    "date": "1959",
+    "text": "Cada conjunto de estados se vuelve un solo estado. Con $n$ estados hay a lo sumo $2^n$ conjuntos, así que el no determinismo no agrega lenguajes nuevos."
+  },
+  "empty-transitions": {
+    "origin": "Ken Thompson, Regular Expression Search Algorithm",
+    "date": "1968",
+    "text": "Una flecha con $\\lambda$ cambia de estado sin leer nada. Sirve para unir autómatas pequeños, uno por cada parte de una expresión regular."
+  },
+  "pushdown-automata": {
+    "origin": "Anthony Oettinger, para analizar frases por computador",
+    "date": "1961",
+    "text": "Un autómata finito con una pila, de la que solo ve lo último que guardó. Con eso ya puede contar: apila una marca por cada $a$ y quita una por cada $b$."
+  },
+  "pushdown-acceptance": {
+    "origin": "Marcel-Paul Schützenberger",
+    "date": "1963",
+    "text": "Se puede aceptar por estado final o por pila vacía. Las dos formas reconocen los mismos lenguajes: para pasar de una a otra basta una marca en el fondo de la pila y un par de estados más."
+  },
+  "pushdown-grammars": {
+    "origin": "Noam Chomsky, Context-free Grammars and Pushdown Storage",
+    "date": "1962",
+    "text": "La pila guarda lo que falta por derivar. Si arriba hay un no terminal, se reemplaza con una regla; si hay un terminal, tiene que coincidir con la entrada."
+  },
+  "deterministic-pushdown": {
+    "origin": "Seymour Ginsburg y Sheila Greibach",
+    "date": "1966",
+    "text": "Si nunca hay dos jugadas posibles, el análisis no tiene que adivinar, pero se pierden lenguajes: en los palíndromos $ww^R$ nada avisa dónde está la mitad."
+  },
+  "turing-machines": {
+    "origin": "Alan Turing, On Computable Numbers",
+    "date": "1936",
+    "text": "Una cinta sin fin, una cabeza que lee, escribe y se mueve, y una tabla finita de instrucciones. No se conoce ningún algoritmo que una máquina así no pueda ejecutar."
+  },
+  "multitape-machines": {
+    "origin": "Juris Hartmanis y Richard Stearns",
+    "date": "1965",
+    "text": "Varias cintas hacen más cómodo el trabajo, no más poderosa la máquina. Con una sola cinta se simulan, y $n$ pasos se vuelven del orden de $n^2$."
+  },
+  "universal-machine": {
+    "origin": "Alan Turing, On Computable Numbers",
+    "date": "1936",
+    "text": "La tabla de una máquina se puede escribir como una palabra. La máquina universal recibe esa palabra y una entrada, y hace lo mismo que haría la otra."
+  },
+  "restricted-machines": {
+    "origin": "Marvin Minsky, con dos contadores",
+    "date": "1961",
+    "text": "La máquina sigue igual de poderosa con una cinta infinita hacia un solo lado, con dos pilas, o con dos contadores que suman, restan y preguntan si hay cero."
+  },
+  "halting-problem": {
+    "origin": "Stephen Kleene lo enunció a partir de Turing; Martin Davis le dio el nombre",
+    "date": "1952",
+    "text": "Ningún programa puede decidir, para todos los demás, si se detienen. Si existiera, se podría armar otro que hace lo contrario de lo que se predice sobre él."
+  },
+  "petri-nets": {
+    "origin": "Carl Adam Petri, Kommunikation mit Automaten",
+    "date": "1962",
+    "text": "Las fichas están en los lugares y las transiciones las mueven. Una transición dispara solo si hay ficha en todas sus entradas, y el orden entre varias puede quedar libre."
+  },
+  "petri-properties": {
+    "origin": "Tadao Murata, Petri Nets: Properties, Analysis and Applications",
+    "date": "1989",
+    "text": "¿Se puede llegar a esta marca? ¿Se acumulan fichas sin límite? ¿Puede bloquearse la red? Un invariante a veces responde sin recorrer todas las marcas."
   }
 }

@@ -955,6 +955,475 @@
       }
     ]
   },
+  "1106": {
+    "code": "ISIS-1106",
+    "name": "Lenguajes y Máquinas",
+    "source": "Programa ISIS-1106, primer semestre de 2025",
+    "books": {
+      "Takahashi": "S. Takahashi, Notas del curso, Universidad de los Andes",
+      "Hopcroft": "J. Hopcroft, Introduction to Automata Theory,\u200b Languages,\u200b and Computation, con R. Motwani y J. Ullman, 3.ª ed., Addison-Wesley, 2007",
+      "Rich": "E. Rich, Automata,\u200b Computability,\u200b and Complexity, Pearson Prentice Hall, 2008",
+      "Parkes": "A. Parkes, Introduction to Languages,\u200b Machines and Logic, Springer, 2002",
+      "Murata": "T. Murata, Petri Nets: Properties,\u200b Analysis and Applications, Proceedings of the IEEE, 1989",
+      "JavaCC": "JavaCC, Manuales, javacc.github.io/javacc"
+    },
+    "topics": [
+      {
+        "id": "words-alphabets",
+        "title": "Alfabetos y palabras",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "1.1"
+          }
+        ]
+      },
+      {
+        "id": "formal-languages",
+        "title": "Lenguajes",
+        "week": 1,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "1.1"
+          }
+        ]
+      },
+      {
+        "id": "grammars",
+        "title": "Gramáticas",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "1.1"
+          }
+        ]
+      },
+      {
+        "id": "regular-grammars",
+        "title": "Gramáticas regulares",
+        "week": 2,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "1.1-1.2.2"
+          },
+          {
+            "book": "Hopcroft",
+            "sections": "3.1"
+          },
+          {
+            "book": "Parkes",
+            "sections": "Capítulo 4"
+          }
+        ]
+      },
+      {
+        "id": "regular-expressions",
+        "title": "Expresiones regulares",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "1.1-1.2.2"
+          },
+          {
+            "book": "Hopcroft",
+            "sections": "4.2, 4.3"
+          },
+          {
+            "book": "Parkes",
+            "sections": "Capítulo 4"
+          }
+        ]
+      },
+      {
+        "id": "regular-pumping",
+        "title": "Lema de bombeo en lenguajes regulares",
+        "week": 3,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "1.2.1-1.2.2"
+          },
+          {
+            "book": "Hopcroft",
+            "sections": "4.1"
+          }
+        ]
+      },
+      {
+        "id": "context-free-grammars",
+        "title": "Gramáticas independientes del contexto",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "1.2, 2.1"
+          },
+          {
+            "book": "Hopcroft",
+            "sections": "5.1, 5.2"
+          },
+          {
+            "book": "Parkes",
+            "sections": "Capítulo 5"
+          }
+        ]
+      },
+      {
+        "id": "chomsky-normal-form",
+        "title": "Forma normal de Chomsky",
+        "week": 4,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "1.2, 2.1"
+          },
+          {
+            "book": "Hopcroft",
+            "sections": "7.1"
+          },
+          {
+            "book": "Parkes",
+            "sections": "Capítulo 5"
+          }
+        ]
+      },
+      {
+        "id": "context-free-pumping",
+        "title": "Lema de bombeo en lenguajes independientes del contexto",
+        "week": 5,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "2.1"
+          },
+          {
+            "book": "Hopcroft",
+            "sections": "7.2"
+          }
+        ]
+      },
+      {
+        "id": "backus-naur",
+        "title": "BNF y BNF extendida",
+        "week": 5,
+        "refs": [
+          {
+            "book": "Parkes",
+            "sections": "Capítulo 6"
+          },
+          {
+            "book": "Takahashi",
+            "sections": "2.2"
+          }
+        ]
+      },
+      {
+        "id": "semantics",
+        "title": "Semántica",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "Semántica"
+          }
+        ]
+      },
+      {
+        "id": "parser-generators",
+        "title": "Generadores de analizadores: JavaCC",
+        "week": 6,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "2.3-2.4"
+          },
+          {
+            "book": "JavaCC",
+            "sections": ""
+          }
+        ]
+      },
+      {
+        "id": "finite-automata",
+        "title": "Autómatas finitos",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "3.1-3.2"
+          },
+          {
+            "book": "Hopcroft",
+            "sections": "2.1"
+          },
+          {
+            "book": "Parkes",
+            "sections": "Capítulo 4"
+          }
+        ]
+      },
+      {
+        "id": "deterministic-automata",
+        "title": "Autómatas finitos deterministas",
+        "week": 7,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "3.1-3.2"
+          },
+          {
+            "book": "Hopcroft",
+            "sections": "2.2"
+          },
+          {
+            "book": "Parkes",
+            "sections": "Capítulo 4"
+          }
+        ]
+      },
+      {
+        "id": "moore-machines",
+        "title": "Autómatas de Moore",
+        "week": 9,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "3.4"
+          },
+          {
+            "book": "Rich",
+            "sections": "5.9"
+          }
+        ]
+      },
+      {
+        "id": "mealy-machines",
+        "title": "Autómatas de Mealy",
+        "week": 9,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "3.4"
+          },
+          {
+            "book": "Rich",
+            "sections": "5.9"
+          }
+        ]
+      },
+      {
+        "id": "nondeterministic-automata",
+        "title": "Autómatas no deterministas",
+        "week": 10,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "3.1"
+          },
+          {
+            "book": "Hopcroft",
+            "sections": "2.3"
+          }
+        ]
+      },
+      {
+        "id": "subset-construction",
+        "title": "De no determinista a determinista",
+        "week": 10,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "3.1"
+          },
+          {
+            "book": "Hopcroft",
+            "sections": "2.3"
+          }
+        ]
+      },
+      {
+        "id": "empty-transitions",
+        "title": "Transiciones vacías",
+        "week": 11,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "3.1"
+          },
+          {
+            "book": "Hopcroft",
+            "sections": "2.5"
+          }
+        ]
+      },
+      {
+        "id": "pushdown-automata",
+        "title": "Autómatas de pila",
+        "week": 11,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "4.2"
+          },
+          {
+            "book": "Hopcroft",
+            "sections": "6.1"
+          }
+        ]
+      },
+      {
+        "id": "pushdown-acceptance",
+        "title": "Lenguaje de un autómata de pila",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "4.2"
+          },
+          {
+            "book": "Hopcroft",
+            "sections": "6.2"
+          }
+        ]
+      },
+      {
+        "id": "pushdown-grammars",
+        "title": "Autómatas de pila y gramáticas",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "4.2"
+          },
+          {
+            "book": "Hopcroft",
+            "sections": "6.3"
+          }
+        ]
+      },
+      {
+        "id": "deterministic-pushdown",
+        "title": "Autómatas de pila deterministas",
+        "week": 12,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "4.2"
+          },
+          {
+            "book": "Hopcroft",
+            "sections": "6.4"
+          }
+        ]
+      },
+      {
+        "id": "turing-machines",
+        "title": "Máquinas de Turing",
+        "week": 13,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "5.1, 5.5"
+          },
+          {
+            "book": "Hopcroft",
+            "sections": "8.1, 8.2"
+          },
+          {
+            "book": "Parkes",
+            "sections": "Capítulo 9"
+          }
+        ]
+      },
+      {
+        "id": "multitape-machines",
+        "title": "Máquinas con varias cintas",
+        "week": 13,
+        "refs": [
+          {
+            "book": "Hopcroft",
+            "sections": "8.4"
+          },
+          {
+            "book": "Parkes",
+            "sections": "Capítulo 10"
+          }
+        ]
+      },
+      {
+        "id": "universal-machine",
+        "title": "Máquina universal",
+        "week": 13,
+        "refs": [
+          {
+            "book": "Parkes",
+            "sections": "Capítulo 10"
+          }
+        ]
+      },
+      {
+        "id": "restricted-machines",
+        "title": "Máquinas de Turing restringidas",
+        "week": 14,
+        "refs": [
+          {
+            "book": "Hopcroft",
+            "sections": "8.5"
+          }
+        ]
+      },
+      {
+        "id": "halting-problem",
+        "title": "El problema de la parada",
+        "week": 14,
+        "refs": [
+          {
+            "book": "Hopcroft",
+            "sections": "8.1, 9.3"
+          },
+          {
+            "book": "Parkes",
+            "sections": "Capítulo 11"
+          }
+        ]
+      },
+      {
+        "id": "petri-nets",
+        "title": "Redes de Petri",
+        "week": 15,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "Capítulo 6"
+          },
+          {
+            "book": "Murata",
+            "sections": ""
+          }
+        ]
+      },
+      {
+        "id": "petri-properties",
+        "title": "Propiedades de las redes de Petri",
+        "week": 15,
+        "refs": [
+          {
+            "book": "Takahashi",
+            "sections": "Capítulo 6"
+          },
+          {
+            "book": "Murata",
+            "sections": ""
+          }
+        ]
+      }
+    ]
+  },
   "1203": {
     "code": "MATE-1203",
     "name": "Cálculo Diferencial",
