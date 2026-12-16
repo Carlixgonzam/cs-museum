@@ -1,3 +1,5 @@
+import math
+
 import manimgx as m
 
 BG = "#000000"
@@ -74,3 +76,112 @@ def matrix(rows, colors=None, size=48, gap=1.0):
             [sign * side, -tall / 2, 0], [sign * (side - 0.13), -tall / 2, 0],
         ]))
     return m.VGroup(cells, edges)
+
+
+class Space:
+    def __init__(self, center=(-3.5, -0.6), unit=1.0, turn=35, tilt=28):
+        self.center = center
+        self.unit = unit
+        self.turn = m.ValueTracker(turn)
+        self.tilt = math.radians(tilt)
+
+    def at(self, p):
+        x, y, z = p
+        a = math.radians(self.turn.get_value())
+        across = -x * math.sin(a) + y * math.cos(a)
+        away = x * math.cos(a) + y * math.sin(a)
+        up = z * math.cos(self.tilt) - away * math.sin(self.tilt)
+        return [self.center[0] + self.unit * across, self.center[1] + self.unit * up, 0]
+
+    def live(self, draw, layer=0):
+        return m.always_redraw(lambda: draw().set_z_index(layer))
+
+    def segment(self, a, b, color, width=3):
+        start, end = self.at(a), self.at(b)
+        if math.dist(start, end) < 0.01:
+            end = [start[0] + 0.01, start[1], 0]
+        return m.Line(start, end, color=color, stroke_width=width)
+
+    def line(self, a, b, color, width=3, layer=0):
+        return self.live(lambda: self.segment(a, b, color, width), layer)
+
+    def dashes(self, a, b, color, width=3, layer=0):
+        return self.live(lambda: m.DashedLine(self.at(a), self.at(b), color=color, stroke_width=width), layer)
+
+    def pointer(self, start, end, color, width=6):
+        a, b = self.at(start), self.at(end)
+        if math.dist(a, b) < 0.05:
+            return m.Dot(a, radius=0.03, color=color)
+        return m.Arrow(a, b, buff=0, color=color, stroke_width=width, tip_length=0.22,
+                       max_tip_length_to_length_ratio=0.25)
+
+    def arrow(self, p, color, start=(0, 0, 0), width=6, layer=3):
+        grown = m.ValueTracker(0)
+
+        def draw():
+            g = grown.get_value()
+            end = [s + g * (e - s) for s, e in zip(start, p)]
+            return self.pointer(start, end, color, width)
+
+        shape = self.live(draw, layer)
+        shape.grown = grown
+        return shape
+
+    def patch(self, corners, color, opacity=0.35, layer=1):
+        return self.live(lambda: m.Polygon(*[self.at(c) for c in corners], color=color, fill_color=color,
+                                           fill_opacity=opacity, stroke_width=1.5), layer)
+
+    def dot(self, p, color, radius=0.08, layer=4):
+        return self.live(lambda: m.Dot(self.at(p), radius=radius, color=color), layer)
+
+    def outside(self, p, gap=0.32):
+        x, y, _ = self.at(p)
+        dx, dy = x - self.center[0], y - self.center[1]
+        length = math.hypot(dx, dy) or 1
+        return [x + gap * dx / length, y + gap * dy / length, 0]
+
+    def label(self, text, p, shift=None, size=38, color=INK):
+        name = tex(text, size=size, color=color).set_z_index(6)
+
+        def follow(mob):
+            x, y, _ = self.at(p)
+            mob.move_to([x + shift[0], y + shift[1], 0] if shift else self.outside(p))
+
+        follow(name)
+        return name.add_updater(follow)
+
+    def floor(self, reach=2, color="#232931"):
+        def draw():
+            lines = m.VGroup()
+            for k in range(-reach, reach + 1):
+                lines.add(self.segment((k, -reach, 0), (k, reach, 0), color, 1.4))
+                lines.add(self.segment((-reach, k, 0), (reach, k, 0), color, 1.4))
+            return lines
+
+        return self.live(draw, -1)
+
+    def square_corner(self, a, b, size=0.28, at=(0, 0, 0), layer=3):
+        def step(v):
+            length = math.hypot(*v)
+            return [size * c / length for c in v]
+
+        one, two = step(a), step(b)
+        corners = [one, [p + q for p, q in zip(one, two)], two]
+
+        def draw():
+            points = [self.at([o + c for o, c in zip(at, corner)]) for corner in corners]
+            return m.VMobject(color=MUTED, stroke_width=2.5).set_points_as_corners(points)
+
+        return self.live(draw, layer)
+
+    def axes(self, reach=2.4, height=2.4, below=0.0):
+        return m.VGroup(
+            self.line((-reach, 0, 0), (reach, 0, 0), DIM, 2),
+            self.line((0, -reach, 0), (0, reach, 0), DIM, 2),
+            self.line((0, 0, -below), (0, 0, height), DIM, 2),
+        )
+
+
+def grow(scene, *arrows, run_time=1.0):
+    scene.add(*arrows)
+    scene.play(*[a.grown.animate.set_value(1) for a in arrows], run_time=run_time)
