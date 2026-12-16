@@ -85,6 +85,16 @@ def blend(colors, share):
     return "#" + "".join(f"{round(p + (q - p) * (spot - k)):02x}" for p, q in zip(*ends))
 
 
+def tiles(point, across, along, steps=(14, 14), colors=(DEEP, TEAL, GREEN), span=None):
+    us = [across[0] + (across[1] - across[0]) * k / steps[0] for k in range(steps[0] + 1)]
+    vs = [along[0] + (along[1] - along[0]) * k / steps[1] for k in range(steps[1] + 1)]
+    corners = [[point(u, v) for u, v in ((a, c), (b, c), (b, d), (a, d))]
+               for a, b in zip(us, us[1:]) for c, d in zip(vs, vs[1:])]
+    heights = [sum(p[2] for p in tile) / 4 for tile in corners]
+    low, high = span or (min(heights), max(heights))
+    return [(tile, blend(colors, min(max((h - low) / ((high - low) or 1), 0), 1))) for tile, h in zip(corners, heights)]
+
+
 class Space:
     def __init__(self, center=(-3.5, -0.6), unit=1.0, turn=35, tilt=28):
         self.center = center
@@ -169,26 +179,18 @@ class Space:
 
         return self.live(draw, layer)
 
-    def solid(self, faces, opacity=0.9, edge=0.6, layer=1):
-        def draw():
-            ordered = sorted(faces, key=lambda face: sum(self.depth(p) for p in face[0]) / len(face[0]))
-            return m.VGroup(*[
-                m.Polygon(*[self.at(p) for p in corners], color=BG, fill_color=color, fill_opacity=opacity,
-                          stroke_width=edge)
-                for corners, color in ordered
-            ])
+    def stack(self, faces, opacity=0.9, edge=0.6):
+        ordered = sorted(faces, key=lambda face: sum(self.depth(p) for p in face[0]) / len(face[0]))
+        return m.VGroup(*[
+            m.Polygon(*[self.at(p) for p in corners], color=BG, fill_color=color, fill_opacity=opacity, stroke_width=edge)
+            for corners, color in ordered
+        ])
 
-        return self.live(draw, layer)
+    def solid(self, faces, opacity=0.9, edge=0.6, layer=1):
+        return self.live(lambda: self.stack(faces, opacity, edge), layer)
 
     def surface(self, point, across, along, steps=(14, 14), colors=(DEEP, TEAL, GREEN), opacity=0.9, layer=1):
-        us = [across[0] + (across[1] - across[0]) * k / steps[0] for k in range(steps[0] + 1)]
-        vs = [along[0] + (along[1] - along[0]) * k / steps[1] for k in range(steps[1] + 1)]
-        tiles = [[point(u, v) for u, v in ((a, c), (b, c), (b, d), (a, d))]
-                 for a, b in zip(us, us[1:]) for c, d in zip(vs, vs[1:])]
-        heights = [sum(p[2] for p in tile) / 4 for tile in tiles]
-        low, high = min(heights), max(heights)
-        return self.solid([(tile, blend(colors, (h - low) / ((high - low) or 1))) for tile, h in zip(tiles, heights)],
-                          opacity=opacity, layer=layer)
+        return self.solid(tiles(point, across, along, steps, colors), opacity=opacity, layer=layer)
 
     def floor(self, reach=2, color="#232931"):
         def draw():
