@@ -46,7 +46,7 @@ def run_transcription(entry_id: str) -> None:
 
 
 def page(name: str) -> HTMLResponse:
-    version = max(file.stat().st_mtime_ns for file in STATIC.iterdir())
+    version = max(file.stat().st_mtime_ns for file in STATIC.rglob("*"))
     html = (STATIC / name).read_text(encoding="utf-8")
     return HTMLResponse(html.replace('"/static/', f'"/build/{version}/'))
 

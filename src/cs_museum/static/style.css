@@ -2613,3 +2613,115 @@ a.kept:hover .kept-title {
     display: none;
   }
 }
+
+.player .touch-button {
+  margin-left: 0.4rem;
+  padding: 0.5rem 1rem 0.45rem;
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.player .touch-button:hover {
+  background: #d0aa5c;
+}
+
+.player[hidden],
+.touch-row[hidden] {
+  display: none;
+}
+
+.frame.touching {
+  position: relative;
+  scroll-margin-top: 0.6rem;
+}
+
+.frame.touching video,
+.frame.touching canvas:not(.touch-board) {
+  display: none;
+}
+
+.frame .touch-board {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.touch-board:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: -6px;
+}
+
+.touch-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem 2rem;
+  margin-top: 0.9rem;
+  font-family: var(--serif);
+}
+
+.touch-row p {
+  flex: 1;
+  min-height: 2.8em;
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.touch-actions {
+  display: flex;
+  flex: none;
+  gap: 1.4rem;
+}
+
+.touch-actions button {
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .player {
+    flex-wrap: wrap;
+    gap: 0.7rem 1.2rem;
+  }
+
+  .player .touch-button {
+    order: 4;
+    flex-basis: 100%;
+    margin-left: 0;
+    padding: 0.75rem;
+    text-align: center;
+  }
+
+  .touch-row {
+    flex-direction: column;
+  }
+
+  .touch-row p {
+    min-height: 4.2em;
+  }
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .frame .touch-board {
+    aspect-ratio: 5 / 8;
+    max-height: 74svh;
+  }
+}

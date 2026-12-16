@@ -1,4 +1,5 @@
 import { cartel, escapeHtml, fetchJson, keptWork, museumRooms, paintingImage, roomLink, routeStops, showDuration, standTall, wantsStillness } from "./common.js";
+import { canTouch, openBoard } from "./touch/board.js";
 
 const main = document.getElementById("room");
 const [, , key, topicId] = location.pathname.split("/");
@@ -56,12 +57,18 @@ function portal(room, side, route) {
   </a>`;
 }
 
-function controls() {
+function controls(piece) {
+  const touch = canTouch(piece) ? `<button type="button" class="touch-button" data-player="touch">Tocar la pieza</button>` : "";
   return `<div class="player">
     <button type="button" data-player="toggle">Pausar</button>
     <input type="range" min="0" max="1000" value="0" aria-label="Momento de la animación">
     <button type="button" data-player="full">Pantalla completa</button>
-  </div>`;
+    ${touch}
+  </div>
+  ${touch ? `<div class="touch-row" hidden>
+    <p role="status"></p>
+    <div class="touch-actions"><button type="button" data-player="watch">Volver a la animación</button></div>
+  </div>` : ""}`;
 }
 
 function runPlayer(video) {
@@ -79,7 +86,11 @@ function runPlayer(video) {
     }
     if (!video.paused) requestAnimationFrame(follow);
   };
-  const press = () => (video.paused ? video.play() : video.pause());
+  const press = () => {
+    if (video.closest(".touching")) return;
+    if (video.paused) video.play();
+    else video.pause();
+  };
   toggle.addEventListener("click", press);
   video.closest(".frame").addEventListener("click", press);
   video.addEventListener("play", () => {
@@ -96,6 +107,35 @@ function runPlayer(video) {
   full.addEventListener("click", () => (video.requestFullscreen ? video.requestFullscreen() : video.webkitEnterFullscreen()));
   show();
   follow();
+}
+
+function offerTouch(piece, video) {
+  const player = main.querySelector(".player");
+  const row = main.querySelector(".touch-row");
+  if (!row) return;
+  const frame = video.closest(".frame");
+  let close = null;
+  const open = async () => {
+    if (close) return;
+    close = () => {};
+    video.pause();
+    frame.classList.add("touching");
+    player.hidden = true;
+    row.hidden = false;
+    close = await openBoard(piece, frame, row.querySelector("p"), row.querySelector(".touch-actions"));
+    const { top, bottom } = frame.getBoundingClientRect();
+    if (top < 0 || bottom > innerHeight) frame.scrollIntoView({ block: "start", behavior: wantsStillness() ? "instant" : "smooth" });
+  };
+  player.querySelector('[data-player="touch"]').addEventListener("click", open);
+  row.querySelector('[data-player="watch"]').addEventListener("click", () => {
+    close();
+    close = null;
+    frame.classList.remove("touching");
+    player.hidden = false;
+    row.hidden = true;
+    video.play();
+  });
+  if (location.hash === "#tocar") open();
 }
 
 let sceneModel = "";
@@ -227,7 +267,7 @@ async function load() {
       <div class="hang">
         <div>
           <div class="frame big" id="screen">${screen}</div>
-          ${piece ? controls() : ""}
+          ${piece ? controls(piece) : ""}
         </div>
         ${cartel(room, more)}
       </div>
@@ -249,6 +289,7 @@ async function load() {
   showDuration(video);
   standTall(video, room.views);
   runPlayer(video);
+  offerTouch(piece, video);
 }
 
 load().catch((error) => {
