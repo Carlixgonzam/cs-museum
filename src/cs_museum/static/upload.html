@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Subir tarea · CS Museum</title>
+    <link rel="icon" href="/static/favicon.svg">
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="wordmark" href="/"><span class="emblem" aria-hidden="true"></span>CS Museum</a>
+      <nav class="primary" aria-label="Principal">
+        <a href="/plan">Plano</a>
+        <a href="/catalog">Índice</a>
+        <a href="/routes">Recorridos</a>
+        <a href="/archive">Archivo</a>
+      </nav>
+      <a class="ticket" href="/upload" aria-current="page">Subir tarea</a>
+    </header>
+    <main class="wall hanging" id="wall" data-wing="1102">
+      <div class="wall-title"><h1>Subir tarea</h1></div>
+      <form class="hang" id="upload-form">
+        <ol class="sheets" id="sheets"></ol>
+        <div class="cartel blank">
+          <label class="title-line">
+            <span>Título</span>
+            <input type="text" name="title" autocomplete="off" aria-describedby="title-note">
+            <small id="title-note">Si lo dejas en blanco, se toma de la hoja.</small>
+          </label>
+          <fieldset class="wing-choice" id="course-options">
+            <legend>Ala donde se cuelga</legend>
+          </fieldset>
+          <p id="medium"></p>
+          <p id="today"></p>
+          <button class="hang-button" type="submit">Transcribir</button>
+          <p class="cartel-message" id="message" role="status"></p>
+        </div>
+        <input type="file" id="picker" accept="image/*" multiple hidden>
+      </form>
+    </main>
+    <footer class="colophon">
+      <nav aria-label="Pie de página">
+        <a href="/plan">Plano</a>
+        <a href="/catalog">Índice</a>
+        <a href="/routes">Recorridos</a>
+        <a href="/archive">Archivo</a>
+        <a href="/upload">Subir tarea</a>
+        <a href="https://github.com/Carlixgonzam/manim-clases/releases/latest" target="_blank" rel="noopener">Lecciones de teoría de números</a>
+        <a href="https://github.com/Carlixgonzam/cs-museum" target="_blank" rel="noopener">Código</a>
+      </nav>
+      <p>Animaciones hechas con Manim. Letra Latin Modern, la de LaTeX, con licencia GUST.</p>
+    </footer>
+    <script type="module" src="/static/upload.js"></script>
+  </body>
+</html>

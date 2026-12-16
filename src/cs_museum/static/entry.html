@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tarea · CS Museum</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
+    <link rel="icon" href="/static/favicon.svg">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="wordmark" href="/"><span class="emblem" aria-hidden="true"></span>CS Museum</a>
+      <nav class="primary" aria-label="Principal">
+        <a href="/plan">Plano</a>
+        <a href="/catalog">Índice</a>
+        <a href="/routes">Recorridos</a>
+        <a href="/archive">Archivo</a>
+      </nav>
+      <a class="ticket" href="/upload">Subir tarea</a>
+    </header>
+    <main class="wall hanging" id="wall" data-wing="1102">
+      <textarea class="work-title" id="title" rows="1" aria-label="Título" placeholder="Sin título" spellcheck="false"></textarea>
+      <div class="work-line">
+        <p id="facts"></p>
+        <div class="tools" id="tools">
+          <button type="button" id="correct" disabled aria-expanded="false" aria-controls="source">Corregir el LaTeX</button>
+          <button type="button" id="pdf" disabled>Compilar PDF</button>
+          <button type="button" id="download" disabled>Descargar .tex</button>
+          <button type="button" id="retranscribe" disabled>Volver a transcribir</button>
+        </div>
+      </div>
+      <pre class="cartel log" id="log" tabindex="-1" hidden></pre>
+      <div class="panels" id="panels">
+        <section class="original" id="photos" aria-label="Hojas originales"></section>
+        <section class="source" id="source" aria-label="LaTeX" hidden>
+          <div class="frame"><textarea id="latex" aria-label="LaTeX" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+        </section>
+        <section class="typeset" aria-label="Transcripción">
+          <div id="unclear"></div>
+          <div class="frame" id="sheet"></div>
+        </section>
+      </div>
+      <section class="hung-in">
+        <h2>Cuelga en estas salas</h2>
+        <div class="hung-rooms" id="topic-list"></div>
+        <details>
+          <summary>Cambiar salas</summary>
+          <div class="cartel room-picker" id="topic-picker"></div>
+        </details>
+      </section>
+      <div class="note" id="note" hidden>
+        <span id="message" role="status"></span>
+        <button type="button" id="save" hidden>Guardar</button>
+      </div>
+    </main>
+    <footer class="colophon">
+      <nav aria-label="Pie de página">
+        <a href="/plan">Plano</a>
+        <a href="/catalog">Índice</a>
+        <a href="/routes">Recorridos</a>
+        <a href="/archive">Archivo</a>
+        <a href="/upload">Subir tarea</a>
+        <a href="https://github.com/Carlixgonzam/manim-clases/releases/latest" target="_blank" rel="noopener">Lecciones de teoría de números</a>
+        <a href="https://github.com/Carlixgonzam/cs-museum" target="_blank" rel="noopener">Código</a>
+      </nav>
+      <p>Animaciones hechas con Manim. Letra Latin Modern, la de LaTeX, con licencia GUST.</p>
+    </footer>
+    <script type="module" src="/static/entry.js"></script>
+  </body>
+</html>

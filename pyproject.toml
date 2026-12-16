@@ -1,7 +1,7 @@
 [project]
-name = "math-museum"
+name = "cs-museum"
 version = "0.1.0"
-description = "Handwritten math homework to LaTeX"
+description = "Math and computer science courses as a museum"
 authors = [
     { name = "Carla González Mina", email = "158210542+Carlixgonzam@users.noreply.github.com" }
 ]
@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [project.scripts]
-math-museum = "math_museum:main"
+cs-museum = "cs_museum:main"
 
 [build-system]
 requires = ["uv_build>=0.12.18,<0.13.0"]

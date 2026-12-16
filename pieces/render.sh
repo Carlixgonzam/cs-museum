@@ -15,3 +15,5 @@ for path in *.py; do
   if grep -q "^class Room(Piece)" "$path" && { [ -z "$1" ] || [ "$1" = "$file" ]; }; then render "$file" Room; fi
 done
 rm -f video/*.png video/*.srt
+uv run python wall.py $1
+uv run python views.py $1

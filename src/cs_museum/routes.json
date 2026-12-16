@@ -1,0 +1,76 @@
+{
+  "camino": {
+    "title": "Buscar un camino",
+    "text": "De unos puntos unidos por líneas a un programa que sabe hacia dónde mirar.",
+    "stops": [
+      ["1225", "graphs", "Puntos y líneas: solo importa quién está con quién."],
+      ["1225", "graph-representations", "Cómo se le cuenta un grafo a un computador."],
+      ["1225", "breadth-first", "Primero todo lo que está cerca."],
+      ["1225", "depth-first", "Hasta el fondo, y de vuelta."],
+      ["1225", "dijkstra", "Si los arcos cuestan, se cierra siempre el más cercano."],
+      ["1611", "uniform-cost", "La misma idea, en un mapa de Bogotá."],
+      ["1611", "a-star", "Con una pista de dónde queda la meta, se mira menos."]
+    ]
+  },
+  "infinito": {
+    "title": "El infinito",
+    "text": "Empieza y termina en la misma idea: la diagonal de Cantor.",
+    "stops": [
+      ["1102", "cardinality", "Una lista infinita en la que siempre falta alguien."],
+      ["1102", "schroder-bernstein", "Quitarle un punto a un intervalo no le cambia el tamaño."],
+      ["1203", "limits-at-infinity", "De lejos, la curva parece una recta."],
+      ["1214", "improper-integrals", "Una trompeta sin fin en la que cabe un volumen finito."],
+      ["1214", "infinite-series", "Infinitos cuadrados amarillos que suman un tercio."],
+      ["1106", "halting-problem", "Vuelve la diagonal, ahora contra los programas."]
+    ]
+  },
+  "secreto": {
+    "title": "Un mensaje secreto",
+    "text": "Lo que hay que saber de los primos para cifrar un número y recuperarlo.",
+    "stops": [
+      ["1102", "contradiction-existence", "Los primos no se acaban."],
+      ["1102", "fta-gcd-euclid", "El máximo común divisor, con cuadrados."],
+      ["1102", "bezout", "Con saltos de 12 y de 20 se llega al 4."],
+      ["1102", "modular-inverses", "Unas multiplicaciones se pueden deshacer y otras no."],
+      ["1102", "euler-phi", "Se cuentan las que sí."],
+      ["1103", "euler-fermat-wilson", "De tanto multiplicar, se vuelve al 1."],
+      ["1103", "rsa", "Con todo eso, el 9 sale cifrado y vuelve a ser 9."]
+    ]
+  },
+  "borde": {
+    "title": "Lo de adentro se lee en el borde",
+    "text": "Un solo teorema que se repite en la recta, en el plano y en el espacio.",
+    "stops": [
+      ["1203", "fundamental-calculus", "En la recta, el borde son dos puntos."],
+      ["1207", "line-integrals", "El trabajo depende de por dónde se vaya."],
+      ["1207", "conservative-fields", "Salvo que el campo sea un gradiente."],
+      ["1207", "green-theorem", "En el plano, el borde es una curva."],
+      ["1207", "stokes-theorem", "La superficie cambia, el borde no."],
+      ["1207", "gauss-theorem", "En el espacio, lo que sale se produjo adentro."]
+    ]
+  },
+  "parecido": {
+    "title": "Cada vez más parecido",
+    "text": "Cambiar algo difícil por algo fácil que se le parece.",
+    "stops": [
+      ["1203", "derivative-definition", "De cerca, una curva es una recta."],
+      ["1207", "partial-derivatives", "De cerca, una superficie es un plano."],
+      ["1203", "area-sums", "Un área, encerrada entre rectángulos."],
+      ["1105", "least-squares", "Si ninguna recta pasa por todos los puntos, se busca la que menos falla."],
+      ["1214", "taylor-series", "Cada término nuevo sigue al seno un poco más lejos."],
+      ["1207", "taylor-approximation", "Lo mismo, con dos variables."]
+    ]
+  },
+  "maquinas": {
+    "title": "Lo que puede decidir una máquina",
+    "text": "Se le va dando memoria, y aun así hay una pregunta que no contesta.",
+    "stops": [
+      ["1102", "propositional-logic", "Una tabla revisa todos los casos."],
+      ["1106", "finite-automata", "Tres estados bastan para saber si un número es múltiplo de 3."],
+      ["1106", "pushdown-automata", "Con una pila puede emparejar."],
+      ["1106", "turing-machines", "Con una cinta puede calcular."],
+      ["1611", "resolution", "Una máquina que demuestra."],
+      ["1106", "halting-problem", "La pregunta que ninguna puede contestar."]
+    ]
+  }
+}
