@@ -15,6 +15,11 @@ const PIECES = {
   "binary-search-trees": () => import("./search-tree.js"),
   "finite-automata": () => import("./automaton.js"),
   "taylor-series": () => import("./taylor.js"),
+  euclid: () => import("./euclid.js"),
+  "vector-fields": () => import("./flow.js"),
+  "hill-climbing": () => import("./hills.js"),
+  "simulated-annealing": () => import("./hills.js"),
+  "lagrange-multipliers": () => import("./lagrange.js"),
 };
 
 export function canTouch(piece) {
@@ -103,7 +108,7 @@ export async function openBoard(piece, frame, note, buttons) {
     document.fonts.load('20px "LM Roman"'),
     document.fonts.load('italic 20px "LM Roman"'),
     document.fonts.load("italic 20px KaTeX_Math", "λπ"),
-    document.fonts.load("20px KaTeX_Main", "′"),
+    document.fonts.load("20px KaTeX_Main", "′∇"),
   ]);
   const canvas = document.createElement("canvas");
   canvas.className = "touch-board";

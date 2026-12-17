@@ -2557,6 +2557,30 @@ a.kept:hover .kept-title {
   text-wrap: balance;
 }
 
+@media (min-width: 1101px) {
+  .corridor.two-rows {
+    --margin: calc(var(--gutter) - 1.1rem);
+    --share: calc((100% - 2 * var(--margin)) / 5);
+    flex-wrap: wrap;
+    border-bottom: 0;
+  }
+
+  .two-rows li {
+    flex: 0 0 var(--share);
+    border-bottom: 1.4rem solid #a39d90;
+  }
+
+  .two-rows li:nth-child(5n + 1) {
+    flex-basis: calc(var(--share) + var(--margin));
+    padding-left: var(--margin);
+  }
+
+  .two-rows li:nth-child(5n) {
+    flex-basis: calc(var(--share) + var(--margin));
+    padding-right: var(--margin);
+  }
+}
+
 .route-place {
   margin-top: -0.6rem;
   margin-bottom: 1.8rem;

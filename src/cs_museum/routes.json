@@ -5,9 +5,13 @@
     "stops": [
       ["1203", "derivative-definition", "Arrastra un punto y la derivada se dibuja sola."],
       ["1214", "taylor-series", "Alarga el tramo en el que dos curvas van juntas."],
+      ["1207", "lagrange-multipliers", "Da la vuelta a la curva y encuentra dónde f llega más alto."],
+      ["1207", "vector-fields", "Suelta partículas y mira a dónde se las llevan las flechas."],
+      ["1102", "fta-gcd-euclid", "Estira un rectángulo y córtalo en cuadrados."],
       ["1105", "eigenvalues", "Busca las rectas de las que no se sale un vector."],
       ["1106", "finite-automata", "Cambia las flechas y arma tu propia máquina."],
       ["1225", "binary-search-trees", "Mete llaves y mira qué tan alto queda el árbol."],
+      ["1611", "simulated-annealing", "Dibuja montañas y cuenta cuántas partículas llegan a la cima."],
       ["1611", "a-star", "Dibuja paredes y ponle difícil la búsqueda."]
     ]
   },

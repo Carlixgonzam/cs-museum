@@ -18,7 +18,7 @@ function corridor(id, route, rooms) {
       <p>${escapeHtml(route.text)}</p>
       <p class="route-wings">${stops.length} salas de ${escapeHtml(new Intl.ListFormat("es").format(wings))}. <a href="${roomLink(stops[0].room)}?route=${id}">Empezar</a></p>
     </header>
-    <ol class="corridor">${stops.map((place) => stop(place.room, id)).join("")}</ol>
+    <ol class="corridor${stops.length > 7 ? " two-rows" : ""}">${stops.map((place) => stop(place.room, id)).join("")}</ol>
   </section>`;
 }
 
