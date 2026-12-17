@@ -4,11 +4,22 @@ Nine math and computer science courses, set up as a museum. Each topic is a room
 Manim animation and a label saying where the idea comes from. Homework hangs there too: take a
 photo, get plain LaTeX back, and check it against the original.
 
-Some pieces can be touched: you can draw walls for A*, rewire an automaton, or drag a point and watch
-the derivative draw itself.
+**[Visit the museum](https://carlixgonzam.github.io/cs-museum/)**
 
-You can visit it at https://carlixgonzam.github.io/cs-museum/. The site itself is in Spanish, and the
-public version leaves out homework and uploads.
+[![Four pieces being touched: a derivative, Euclid's algorithm, a vector field and A*](docs/touch.gif)](https://carlixgonzam.github.io/cs-museum/routes#tocar)
+
+Some pieces can be touched. A few to start with:
+
+- [Drag a point](https://carlixgonzam.github.io/cs-museum/room/1203/derivative-definition#tocar) and
+  watch the derivative draw itself.
+- [Resize a rectangle](https://carlixgonzam.github.io/cs-museum/room/1102/fta-gcd-euclid#tocar) until
+  Euclid's algorithm turns into the Fibonacci spiral.
+- [Drop particles](https://carlixgonzam.github.io/cs-museum/room/1207/vector-fields#tocar) into a
+  vector field.
+- [Draw walls](https://carlixgonzam.github.io/cs-museum/room/1611/a-star#tocar) and see how A* gets
+  around them.
+
+The site is in Spanish, and the public version leaves out homework and uploads.
 
 ## Running it
 
