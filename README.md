@@ -7,7 +7,8 @@ photo, get plain LaTeX back, and check it against the original.
 Some pieces can be touched: you can draw walls for A*, rewire an automaton, or drag a point and watch
 the derivative draw itself.
 
-The site itself is in Spanish.
+You can visit it at https://carlixgonzam.github.io/cs-museum/. The site itself is in Spanish, and the
+public version leaves out homework and uploads.
 
 ## Running it
 
