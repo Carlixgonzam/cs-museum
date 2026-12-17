@@ -56,6 +56,36 @@ def measures(name: str) -> dict:
     return json.loads(file.read_text()) if file.exists() else {}
 
 
+def museum(entries: list[dict], uploads: bool = True) -> dict:
+    pieces = sorted(p.stem for p in PIECES.glob("*.mp4"))
+    exhibits = {
+        topic: {**exhibit, "piece": exhibit.get("piece") or (topic if topic in pieces else None)}
+        for topic, exhibit in MUSEUM.items()
+    }
+    return {
+        "courses": COURSES,
+        "exhibits": exhibits,
+        "pieces": pieces,
+        "routes": ROUTES,
+        "paintings": measures("wall/sizes.json"),
+        "views": measures("views.json"),
+        "scene_model": scenes.model_name() if uploads else "",
+        "uploads": uploads,
+        "entries": [
+            {
+                "id": e["id"],
+                "course": e["course"],
+                "title": e.get("title", ""),
+                "topics": e.get("topics", []),
+                "pages": e.get("pages", 0),
+                "created": e.get("created", ""),
+                "status": e.get("status", "pending"),
+            }
+            for e in entries
+        ],
+    }
+
+
 def create_app(access_key: str) -> FastAPI:
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
@@ -132,32 +162,7 @@ def create_app(access_key: str) -> FastAPI:
 
     @app.get("/api/museum")
     def get_museum():
-        pieces = sorted(p.stem for p in PIECES.glob("*.mp4"))
-        exhibits = {
-            topic: {**exhibit, "piece": exhibit.get("piece") or (topic if topic in pieces else None)}
-            for topic, exhibit in MUSEUM.items()
-        }
-        return {
-            "courses": COURSES,
-            "exhibits": exhibits,
-            "pieces": pieces,
-            "routes": ROUTES,
-            "paintings": measures("wall/sizes.json"),
-            "views": measures("views.json"),
-            "scene_model": scenes.model_name(),
-            "entries": [
-                {
-                    "id": e["id"],
-                    "course": e["course"],
-                    "title": e.get("title", ""),
-                    "topics": e.get("topics", []),
-                    "pages": e.get("pages", 0),
-                    "created": e.get("created", ""),
-                    "status": e.get("status", "pending"),
-                }
-                for e in storage.list_entries()
-            ],
-        }
+        return museum(storage.list_entries())
 
     def room_or_404(course: str, topic: str) -> None:
         if not is_room(course, topic):

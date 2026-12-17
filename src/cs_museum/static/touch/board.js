@@ -36,8 +36,8 @@ export function write(pen, text, x, y, size, color = INK, { italic = false, alig
 
 export function formula(pen, text, x, y, size, color = INK, align = "left") {
   const parts = text.replaceAll("-", "−").match(/sin|cos|\^.|[a-zλπ]|′|[^a-zλπ^′]+/gi).map((piece) => {
-    const raised = piece[0] === "^";
-    const part = raised ? piece[1] : piece;
+    const raised = piece[0] === "^" || piece === "′";
+    const part = piece[0] === "^" ? piece[1] : piece;
     const tall = raised ? size * 0.7 : size;
     const italic = part.length === 1 && /[a-zλπ]/i.test(part);
     pen.font = `${italic ? "italic " : ""}${tall}px "LM Roman", KaTeX_Main, KaTeX_Math, serif`;

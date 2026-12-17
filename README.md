@@ -19,6 +19,9 @@ uv run cs-museum
 Then open http://localhost:8000. To upload from a phone on the same wifi, scan the QR code in the
 terminal.
 
+`uv run python -m cs_museum.public --show` writes the version for GitHub Pages into `public/`, without
+homework or uploads, and opens it on port 8001.
+
 You only need an API key to transcribe homework. Put a Gemini or Anthropic key in `.env` and set
 `TRANSCRIBER` to `gemini` or `claude`. On Gemini's free tier, Google may use your photos to improve
 its products. Exporting to PDF needs `latexmk`.

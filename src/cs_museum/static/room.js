@@ -2,7 +2,7 @@ import { cartel, escapeHtml, fetchJson, keptWork, museumRooms, paintingImage, ro
 import { canTouch, openBoard } from "./touch/board.js";
 
 const main = document.getElementById("room");
-const [, , key, topicId] = location.pathname.split("/");
+const [key, topicId] = location.pathname.split("/room/")[1].split("/");
 const RELEASE = "https://github.com/Carlixgonzam/manim-clases/releases/latest";
 const LESSONS = {
   1: "Divisibilidad, Euclides y el teorema fundamental",
@@ -37,13 +37,13 @@ function emptySpot() {
   </a></li>`;
 }
 
-function shelf(topic, course, works) {
+function shelf(topic, course, works, uploads) {
   const recent = [...works].sort((a, b) => b.created.localeCompare(a.created)).slice(0, ON_SHELF);
   const rest = works.length > recent.length
     ? `<p class="shelf-more"><a href="/archive#ala-${key}">Las ${works.length} tareas de esta sala están en el archivo</a></p>`
     : "";
   return `<div class="room-shelf">
-    <ul class="shelf" aria-label="Libros y tareas de esta sala">${topic.refs.map((ref) => book(ref, course)).join("")}${recent.map(keptWork).join("")}${works.length ? "" : emptySpot()}</ul>
+    <ul class="shelf" aria-label="Libros y tareas de esta sala">${topic.refs.map((ref) => book(ref, course)).join("")}${recent.map(keptWork).join("")}${works.length || !uploads ? "" : emptySpot()}</ul>
     ${rest}
   </div>`;
 }
@@ -273,7 +273,7 @@ async function load() {
       </div>
       <div class="lower-wall">
         ${portal(before, "previous", onRoute && walked)}
-        ${shelf(topic, course, works)}
+        ${shelf(topic, course, works, data.uploads)}
         ${portal(after, "following", onRoute && walked)}
       </div>
     </section>

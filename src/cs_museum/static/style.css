@@ -2686,6 +2686,7 @@ a.kept:hover .kept-title {
 
 .touch-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.6rem 2rem;
@@ -2694,7 +2695,7 @@ a.kept:hover .kept-title {
 }
 
 .touch-row p {
-  flex: 1;
+  flex: 1 1 22rem;
   min-height: 2.8em;
   margin: 0;
   font-size: 1.08rem;
@@ -2740,6 +2741,7 @@ a.kept:hover .kept-title {
   }
 
   .touch-row p {
+    flex: none;
     min-height: 4.2em;
   }
 }
